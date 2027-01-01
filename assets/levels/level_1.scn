@@ -6511,6 +6511,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_1_merged/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_1_merged/graphics_blocks_level_1_merged.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -6538,8 +6543,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]

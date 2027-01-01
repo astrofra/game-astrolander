@@ -2,6 +2,8 @@
 from array import array
 import io
 import json
+import os
+from pathlib import Path
 import re
 import wave
 
@@ -43,16 +45,20 @@ def substitute(code, marker, replacement):
 
 
 def core():
-    base = HG / 'harfang3d/core-package/core'
+    source = Path(os.environ.get('HARFANG_SOURCE', HG / 'astlan-hg'))
+    base = source / 'core-package/core'
     if not (base / 'shader/openpbr.hps').is_file():
-        raise FileNotFoundError(f'HARFANG 4.0 core-package missing under {HG}')
+        raise FileNotFoundError(f'HARFANG 4.1 core-package missing under {source}. Set HARFANG_SOURCE.')
     for src in base.rglob('*'):
         if not src.is_file() or src.name in ('default.hps', 'pbr.hps'):
             continue
         dest = ASSETS / 'core' / src.relative_to(base)
         if src.name == 'openpbr.hps':
             program = json.loads(src.read_bytes())
-            program['features'] = ['OptionalBaseColorOpacityMap']
+            if 'OptionalAmbientMap' not in program['features']:
+                raise ValueError('The import requires HARFANG 4.1 OpenPBR')
+            program['features'] = ['OptionalBaseColorOpacityMap', 'OptionalOcclusionRoughnessMetalnessMap',
+                                   'OptionalAmbientMap']
             write(dest, json.dumps(program, indent=2))
         elif src.name == 'compositing_fs.sc':
             code = src.read_text('utf8')
@@ -85,7 +91,9 @@ def core():
     float lambert = dot(N, normalize(vec3(-0.4, 0.8, -0.5)));
     float bands = 0.32 + 0.34*smoothstep(-0.15, -0.07, lambert)
                        + 0.44*smoothstep(0.52, 0.60, lambert);
-    color = mix(color, base.rgb * bands, mix(0.76, 0.36, m.metalness));
+    // Occlude the ambient part of the painted lighting as well as OpenPBR indirect light.
+    float fill = mix(1.0, orm.r, 0.78);
+    color = mix(color, base.rgb * bands * fill, mix(0.76, 0.36, m.metalness));
     color = max(vec3_splat(0.0), (color - vec3_splat(0.045)) * 1.15);
     color *= mix(vec3(0.68,0.78,1.0),vec3(1.04,0.95,0.84),uAmbientColor.r);
     vec3 sky = pow(uFogColor.rgb, vec3_splat(1.94));
@@ -95,7 +103,7 @@ def core():
         color = sky * vec3(0.20,0.27,0.44);
     } else if (uOpenPBRSpecular.w == 3.0) {
         vec3 rock = base.rgb * (0.32 + bands * 0.73) * uAmbientColor.rgb * 1.55;
-        color = mix(rock, color, 0.18);
+        color = mix(rock * fill, color, 0.28);
     } else if (uOpenPBRSpecular.w == 4.0) {
         if (base.a < 0.12) discard;
         color = base.rgb * 1.7;
@@ -109,6 +117,7 @@ def core():
 #if FORWARD_PIPELINE_AAA
     if (floor(uOpenPBRSpecularColor.w) == 2.0) color = irradiance;
     if (floor(uOpenPBRSpecularColor.w) == 3.0) color = vec3_splat(ssr.a);
+    if (floor(uOpenPBRSpecularColor.w) == 4.0) color = vec3_splat(orm.r);
 #endif"""))
         else:
             copy(src, dest)

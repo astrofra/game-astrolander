@@ -10340,6 +10340,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_8_merged/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_8_merged/graphics_blocks_level_8_merged.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -10367,8 +10372,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -11894,6 +11899,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -11921,8 +11931,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -11976,6 +11986,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -12003,8 +12018,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -12058,6 +12073,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -12085,8 +12105,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -12140,6 +12160,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken2/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken2/graphics_PropGreeceColumnBroken2.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -12167,8 +12192,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -12222,6 +12247,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -12249,8 +12279,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -12304,6 +12334,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -12331,8 +12366,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -12538,6 +12573,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -12565,8 +12605,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -12620,6 +12660,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -12647,8 +12692,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -14652,6 +14697,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -14679,8 +14729,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]

@@ -1,6 +1,8 @@
 {
   "features": [
-    "OptionalBaseColorOpacityMap"
+    "OptionalBaseColorOpacityMap",
+    "OptionalOcclusionRoughnessMetalnessMap",
+    "OptionalAmbientMap"
   ],
   "ui": {
     "feature_colors": false

@@ -17,11 +17,19 @@ function World:init(res, root, index, lighting)
 		item.node = node
 		if lighting and item.model then
 			local obj = node:GetObject()
-			local pass = assert(({ssgi=2, ssr=3})[lighting], "Expected --lighting=ssgi or --lighting=ssr")
+			local pass = assert(({shaded=0, unbaked=0, ssgi=2, ssr=3, ao=4})[lighting],
+				"Expected --lighting=shaded, unbaked, ssgi, ssr or ao")
 			for i = 0, obj:GetMaterialCount() - 1 do
+				local material = obj:GetMaterial(i)
+				if lighting == "unbaked" then
+					hg.SetMaterialTextureRef(material, "uAmbientMap", hg.InvalidTextureRef)
+					hg.UpdateMaterialPipelineProgramVariant(material, res)
+				end
 				local name = obj:GetMaterialName(i)
 				local cut = name == "graphics/tree_mobile.nmm" and 0.5 or name == "graphics/pine_needles.nmm" and 0.1 or 0
-				hg.SetMaterialValue(obj:GetMaterial(i), "uOpenPBRSpecularColor", hg.Vec4(1, 1, 1, pass + cut))
+				if pass > 0 then
+					hg.SetMaterialValue(material, "uOpenPBRSpecularColor", hg.Vec4(1, 1, 1, pass + cut))
+				end
 			end
 		end
 		item.tr = node:GetTransform()

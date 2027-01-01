@@ -23546,6 +23546,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_16_merged_a/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_16_merged_a/graphics_blocks_level_16_merged_a.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -23573,8 +23578,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -23628,6 +23633,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_16_merged_b/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_16_merged_b/graphics_blocks_level_16_merged_b.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -23655,8 +23665,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -23710,6 +23720,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_16_merged_c/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_16_merged_c/graphics_blocks_level_16_merged_c.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -23737,8 +23752,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -23792,6 +23807,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_16_merged_d/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_16_merged_d/graphics_blocks_level_16_merged_d.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -23819,8 +23839,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -23874,6 +23894,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_16_merged_e/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_16_merged_e/graphics_blocks_level_16_merged_e.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -23901,8 +23926,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -23956,6 +23981,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_16_merged_f/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_16_merged_f/graphics_blocks_level_16_merged_f.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -23983,8 +24013,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -24038,6 +24068,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_16_merged_g/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_16_merged_g/graphics_blocks_level_16_merged_g.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -24065,8 +24100,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -25042,6 +25077,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -25069,8 +25109,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -25124,6 +25164,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -25151,8 +25196,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -25206,6 +25251,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -25233,466 +25283,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
-        1.5,
-        3
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/jawgate_metal.nmm"
-    },
-    {
-     "name": "graphics/jawgate_black.nmm"
-    },
-    {
-     "name": "graphics/jawgate_yellow.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.5879999995231628,
-        0.5879999995231628,
-        0.5879999995231628,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0.56,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.85,
-        0.24,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true,
-     "textures": []
-    },
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.01960800029337406,
-        0.01960800029337406,
-        0.01960800029337406,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true,
-     "textures": []
-    },
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        1.0,
-        0.7333329916000366,
-        0.0,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true,
-     "textures": []
-    }
-   ],
-   "name": "models/graphics_jawgate_top/graphics_jawgate_top.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/blocks.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
-       "stage": 0
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.3921569883823395,
-        0.4274510145187378,
-        0.4745100140571594,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
-        1.5,
-        3
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/blocks.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
-       "stage": 0
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.3921569883823395,
-        0.4274510145187378,
-        0.4745100140571594,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
-        1.5,
-        3
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/blocks.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
-       "stage": 0
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.3921569883823395,
-        0.4274510145187378,
-        0.4745100140571594,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -25958,6 +25550,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -25985,8 +25582,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -26040,6 +25637,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -26067,8 +25669,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -26122,6 +25724,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -26149,466 +25756,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
-        1.5,
-        3
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/jawgate_metal.nmm"
-    },
-    {
-     "name": "graphics/jawgate_black.nmm"
-    },
-    {
-     "name": "graphics/jawgate_yellow.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.5879999995231628,
-        0.5879999995231628,
-        0.5879999995231628,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0.56,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.85,
-        0.24,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true,
-     "textures": []
-    },
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.01960800029337406,
-        0.01960800029337406,
-        0.01960800029337406,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true,
-     "textures": []
-    },
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        1.0,
-        0.7333329916000366,
-        0.0,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true,
-     "textures": []
-    }
-   ],
-   "name": "models/graphics_jawgate_top/graphics_jawgate_top.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/blocks.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
-       "stage": 0
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.3921569883823395,
-        0.4274510145187378,
-        0.4745100140571594,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
-        1.5,
-        3
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/blocks.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
-       "stage": 0
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.3921569883823395,
-        0.4274510145187378,
-        0.4745100140571594,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
-        1.5,
-        3
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/blocks.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
-       "stage": 0
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.3921569883823395,
-        0.4274510145187378,
-        0.4745100140571594,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -26874,6 +26023,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -26901,8 +26055,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -26956,6 +26110,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -26983,8 +26142,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -27038,6 +26197,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -27065,8 +26229,954 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
+        0.68,
+        0.55,
+        1.5,
+        3
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/jawgate_metal.nmm"
+    },
+    {
+     "name": "graphics/jawgate_black.nmm"
+    },
+    {
+     "name": "graphics/jawgate_yellow.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5879999995231628,
+        0.5879999995231628,
+        0.5879999995231628,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0.56,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.85,
+        0.24,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.01960800029337406,
+        0.01960800029337406,
+        0.01960800029337406,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
         0.35,
         0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        1.0,
+        0.7333329916000366,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/graphics_jawgate_top/graphics_jawgate_top.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/blocks.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.3921569883823395,
+        0.4274510145187378,
+        0.4745100140571594,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
+        1.5,
+        3
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/blocks.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.3921569883823395,
+        0.4274510145187378,
+        0.4745100140571594,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
+        1.5,
+        3
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/blocks.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.3921569883823395,
+        0.4274510145187378,
+        0.4745100140571594,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
+        1.5,
+        3
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/jawgate_metal.nmm"
+    },
+    {
+     "name": "graphics/jawgate_black.nmm"
+    },
+    {
+     "name": "graphics/jawgate_yellow.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5879999995231628,
+        0.5879999995231628,
+        0.5879999995231628,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0.56,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.85,
+        0.24,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.01960800029337406,
+        0.01960800029337406,
+        0.01960800029337406,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        1.0,
+        0.7333329916000366,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/graphics_jawgate_top/graphics_jawgate_top.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/blocks.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.3921569883823395,
+        0.4274510145187378,
+        0.4745100140571594,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
+        1.5,
+        3
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/blocks.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.3921569883823395,
+        0.4274510145187378,
+        0.4745100140571594,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
+        1.5,
+        3
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_g_block_2x4/graphics_g_block_2x4.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/blocks.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.3921569883823395,
+        0.4274510145187378,
+        0.4745100140571594,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -27332,6 +27442,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -27359,8 +27474,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -27414,6 +27529,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -27441,8 +27561,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -27496,6 +27616,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -27523,8 +27648,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -27578,6 +27703,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -27605,8 +27735,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -27888,6 +28018,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -27915,8 +28050,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -27970,6 +28105,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -27997,8 +28137,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -28052,6 +28192,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -28079,8 +28224,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -28346,6 +28491,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -28373,8 +28523,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -28428,6 +28578,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -28455,8 +28610,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -28510,6 +28665,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -28537,8 +28697,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -28592,6 +28752,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -28619,8 +28784,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -28674,6 +28839,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -28701,8 +28871,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -28968,6 +29138,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -28995,8 +29170,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -30102,6 +30277,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -30129,8 +30309,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -30184,6 +30364,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -30211,8 +30396,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -30266,6 +30451,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_g_block_2x4/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_g_block_2x4/graphics_g_block_2x4.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -30293,8 +30483,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -32138,6 +32328,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -32165,8 +32360,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -32220,6 +32415,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -32247,8 +32447,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -32302,6 +32502,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -32329,8 +32534,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -32384,6 +32589,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -32411,8 +32621,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -32466,6 +32676,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -32493,8 +32708,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -32548,6 +32763,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -32575,8 +32795,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -32630,6 +32850,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -32657,8 +32882,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -32712,6 +32937,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -32739,8 +32969,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -35322,6 +35552,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -35349,8 +35584,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]
@@ -35404,6 +35639,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -35431,8 +35671,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         0
        ]

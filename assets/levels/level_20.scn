@@ -9023,6 +9023,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_20_merged_a/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_20_merged_a/graphics_blocks_level_20_merged_a.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -9050,8 +9055,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -9105,6 +9110,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_20_merged_c/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_20_merged_c/graphics_blocks_level_20_merged_c.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -9132,8 +9142,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -9187,6 +9197,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_20_merged_d/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_20_merged_d/graphics_blocks_level_20_merged_d.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -9214,8 +9229,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -9269,6 +9284,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_20_merged_e/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_20_merged_e/graphics_blocks_level_20_merged_e.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -9296,8 +9316,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -9351,6 +9371,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_20_merged_f/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_20_merged_f/graphics_blocks_level_20_merged_f.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -9378,8 +9403,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -9433,6 +9458,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_20_merged_g/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_20_merged_g/graphics_blocks_level_20_merged_g.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -9460,8 +9490,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -9515,6 +9545,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_20_merged_h/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_20_merged_h/graphics_blocks_level_20_merged_h.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -9542,8 +9577,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -9597,6 +9632,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_20_merged_i/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_20_merged_i/graphics_blocks_level_20_merged_i.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -9624,8 +9664,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
@@ -9679,6 +9719,11 @@
        "name": "uBaseOpacityMap",
        "path": "models/graphics_blocks_level_20_merged_j/blocks_stone_diffuse.jpg.jpeg",
        "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_blocks_level_20_merged_j/graphics_blocks_level_20_merged_j.ao.png",
+       "stage": 6
       }
      ],
      "values": [
@@ -9706,8 +9751,8 @@
        "name": "uOpenPBRSpecular",
        "type": "vec4",
        "value": [
-        0.35,
-        0.48,
+        0.68,
+        0.55,
         1.5,
         3
        ]
