@@ -80,6 +80,17 @@ return function(project, index)
 	print("Spawn", index, ship.position.x, y, ship.speed, ship.grounded, ship.mass)
 	assert(ship.mass > 0 and math.abs(ship.position.z) < 0.3)
 	assert(level.total > 0)
+	if index == 10 then
+		local count = 0
+		for _, rotor in ipairs(level.mobiles.actors) do
+			if rotor.script == "MobileRotary" and rotor.args.is_physic then
+				local v = ship.physics:NodeGetAngularVelocity(rotor.node)
+				assert(v.z * rotor.args.target_RPM > 0 and rotor.mass > 0)
+				count = count + 1
+			end
+		end
+		assert(count > 0)
+	end
 	simulate(level, 35, true, true)
 	print("Thrust", index, ship.position.y - y, ship.fuel, ship.life, ship.speed)
 	assert(ship.fuel < 100 and ship.position.y > y + 0.2, "takeoff failed")

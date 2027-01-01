@@ -176,6 +176,9 @@ def scene_data(source, objects):
             shapes = [] if role == 'elevator_handler' else i['shapes']
             if shapes:
                 mode = i['mode'].lower()
+                # The GameStart MobileRotary script changes the authored mode during setup.
+                if i['script'] == 'MobileRotary' and i['params'].get('is_physic'):
+                    mode = 'dynamic'
                 parts[4] = add('rigid_bodies', dict(type=mode, linear_damping=0.1, angular_damping=0.12,
                                 friction=0.68, restitution=0.1 if role=='player' else 0.45,
                                 continuous_collision_detection=role=='player'))

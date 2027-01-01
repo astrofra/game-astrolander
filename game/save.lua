@@ -84,7 +84,9 @@ end
 function Save:finish(level)
 	local ship = level.ship
 	local old = self.records[level.index]
-	local score = math.floor(150 + 50 * level.index + math.max(0, ship.life - 50) + math.max(0, ship.fuel - 25))
+	local life_bonus = 10 * math.max(0, ship.life - 50)
+	local fuel_bonus = 5 * math.max(0, ship.fuel - 25)
+	local score = math.floor(150 + 50 * level.index + life_bonus + fuel_bonus)
 	self.records[level.index] = {
 		score=math.max(score, old and old.score or 0),
 		fuel=math.max(math.floor(ship.fuel), old and old.fuel or 0),

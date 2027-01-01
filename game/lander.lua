@@ -119,7 +119,7 @@ function Lander:contacts()
 				end
 			end
 			if item.script == "MobileRotary" then
-				item.brake = 1
+				item.brake = math.min(1, (item.brake or 0) + 0.25 / 60)
 			end
 		end
 	end

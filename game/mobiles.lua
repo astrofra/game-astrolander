@@ -29,6 +29,12 @@ function Mobiles:init(level)
 		end
 		if item.role == "max_position" and item.link then
 			self.world.data.nodes[item.link + 1].height = item.pos.y
+		elseif item.script == "MobileRotary" and item.args.is_physic then
+			local p = self.world.physics
+			p:NodeSetLinearFactor(item.node, hg.Vec3(0, 0, 0))
+			p:NodeSetAngularFactor(item.node, hg.Vec3(0, 0, 1))
+			p:NodeSetDeactivation(item.node, false)
+			item.mass = item.node:GetCollision(0):GetMass()
 		elseif item.script == "HomingMine" then
 			local p = self.world.physics
 			item.lamp = item.siblings.mine_mesh.node:GetObject():GetMaterial(1)
@@ -41,7 +47,14 @@ end
 
 function handlers.MobileRotary(self, item, dt)
 	item.brake = math.max(0, (item.brake or 0) - dt * 0.25)
-	local speed = item.args.target_RPM * math.pi * (item.args.is_physic and 2 or 1)
+	local speed = item.args.target_RPM * math.pi
+	if item.args.is_physic then
+		local p = self.world.physics
+		local error = 2 * speed - p:NodeGetAngularVelocity(item.node).z
+		local torque = error * item.args.strength * item.mass * (1 - item.brake)
+		p:NodeAddTorque(item.node, hg.Vec3(0, 0, torque))
+		return
+	end
 	item.angle = (item.angle or 0) + dt * speed * (1 - item.brake)
 	item.tr:SetRot(item.rot + hg.Vec3(0, 0, item.angle))
 end
