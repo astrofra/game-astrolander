@@ -4,7 +4,9 @@
 
 ## Windows · HARFANG edition
 
-Run `start.bat` for the Lua 5.4 port on HARFANG 4 with Bullet and AAA rendering. The first run compiles the [assets](assets/) with assetc. See the [build and porting guide](PORTING.md) and [Lua sources](src/). If you have the Windows ZIP, extract it and run `Astrolander.bat` directly. The original GameStart launcher remains available as [legacy/start.bat](legacy/start.bat).
+Install `Astrolander-Setup-x64.exe` or extract the portable ZIP and run `Astrolander.exe`. To play from source, run `start.bat`. The first run compiles the [assets](assets/) with assetc. This edition uses HARFANG 4, Lua 5.4, Bullet and AAA rendering.
+
+Open [assets/project.prj](assets/project.prj) in HARFANG Studio to edit the levels. See the [build and porting guide](PORTING.md) and [Lua sources](src/). The original GameStart launcher remains available as [legacy/start.bat](legacy/start.bat).
 
 [![Flying the first mission on HARFANG](img/harfang/flight.png)](PORTING.md)
 

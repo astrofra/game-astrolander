@@ -6,7 +6,9 @@ This Windows x64 port runs the 24 original missions on HARFANG 4, Lua 5.4 and Bu
 
 ## Play
 
-**Windows ZIP** — Extract the entire archive to a writable folder and run `Astrolander.bat`. The archive contains the Lua host, DLLs and compiled assets. It runs without a GameStart installation or developer tools.
+**Windows installer** — Run `Astrolander-Setup-x64.exe`. The per-user installer defaults to `%LOCALAPPDATA%\Programs\Astrolander`, adds a Start menu shortcut and offers an optional desktop shortcut. The uninstaller preserves your pilot save.
+
+**Windows ZIP** — Extract the entire archive to a writable folder and run `Astrolander.exe`. Both packages contain the Lua host, DLLs and compiled assets. The GUI launcher reads `data/bootstrap.json` and starts the game without a console window. Use `Astrolander.bat` for command-line switches and console output.
 
 **Source checkout** — Run `start.bat` after installing the [build dependencies](#build-from-source). It calls `play-hg.bat` and compiles the assets on the first launch. To compare with the original Win32 release, run `legacy\start.bat`.
 
@@ -101,7 +103,7 @@ git -C "$hg\astlan-hg" submodule update --init --recursive
 python tools/hg/runtime.py "$hg\astlan-hg"
 ```
 
-This builds the host, stages the DLLs in `build/runtime` and runs the engine's [constraint regression test](https://github.com/astrofra/harfang3d/blob/6fec14b3af7b577165bc2d945eb233ef7287995c/physics-qa/point_constraints.lua). The launcher, tests and packager prefer this runtime when present. To override their choice set `HARFANG_LUA` to the absolute path of a compatible `lua.exe` alongside its DLLs.
+This builds the host and GUI launcher, stages the DLLs in `build/runtime` and runs the engine's [constraint regression test](https://github.com/astrofra/harfang3d/blob/6fec14b3af7b577165bc2d945eb233ef7287995c/physics-qa/point_constraints.lua). The launcher, tests and packager prefer this runtime when present. To override their choice set `HARFANG_LUA` to the absolute path of a compatible `lua.exe` alongside its DLLs and `launcher_noconsole.exe`.
 
 ## How the port works
 
@@ -144,16 +146,19 @@ English, French, Spanish, Italian and Japanese strings come from the original lo
 
 ## Test and package
 
+The ZIP requires the Lua SDK's GUI launcher. To also build the installer, install [Inno Setup](https://jrsoftware.org/inno-setup/downloads) with the English, French, Spanish, Italian and Japanese message files. This project was tested with Inno Setup 6.7.3. Set `ISCC` to the full path of `ISCC.exe` if it is outside the standard installation folders or the executable search path. A portable compiler at `build/inno/ISCC.exe` works too. The installer recipe and launcher configuration live in `packaging/windows/`. The icon is a 128 × 128 ICO conversion of `assets/ui/title_hero.png`.
+
 ```powershell
 python tools/hg/test.py --audio
 python tools/hg/test.py --shots
-python tools/hg/build.py --package
-python tools/hg/test.py --archive
+python tools/hg/build.py --package --installer
+python tools/hg/test.py --archive --installer
 ```
 
 - The save test runs in a temporary directory. It checks settings, independent records, the scoring thresholds and the total.
 - The campaign test flies the first mission from launch to pickup and landing using only the two thruster inputs. For missions 2–24 it launches normally, then places the ship at bonuses, artifacts and the landing site. It checks motor speed in scene 10 and rides and leaves a moving elevator in scene 16. These tests do not check every route between pickups.
 - The interface test exercises the menu states, languages, level lock, flight, loss, pause, help, results and credits. `--shots` refreshes the documentation images using the renderer's TGA captures and FFmpeg. Test logs are written to `build/test-*.log`.
-- Packaging writes `dist/Astrolander-Windows-x64.zip` from a fresh staging directory. The archive test extracts it to a new directory, starts the title screen and loads every mission through its own batch launcher. Developer scripts and pilot saves stay outside the package.
+- Packaging writes `dist/Astrolander-Windows-x64.zip` and `dist/Astrolander-Setup-x64.exe` from the same fresh staging directory. The switches also work individually. The archive test extracts the ZIP, launches the GUI executable, starts the title screen and loads every mission through its batch launcher. Developer scripts, Studio workspace data and pilot saves stay outside the package.
+- The optional installer test performs a real, silent, per-user installation into a temporary directory, captures a frame through the native launcher, uninstalls the game and checks that a test pilot file survived. It stops before installation if this edition is already registered for the current user. The build does not sign the installer.
 
 For a specific scene, run `.\start.bat --level=19`. Indices range from 0 to 23 and use temporary progress. Add `--fixed --frames=160 --capture=build/deep` for a repeatable frame count. Use `--mute` for silent operation or `--tour` for a quick pass through all the scenes.

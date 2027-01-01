@@ -1,12 +1,13 @@
 """Check the game with the installed Lua host or the local Bullet build."""
 import argparse
+import json
 import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from build import ARCHIVE, ROOT, WORK, runtime
+from build import ARCHIVE, INSTALLER, ROOT, WORK, runtime
 
 
 def check(label, command, marker, cwd=ROOT, env=None):
@@ -27,10 +28,54 @@ def screenshot(name, dest):
                     '-frames:v', '1', '-pix_fmt', 'rgb24', out], check=True)
 
 
+def check_native(folder):
+    """Run the no-console host with a finite frame count in an isolated copy."""
+    config = folder / 'data/bootstrap.json'
+    original = config.read_bytes()
+    bootstrap = json.loads(original)
+    bootstrap['args'] += ['--level=0', '--fixed', '--mute', '--frames=38', '--capture=check-native']
+    try:
+        config.write_text(json.dumps(bootstrap), encoding='utf8')
+        subprocess.run([folder / 'Astrolander.exe'], cwd=folder, check=True, timeout=60)
+        if (folder / 'check-native.tga').stat().st_size < 4096:
+            raise RuntimeError('No frame captured by the GUI launcher')
+    finally:
+        config.write_bytes(original)
+    print('Passed GUI launcher')
+
+
+def check_installer():
+    import winreg
+    uninstall = r'Software\Microsoft\Windows\CurrentVersion\Uninstall\Astrofra.Astrolander.Harfang_is1'
+    for view in (winreg.KEY_WOW64_32KEY, winreg.KEY_WOW64_64KEY):
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, uninstall, 0, winreg.KEY_READ | view):
+                raise RuntimeError('Run the installer check on a machine without an existing Astrolander install')
+        except FileNotFoundError:
+            pass
+    silent = ['/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART']
+    with TemporaryDirectory(prefix='setup check ', dir=WORK) as tmp:
+        folder = Path(tmp) / 'Astrolander'
+        subprocess.run([INSTALLER, *silent, '/NOICONS', '/TASKS=', '/LANG=fr', f'/DIR={folder}',
+                        f'/LOG={WORK / "test-setup.log"}'], check=True, timeout=180)
+        save = folder / 'save/pilot.txt'
+        try:
+            save.parent.mkdir(exist_ok=True)
+            save.write_text('name=SetupTest\n', encoding='utf8')
+            check_native(folder)
+        finally:
+            subprocess.run([folder / 'unins000.exe', *silent, f'/LOG={WORK / "test-uninstall.log"}'],
+                           check=True, timeout=120)
+        if (folder / 'Astrolander.exe').exists() or save.read_text(encoding='utf8') != 'name=SetupTest\n':
+            raise RuntimeError('Uninstall failed or changed the pilot save')
+        print('Passed Inno Setup installation, uninstall and save preservation')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--shots', action='store_true', help='Refresh documentation images using FFmpeg')
     parser.add_argument('--archive', action='store_true', help='Also extract and run the Windows ZIP')
+    parser.add_argument('--installer', action='store_true', help='Install, launch and uninstall the Windows build')
     parser.add_argument('--audio', action='store_true', help='Enable audio during the UI and campaign runs')
     args = parser.parse_args()
     WORK.mkdir(exist_ok=True)
@@ -59,12 +104,15 @@ def main():
             with ZipFile(ARCHIVE) as z:
                 z.extractall(tmp)
             folder = Path(tmp) / 'Astrolander'
+            check_native(folder)
             launcher = folder / 'Astrolander.bat'
             check('archive-title', [launcher, '--title', '--temporary', '--mute', '--frames=40'],
                   'Astrolander frames\t40', tmp)
             data = check('archive-tour', [launcher, '--tour'], 'Level\t23\tnodes', tmp)
             if data.count('Level\t') != 24 or 'Astrolander frames' not in data:
                 raise RuntimeError('Packaged campaign did not load exactly 24 scenes')
+    if args.installer:
+        check_installer()
 
 
 if __name__ == '__main__':

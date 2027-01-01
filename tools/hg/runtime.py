@@ -21,14 +21,15 @@ def main():
                     '-DHG_BUILD_GLTF_IMPORTER=OFF', '-DHG_BUILD_GLTF_EXPORTER=OFF',
                     '-DHG_BUILD_LEGACY_ARCHIVE=OFF'], check=True)
     subprocess.run(['cmake', '--build', binary, '--config', 'Release',
-                    '--target', 'hg_lua', 'lua', '--', '/m:4'], check=True)
+                    '--target', 'hg_lua', 'lua', 'launcher_noconsole', '--', '/m:4'], check=True)
     stage(binary, source)
 
 
 def stage(binary, source):
     dest = WORK / 'runtime'
     for name in ('extern/lua/Release/lua.exe', 'extern/lua/Release/lua54.dll',
-                 'extern/glfw/src/Release/glfw3.dll', 'languages/hg_lua/Release/harfang.dll'):
+                 'extern/glfw/src/Release/glfw3.dll', 'languages/hg_lua/Release/harfang.dll',
+                 'languages/hg_lua/Release/launcher_noconsole.exe'):
         copy(binary / name, dest / Path(name).name)
     subprocess.run([dest / 'lua.exe', source / 'physics-qa/point_constraints.lua'], cwd=dest, check=True)
 

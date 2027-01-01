@@ -1,0 +1,5 @@
+{
+  "entry": "start.lua",
+  "args": ["--assets=assets_compiled"],
+  "runtime": { "hidpi": false }
+}
