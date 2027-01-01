@@ -1,7 +1,7 @@
 local hg = require("harfang")
 local World = require("class")()
 
-function World:init(res, root, index)
+function World:init(res, root, index, lighting)
 	local name = "levels/level_" .. index
 	self.data = assert(loadfile(root .. "/" .. name .. ".lua", "bt", {}))()
 	self.scene = hg.Scene()
@@ -15,6 +15,15 @@ function World:init(res, root, index)
 			error("Missing scene node " .. item.key)
 		end
 		item.node = node
+		if lighting and item.model then
+			local obj = node:GetObject()
+			local pass = assert(({ssgi=2, ssr=3})[lighting], "Expected --lighting=ssgi or --lighting=ssr")
+			for i = 0, obj:GetMaterialCount() - 1 do
+				local name = obj:GetMaterialName(i)
+				local cut = name == "graphics/tree_mobile.nmm" and 0.5 or name == "graphics/pine_needles.nmm" and 0.1 or 0
+				hg.SetMaterialValue(obj:GetMaterial(i), "uOpenPBRSpecularColor", hg.Vec4(1, 1, 1, pass + cut))
+			end
+		end
 		item.tr = node:GetTransform()
 		item.pos = item.tr:GetPos()
 		item.rot = item.tr:GetRot()

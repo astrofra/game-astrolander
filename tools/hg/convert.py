@@ -90,6 +90,8 @@ def materialize(name, scene):
             mat['textures'] = [tex]
         key = name.lower()
         effect = 0
+        threshold = 0
+        metal = info['name'].endswith('_metal.nmm')
         if 'background' in key or '/back_' in key:
             color = [0.07, 0.13, 0.18, 1]
             effect = 2
@@ -111,10 +113,16 @@ def materialize(name, scene):
             effect = 5
         if 'bonus' in key or 'deadzone' in key:
             emission = [*color[:3], 40]
+        if info['name'] in ('graphics/tree_mobile.nmm', 'graphics/pine_needles.nmm'):
+            # Self illumination is the RGB of the same cutout texture, not an extra white light.
+            threshold = 0.5 if 'tree_mobile' in info['name'] else 0.1
+            effect = 6
+            mat.update(blend_mode='opaque', face_culling='disabled', write_z=True)
+            emission = [0, 0, 0, 0]
         mat['values'] = [dict(name='uOpenPBR' + k, type='vec4', value=v)
-                         for k, v in dict(BaseColor=color, Base=[1, 0, 0, 1],
-                                          Specular=[0.35, 0.48, 1.5, effect],
-                                          SpecularColor=[1, 1, 1, 1], Emission=emission).items()]
+                         for k, v in dict(BaseColor=color, Base=[1, 0, 0.56 if metal else 0, 1],
+                                          Specular=[0.85, 0.24, 1.5, effect] if metal else [0.35, 0.48, 1.5, effect],
+                                          SpecularColor=[1, 1, 1, threshold], Emission=emission).items()]
     return obj
 
 
@@ -169,7 +177,7 @@ def scene_data(source, objects):
                 parts[2] = add('objects', objects[model])
             if role == 'game_camera':
                 parts[1] = add('cameras', dict(fov=2*math.atan(1/(i['zoom'] or 5.14)), ortho=False,
-                                               size=1, zrange=dict(znear=0.15, zfar=2000)))
+                                               size=1, zrange=dict(znear=4, zfar=420)))
                 scn['environment']['current_camera'] = idx
             # The handler is a joint anchor. Its dummy box would trap the landing legs.
             # Use its co-located kinematic child as the physical platform and anchor.

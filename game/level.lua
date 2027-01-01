@@ -9,7 +9,7 @@ local ticks = hg.time_from_sec_f(step)
 
 function Level:init(project, index)
 	self.project, self.index, self.audio = project, index, project.audio
-	self.world = World(project.res, project.root, index)
+	self.world = World(project.res, project.root, index, project.options.lighting)
 	self.scene = self.world.scene
 	self.timers, self.pickups, self.effects = {}, {}, {}
 	self.phase, self.wait, self.time, self.accum = "intro", 2, 0, 0

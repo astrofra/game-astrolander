@@ -9,6 +9,7 @@ for _, text in ipairs(arg) do
 	end
 end
 
+options.clean = options.clean or options.lighting
 local width, height = 1280, 720
 hg.InputInit()
 hg.WindowSystemInit()
@@ -20,12 +21,19 @@ end
 local pipeline = hg.CreateForwardPipeline()
 local res = hg.PipelineResources()
 local config = hg.ForwardPipelineAAAConfig()
-config.sample_count = 1
+config.sample_count = 2
+config.max_distance = 26
+config.z_thickness = 0.45
+config.sharpen = 0.045
 config.bloom_intensity = 0.13
 config.motion_blur = 0.08
 config.tone_mapping_operator = hg.FPAAATM_Linear
 config.exposure = 1
 config.gamma = 1.94
+-- The final composite runs before the 2D layer. Radius and falloff are in half-heights.
+if not options.clean then
+	config.compositing_params0 = hg.Vec4(0.23, 0.68, 1.44, 0)
+end
 local aaa = hg.CreateForwardPipelineAAAFromAssets("core", config, hg.BR_Half, hg.BR_Half)
 local rect = hg.IntRect(0, 0, width, height)
 local keyboard = hg.Keyboard()
@@ -50,6 +58,9 @@ local function run()
 			project:update(options.fixed and 1 / 60 or dt, keyboard, mouse)
 		end
 		if project.scene then
+			if not options.clean then
+				config.compositing_params1 = hg.Vec4(0.034, 1.85, frame % 127, 0)
+			end
 			hg.SubmitSceneToPipeline(0, project.scene, rect, true, pipeline, res, aaa, config, frame)
 		end
 		project:draw()

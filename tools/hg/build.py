@@ -69,6 +69,12 @@ def sound(src, dest):
         dest.write_bytes(stream.getvalue())
 
 
+def substitute(code, marker, replacement):
+    if code.count(marker) != 1:
+        raise ValueError(f'Unexpected shader revision at {marker!r}')
+    return code.replace(marker, replacement)
+
+
 def core():
     base = HG / 'harfang3d/core-package/core'
     if not (base / 'shader/openpbr.hps').is_file():
@@ -81,8 +87,29 @@ def core():
             program = json.loads(src.read_bytes())
             program['features'] = ['OptionalBaseColorOpacityMap']
             write(dest, json.dumps(program, indent=2))
+        elif src.name == 'compositing_fs.sc':
+            code = src.read_text('utf8')
+            code = substitute(code, 'vec3 color = in_sample.xyz;\n\tfloat alpha = in_sample.w;\n#else',
+                              'vec3 color = in_sample.xyz;\n\tfloat alpha = in_sample.w;\n'
+                              + (ROOT / 'game/shaders/edge_blur.sc').read_text('utf8') + '\n#else')
+            marker = 'color = ApplyVignette(color, v_texcoord0);'
+            write(dest, substitute(code, marker, marker + '\n'
+                                   + (ROOT / 'game/shaders/grain.sc').read_text('utf8')))
+        elif src.name == 'openpbr_vs.sc':
+            # Carry the atlas coordinates into the depth-only variant too.
+            code = src.read_text('utf8')
+            write(dest, substitute(code, 'void main() {', '''void main() {
+#if DEPTH_ONLY == 1 && USE_BASE_COLOR_OPACITY_MAP
+    vTexCoord0 = a_texcoord0;
+#endif'''))
         elif src.name == 'openpbr_fs.sc':
             code = src.read_text('utf8')
+            code = substitute(code, 'void main() {', '''void main() {
+#if USE_BASE_COLOR_OPACITY_MAP
+    // Clip before depth, velocity and normal output, not just the visible pass.
+    if (uOpenPBRSpecular.w == 6.0 && texture2D(uBaseOpacityMap, vTexCoord0).a < fract(uOpenPBRSpecularColor.w))
+        discard;
+#endif''')
             key = 'color = mix(color + emission, uFogColor.rgb, fog);'
             if key not in code:
                 raise ValueError('Unexpected OpenPBR revision')
@@ -91,7 +118,7 @@ def core():
     float lambert = dot(N, normalize(vec3(-0.4, 0.8, -0.5)));
     float bands = 0.32 + 0.34*smoothstep(-0.15, -0.07, lambert)
                        + 0.44*smoothstep(0.52, 0.60, lambert);
-    color = mix(color, base.rgb * bands, 0.8);
+    color = mix(color, base.rgb * bands, mix(0.76, 0.36, m.metalness));
     color = max(vec3_splat(0.0), (color - vec3_splat(0.045)) * 1.15);
     color *= mix(vec3(0.68,0.78,1.0),vec3(1.04,0.95,0.84),uAmbientColor.r);
     vec3 sky = pow(uFogColor.rgb, vec3_splat(1.94));
@@ -100,14 +127,22 @@ def core():
     } else if (uOpenPBRSpecular.w == 2.0) {
         color = sky * vec3(0.20,0.27,0.44);
     } else if (uOpenPBRSpecular.w == 3.0) {
-        color = base.rgb * (0.32 + bands * 0.73) * uAmbientColor.rgb * 1.55;
+        vec3 rock = base.rgb * (0.32 + bands * 0.73) * uAmbientColor.rgb * 1.55;
+        color = mix(rock, color, 0.18);
     } else if (uOpenPBRSpecular.w == 4.0) {
         if (base.a < 0.12) discard;
         color = base.rgb * 1.7;
     } else if (uOpenPBRSpecular.w == 5.0) {
         color = vec3(0.65, 0.95, 1.0);
+    } else if (uOpenPBRSpecular.w == 6.0) {
+        color = base.rgb;
+        base.a = 1.0;
     }
-    color = mix(color + emission, sky, fog);"""))
+    color = mix(color + emission, sky, fog);
+#if FORWARD_PIPELINE_AAA
+    if (floor(uOpenPBRSpecularColor.w) == 2.0) color = irradiance;
+    if (floor(uOpenPBRSpecularColor.w) == 3.0) color = vec3_splat(ssr.a);
+#endif"""))
         else:
             copy(src, dest)
     shaders = ASSETS / 'core/shader'
