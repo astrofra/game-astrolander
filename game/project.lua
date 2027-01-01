@@ -28,19 +28,17 @@ function Project:screen(name)
 	self.state, self.age = name, 0
 	self.menus.focus = 1
 	self.menus.buttons = {}
-	if name == "title" then
+	if name == "title" or name == "ending" then
 		if self.level then
 			self.level:close()
 			self.level, self.scene, self.hud = nil, nil, nil
 		end
-		self.audio:music("audio/music/chill_main_menu_music.ogg")
+		self.audio:music(name == "title" and "audio/music/chill_main_menu_music.ogg" or "audio/music/bouncy_optimism.ogg")
 	elseif name == "logo" then
 		self.audio:play("sfx_startup_sound")
 	elseif name == "paused" then
 		self.audio:thrust(0, 0)
 		self.audio:play("gui_game_pause")
-	elseif name == "ending" then
-		self.audio:music("audio/music/bouncy_optimism.ogg")
 	end
 end
 

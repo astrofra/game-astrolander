@@ -5,17 +5,33 @@ local handlers = {}
 function Mobiles:init(level)
 	self.level, self.world = level, level.world
 	self.actors = {}
+	local children = {}
 	for _, item in ipairs(self.world.data.nodes) do
+		if item.link then
+			local list = children[item.link + 1] or {}
+			list[#list + 1] = item
+			children[item.link + 1] = list
+		end
+	end
+	for index, item in ipairs(self.world.data.nodes) do
 		if handlers[item.script] then
 			item.args = item.args or {}
 			item.siblings = self.world.groups[item.parent]
 			item.clock = 0
 			self.actors[#self.actors + 1] = item
 		end
+		if item.script == "SeaPlantOscillation" or item.script == "GodRayOscillation" then
+			item.children = children[index] or {}
+			item.phase = hg.Deg(15 + (index * 47) % 90)
+			for _, child in ipairs(item.children) do
+				child.scale = child.tr:GetScale()
+			end
+		end
 		if item.role == "max_position" and item.link then
 			self.world.data.nodes[item.link + 1].height = item.pos.y
 		elseif item.script == "HomingMine" then
 			local p = self.world.physics
+			item.lamp = item.siblings.mine_mesh.node:GetObject():GetMaterial(1)
 			p:NodeSetLinearFactor(item.node, hg.Vec3(1, 1, 0))
 			p:NodeSetAngularFactor(item.node, hg.Vec3(0, 0, 0.2))
 			p:NodeSetDeactivation(item.node, false)
@@ -117,10 +133,19 @@ function handlers.HomingMine(self, item, dt)
 	end
 	local target = item.pos - pos
 	local hunting = (item.wake or 0) >= 1.5
+	local status = hunting and "hunting" or d < 7 and "alert" or "idle"
+	if item.status ~= status then
+		local color = hunting and hg.Vec4(1, 0, 0, 110)
+			or d < 7 and hg.Vec4(1, 0.4, 0, 100) or hg.Vec4(0.1, 1, 0, 85)
+		hg.SetMaterialValue(item.lamp, "uOpenPBREmission", color)
+		item.status = status
+	end
+	local force = 35
 	if hunting then
 		target = to_ship
+		force = 10 * math.max(0.1, math.min(1, 0.1 + (d - 1) * 0.225))
 	end
-	local acceleration = target * ((hunting and 10 or 35) / math.max(1, hg.Len(target)))
+	local acceleration = target * (force / math.max(1, hg.Len(target)))
 	local drag = p:NodeGetLinearVelocity(item.node) * (hunting and 0.9 or 6)
 	p:NodeAddForce(item.node, (acceleration - drag + hg.Vec3(0, 9.81, 0)) * 5)
 end
@@ -137,7 +162,8 @@ function Mobiles:explode(item)
 	ship.physics:NodeAddImpulse(ship.node, away * (5 * ship.mass / math.max(0.1, hg.Len(away))))
 	ship.physics:NodeDestroyPhysics(item.node)
 	item.node:Disable()
-	self.level:emit(origin, "hit", 35)
+	self.level:emit(origin, "hit", 15, 1)
+	self.level:emit(origin, "dust", 20, 3)
 	self.level.audio:play("sfx_explode")
 end
 
@@ -164,10 +190,43 @@ function handlers.MobileLazerGun(self, item, dt)
 	beam.MobileLazerBeam_mesh.tr:SetScale(hg.Vec3(distance / 10, 1, 1))
 end
 
+function handlers.MobileDeadlySlime(self, item)
+	if item.clock < (item.nextBubble or 0) then
+		return
+	end
+	local g = item.siblings
+	local a = hg.GetT(g.bubble_spawn_0.node:GetWorld())
+	local b = hg.GetT(g.bubble_spawn_1.node:GetWorld())
+	local args = g.deadzone_bubble_emitter.args
+	self.level:emit(a + (b - a) * math.random(), "bubble", 1, args.particle_life)
+	item.nextBubble = item.clock + args.emit_freq
+end
+
+function handlers.ParticleEmitter(self, item)
+	if item.role == "artifact_sparkle_emitter" and not item.parent.collected
+		and item.clock >= (item.nextSpark or 0) then
+		local pos = hg.GetT(item.node:GetWorld())
+		self.level:emit(pos, "spark", 1, item.args.particle_life)
+		item.nextSpark = item.clock + item.args.emit_freq
+	end
+end
+
+function handlers.AlphaFlicker(self, item)
+	if self.level.ship.shield then
+		local mat = item.node:GetObject():GetMaterial(0)
+		hg.SetMaterialValue(mat, "uOpenPBRBaseColor", hg.Vec4(1, 1, 1, 0.4 + 0.45 * math.random()))
+	end
+end
+
 function handlers.SeaPlantOscillation(self, item)
 	local a = item.args
-	local angle = hg.Deg(a.amplitude) * math.sin(item.clock * a.freq * 2 * math.pi)
-	item.tr:SetRot(item.rot + hg.Vec3(0, 0, angle))
+	local angle = item.clock * a.freq * 2 * math.pi
+	for i, child in ipairs(item.children) do
+		local phase = angle + (i - 1) * item.phase
+		local d = item.script == "GodRayOscillation" and hg.Vec3(0, 0, math.sin(phase))
+			or hg.Vec3(0.1 * math.sin(phase), 0, 0.025 * math.cos(phase))
+		child.tr:SetScale(child.scale + d * a.amplitude)
+	end
 end
 handlers.GodRayOscillation = handlers.SeaPlantOscillation
 

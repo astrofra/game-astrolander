@@ -3,7 +3,8 @@ local hg = require("harfang")
 local actions = {
 	"title", "options", "language", "language", "language", "language", "language", "back",
 	"credits", "back", "select", "next", "launch", "previous", "launch", "flight",
-	"paused", "help", "back", "resume", "lost", "restart", "score", "story", "ending", "title"
+	"paused", "help", "back", "resume", "lost", "restart", "score", "story", "ending",
+	"photo1", "photo2", "photo3", "title"
 }
 
 return function(p, frame)
@@ -19,6 +20,8 @@ return function(p, frame)
 			for i = 1, 229 do
 				p.level:update(1/60, i > 136, i > 136)
 			end
+		elseif action:match("^photo") then
+			p.age = 6 + (tonumber(action:sub(-1)) - 1) * 17
 		elseif action == "score" then
 			p:complete(p.level)
 			p:screen("score")

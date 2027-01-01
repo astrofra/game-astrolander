@@ -31,14 +31,18 @@ function Level:init(project, index)
 	self.audio:music(self.world.data.music_filename)
 end
 
-function Level:emit(pos, kind, count)
+function Level:emit(pos, kind, count, duration)
 	if #self.effects > 180 or hg.Len(self.ship.position - pos) > 40 then
 		return
 	end
 	for _ = 1, count do
 		local speed = kind == "dust" and 3 or 8
 		local v = hg.Vec3(math.random() - 0.5, math.random() - 0.25, 0) * speed
-		self.effects[#self.effects + 1] = {pos=pos, velocity=v, kind=kind, life=0.25 + 0.45 * math.random()}
+		if kind == "bubble" then
+			v = hg.Vec3(math.random() - 0.5, 1 + math.random(), 0)
+		end
+		local life = duration or (0.25 + 0.45 * math.random())
+		self.effects[#self.effects + 1] = {pos=pos, velocity=v, kind=kind, life=life, duration=life}
 	end
 end
 
@@ -54,11 +58,6 @@ function Level:collect(item)
 		self.ship.fuel = 100
 	elseif role == "BonusHeal" then
 		self.ship.life = 100
-	elseif role == "BonusFez" then
-		local hat = self.world.by_name.hat
-		if hat then
-			hat.node:Enable()
-		end
 	else
 		self.timers[role] = 10
 	end

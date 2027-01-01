@@ -92,6 +92,8 @@ def core():
     } else if (uOpenPBRSpecular.w == 4.0) {
         if (base.a < 0.12) discard;
         color = base.rgb * 1.7;
+    } else if (uOpenPBRSpecular.w == 5.0) {
+        color = vec3(0.65, 0.95, 1.0);
     }
     color = mix(color + emission, sky, fog);"""))
         else:
@@ -100,6 +102,8 @@ def core():
     for suffix in ('vs.sc', 'varying.def'):
         copy(base / f'shader/font_{suffix}', shaders / f'sprite_{suffix}')
     copy(ROOT / 'game/shaders/sprite_fs.sc', shaders / 'sprite_fs.sc')
+    for file in ('smoke.tga', 'solid_bubble_color.png', 'glow_additive.tga'):
+        copy(SRC / 'graphics' / file, ASSETS / 'ui' / file)
     for folder in ('audio', 'ui'):
         for src in (SRC / folder).rglob('*'):
             if src.suffix.lower() == '.wav':
@@ -115,6 +119,14 @@ def locales():
         data = (SRC / f'scripts/locale_{code}.nut').read_text('utf-8-sig')
         pairs = re.findall(r'^\s*(\w+)\s*=\s*"([^"]*)"', data, re.M)
         languages[code] = {k: re.sub(r'~~Size\(\d+\)', '', v.replace('\\n', '\n')) for k,v in pairs}
+        # Keep the original localized credits, including array-valued contributor names.
+        for i, block in enumerate(re.findall(r'\{\s*desc\s*=([^}]+)\}', data)):
+            desc, *names = re.findall(r'"([^"]*)"', block.split('note')[0])
+            languages[code][f'credit_role_{i}'] = desc
+            languages[code][f'credit_names_{i}'] = '   /   '.join(names)
+            note = re.search(r'note\s*=\s*"([^"]+)"', block)
+            if note:
+                languages[code]['credit_note'] = note[1]
     write(ASSETS / 'locale.lua', 'return ' + serialize(languages) + '\n')
 
 

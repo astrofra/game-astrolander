@@ -57,9 +57,11 @@ function Hud:effects(ui)
 		local d = fx.pos - cam
 		local x = 640 + (d.x*c + d.y*s) * scale / d.z
 		local y = 360 - (d.y*c - d.x*s) * scale / d.z
-		local size = (fx.kind == "dust" and 32 or 14) * fx.life
-		local color = fx.kind == "dust" and ui.white or fx.kind == "spark" and ui.cream or ui.red
-		ui:rect(x, y, size, size, hg.Vec4(color.x, color.y, color.z, fx.life), "minimap_brush_0.png", fx.life*6)
+		local fade = fx.life / fx.duration
+		local size = (fx.kind == "dust" and 32 or 16) * math.sqrt(fade)
+		local file = fx.kind == "dust" and "smoke.tga" or fx.kind == "bubble" and "solid_bubble_color.png" or "glow_additive.tga"
+		local color = (fx.kind == "hit" or fx.kind == "laser") and ui.red or ui.white
+		ui:rect(x-size/2, y-size/2, size, size, hg.Vec4(color.x, color.y, color.z, fade), file, fx.life*6)
 	end
 end
 
@@ -84,10 +86,12 @@ function Hud:draw(ui)
 	ui:text(string.format("%02d:%05.2f", level.time // 60, level.time % 60), 1190, 33, 32, ui.blue)
 	if level.target and level.phase == "flight" then
 		local d = level.target - ship.position
-		local angle = math.atan(-d.y, d.x)
+		local angle = math.atan(-d.y, d.x) + level.camera.roll
 		local x, y = 640 + 112*math.cos(angle), 360 + 112*math.sin(angle)
-		ui:rect(x - 10, y - 5, 20, 10, ui.cream, "title_navigation_red_right.png", angle)
-		ui:text(math.floor(hg.Len(d)) .. " m", x, y + 20, 22, ui.ink, nil, true)
+		ui:rect(x - 17, y - 17, 34, 34, ui.ink, nil, angle, 2)
+		ui:rect(x - 13, y - 13, 26, 26, ui.cream, nil, angle, 2)
+		ui:rect(x - 26, y + 18, 52, 23, ui.shade)
+		ui:text(math.floor(hg.Len(d)) .. " m", x, y + 29, 22, ui.cream, nil, true)
 	end
 	local row = 0
 	for name, seconds in pairs(level.timers) do

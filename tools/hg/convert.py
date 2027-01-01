@@ -105,6 +105,10 @@ def materialize(name, scene):
         if 'thrust_flame' in key:
             mat['blend_mode'] = 'alpha'
             effect = 4
+        if 'god_ray' in key:
+            mat['blend_mode'] = 'alpha'
+            color[3] = 0.095
+            effect = 5
         if 'bonus' in key or 'deadzone' in key:
             emission = [*color[:3], 40]
         mat['values'] = [dict(name='uOpenPBR' + k, type='vec4', value=v)

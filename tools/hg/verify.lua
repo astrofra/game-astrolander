@@ -103,6 +103,19 @@ return function(project, index)
 			check_lift(level)
 		end
 		for _, item in ipairs(level.pickups) do
+			if item.role:match("^Bonus") and not item.collected then
+				position(level, item.pos)
+				assert(item.collected, item.key)
+				if item.role == "BonusFuel" then
+					assert(ship.fuel == 100)
+				elseif item.role == "BonusHeal" then
+					assert(ship.life == 100)
+				else
+					assert(level.timers[item.role])
+				end
+			end
+		end
+		for _, item in ipairs(level.pickups) do
 			if item.role == "Artifact" and not item.collected then
 				position(level, item.pos)
 				if not item.collected then

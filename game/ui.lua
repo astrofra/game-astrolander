@@ -64,7 +64,7 @@ function UI:texture(file)
 end
 
 -- Screen space in pixels from the top left. Rotate around the rectangle centre.
-function UI:rect(x, y, w, h, color, file, angle)
+function UI:rect(x, y, w, h, color, file, angle, mode)
 	local tex = self:texture(file or "hud_button.png")
 	local c, s = math.cos(angle or 0), math.sin(angle or 0)
 	for i, t in ipairs(uv) do
@@ -73,7 +73,7 @@ function UI:rect(x, y, w, h, color, file, angle)
 		self.quad:Begin(i - 1):SetPos(p):SetTexCoord0(t):End()
 	end
 	local uniforms = {hg.MakeUniformSetValue("u_color", color or white),
-		hg.MakeUniformSetValue("u_mode", hg.Vec4(file and 0 or 1, 0, 0, 0))}
+		hg.MakeUniformSetValue("u_mode", hg.Vec4(mode or (file and 0 or 1), 0, 0, 0))}
 	hg.DrawTriangles(view, indices, self.quad, self.sprite_program, uniforms, tex.uniform, self.state)
 end
 

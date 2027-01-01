@@ -81,6 +81,10 @@ end
 
 function Menus:update(key)
 	local p, ui = self.p, self.ui
+	if p.state == "ending" and self.rollEnd and p.age * 48 > self.rollEnd then
+		p:screen("title")
+		return
+	end
 	local ok = key:Pressed(hg.K_Return) or key:Pressed(hg.K_Enter) or key:Pressed(hg.K_Space)
 	local escape = key:Pressed(hg.K_Escape)
 	if self.editing then
@@ -159,6 +163,40 @@ function Menus:button(action, label, x, y, w, side)
 	end
 	local size = utf8.len(label) > 24 and 26 or 32
 	ui:text(label, x, y-2, size, selected and (side and ui.cream or ui.ink) or ui.white, nil, not side)
+end
+
+function Menus:credits(ending)
+	local ui, age = self.ui, self.p.age
+	local t = ui.strings
+	local y = ending and 100 - age * 48 or 64
+	ui:text(ending and t.mission_complete or t.credits_button, 640, y, 56, ui.cream)
+	y = y + 73
+	for i = 0, 5 do
+		local names = t["credit_names_" .. i]
+		if i == 1 and names == "Pehesse" then
+			names = "Camille Coq (Pehesse)"
+		end
+		ui:text(t["credit_role_" .. i], 640, y, 26, ui.blue, nil, true)
+		ui:text(names, 640, y + 29, #names > 75 and 22 or 32, ui.white, nil, true)
+		if i == 3 then
+			ui:text(t.credit_note, 640, y + 56, 22, ui.cream, nil, true)
+			y = y + 23
+		end
+		y = y + (ending and 104 or 68)
+		if ending and i % 2 == 1 then
+			local frame = math.floor(age * 8) % 2 == 0 and "a" or "b"
+			local file = string.format("photo_%d_%s.jpg", i // 2, frame)
+			if y < 720 and y > -512 then
+				ui:image(file, 331, y, 618, 512)
+			end
+			y = y + 584
+		end
+	end
+	ui:text(t.credit_role_6 .. "     /     HARFANG 4   +   Lua 5.4   +   Bullet", 640, y, 26, ui.blue, nil, true)
+	if ending then
+		self.rollEnd = y + age * 48 + 50
+	end
+	self:button("title", t.back_to_title, ending and 150 or 640, 645, 210, "red_left")
 end
 
 function Menus:draw()
@@ -259,16 +297,7 @@ function Menus:draw()
 		self:button("restart", t.pause_restart_level, 640, 630, 216)
 		self:button("title", t.back_to_title, 331, 630, 222, "red_left")
 	elseif state == "credits" or state == "ending" then
-		ui:text(state == "ending" and t.mission_complete or t.credits_button, 640, 76, 56, ui.cream)
-		local rows = {"Game code and 3D graphics    /    Astrofra", "2D graphics    /    Camille Coq (Pehesse)",
-			"GameStart engine and additional code    /    Emmanuel Julien", "Music    /    Alex Khaskin, William Lamy, Brandon Morris",
-			"Alexandr Zhelanov and Ilya Kaplan", "AudioBank.Fm and OpenGameArt.org",
-			"Thanks to Yann van der Cruyssen, Cedric Vaniez, David Ghodsi, Thomas Simonnet, Lucas Boulestin and Marc Planard",
-			"Testers    /    Florian Belmonte, Clement Vincent and Thomas Lechaptois", "HARFANG 4.0.0    /    Lua 5.4    /    Bullet"}
-		for i, text in ipairs(rows) do
-			ui:text(text, 640, 127 + i*46, #text > 80 and 22 or 32, i % 3 == 0 and ui.blue or ui.white, nil, true)
-		end
-		self:button("title", t.back_to_title, 640, 633, 210, "red_left")
+		self:credits(state == "ending")
 	end
 end
 
