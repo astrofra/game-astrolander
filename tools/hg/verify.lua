@@ -32,16 +32,16 @@ end
 local function check_camera(level)
 	local camera = Camera(level.world)
 	local still = hg.Vec3(0, 0, 0)
-	local pad = hg.Vec3(8, 0, 0)
-	local ceiling = hg.Vec3(8, 27.5, 0)
-	local open = camera:target_pitch(pad, still)
-	local wall = camera:target_pitch(hg.Vec3(3, 0, 0), still)
-	local roof = camera:target_pitch(ceiling, still)
-	local approach = camera:target_pitch(pad, hg.Vec3(-20, 0, 0))
-	local drop = camera:target_pitch(pad, hg.Vec3(0, -8, 0))
-	assert(open > hg.Deg(8), "Camera missed the landing surface")
-	assert(math.max(wall, roof, approach, drop) < hg.Deg(3), "Camera obscures a close obstacle")
-	-- Even a sudden change in clearance should never snap or overshoot.
+	local pad = level.world.player.pos
+	local landing = level.home + hg.Vec3(0, 2, 0)
+	local away = pad + hg.Vec3(pad.x < landing.x and -12 or 12, 0, 0)
+	assert(camera.pitch == hg.Deg(10) and camera:target_pitch(landing) == hg.Deg(10))
+	assert(camera:target_pitch(away) == 0, "Pitch still active away from pads")
+	for _, origin in ipairs({camera.start, camera.home}) do
+		for _, offset in ipairs({hg.Vec3(5.5, 0, 0), hg.Vec3(0, 5.5, 0)}) do
+			assert(math.abs(camera:target_pitch(origin + offset) - hg.Deg(5)) < hg.Deg(0.001))
+		end
+	end
 	local function transition(p, frames, direction)
 		local ship = {position=p, velocity=still}
 		for i = 1, frames do
@@ -51,16 +51,13 @@ local function check_camera(level)
 			assert(delta >= -hg.Deg(0.001) and delta < hg.Deg(0.6), "Abrupt camera pitch change")
 		end
 	end
-	camera.pitch, camera.filtered_pitch = open, open
-	transition(ceiling, 40, -1)
-	assert(math.abs(camera.pitch - roof) < hg.Deg(0.5))
-	-- Repeated 200 ms openings in a tunnel must not rock the view.
-	for i = 1, 120 do
-		camera:update_pitch(i % 24 < 12 and open or roof, 1 / 60)
-		assert(math.abs(camera.pitch - roof) < hg.Deg(0.2), "Camera pitched up in a narrow gap")
-	end
-	transition(pad, 100, 1)
-	assert(math.abs(camera.pitch - open) < hg.Deg(0.5))
+	transition(away, 70, -1)
+	assert(camera.pitch == 0)
+	transition(landing, 60, 1)
+	assert(camera.pitch > hg.Deg(9.5))
+	local fixed = Camera(level.world, 0)
+	fixed:update({position=landing, velocity=still}, false, 1 / 60)
+	assert(fixed.pitch == 0)
 	level.camera:apply()
 end
 
@@ -125,6 +122,7 @@ return function(project, index)
 	end
 	local level = project.level
 	check_map(project)
+	check_camera(level)
 	assert(level.world.sun:GetShadowType() == hg.LST_Map, "Missing directional shadows")
 	local split = level.world.sun:GetPSSMSplit()
 	assert(split.x < 50 and split.y > 60 and split.w > 100, "Camera zoom outside the PSSM range")
@@ -150,9 +148,11 @@ return function(project, index)
 	print("Thrust", index, ship.position.y - y, ship.fuel, ship.life, ship.speed)
 	assert(ship.fuel < 100 and ship.position.y > y + 0.2, "takeoff failed")
 	if index == 0 then
-		check_camera(level)
 		fly(level, 8, 15)
 		fly(level, 24, 18)
+		if level.camera.adaptive then
+			assert(level.camera.pitch == 0, "Camera did not level out in flight")
+		end
 		assert(level.remaining == 0)
 		fly(level, 42, 15)
 		fly(level, 42, 0, true)
