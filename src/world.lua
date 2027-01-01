@@ -18,7 +18,7 @@ function World:init(res, root, index, lighting)
 		if lighting and item.model then
 			local obj = node:GetObject()
 			local pass = assert(({shaded=0, unbaked=0, aoonly=0, ssgi=2, ssr=3, ao=4,
-				shadows=5, probe=6, curvature=7, thickness=8, noscatter=9, nobevel=10, nograin=11})[lighting],
+				shadows=5, probe=6, curvature=7, thickness=8, noscatter=9, nobevel=10, nograin=11, flatgrain=12})[lighting],
 				"Unknown lighting view " .. lighting)
 			for i = 0, obj:GetMaterialCount() - 1 do
 				local material = obj:GetMaterial(i)

@@ -49,7 +49,8 @@ def changed_pixels(before, after, threshold, crop=None):
 def check_lighting(game):
     for label, before, after, threshold in [('SSR', 'probe', 'reflected', 12), ('Surface', 'aoonly', 'shaded', 12),
                                             ('Chamfer', 'nobevel', 'shaded', 6),
-                                            ('Scattering', 'noscatter', 'shaded', 3), ('Stone grain', 'nograin', 'shaded', 3)]:
+                                            ('Scattering', 'noscatter', 'shaded', 3), ('Stone grain', 'nograin', 'shaded', 3),
+                                            ('Stone relief', 'flatgrain', 'shaded', 3)]:
         changed = changed_pixels(before, after, threshold)
         if changed < 1000:
             raise RuntimeError(f'{label} made too little difference ({changed} pixels)')
@@ -138,7 +139,8 @@ def main():
               'Astrolander frames\t160')
         screenshot('deep', 'underwater')
         for level, lighting in [(7, 'unbaked'), (7, 'shaded'), (7, 'ao'), (7, 'aoonly'), (7, 'noscatter'),
-                                (7, 'nograin'), (7, 'nobevel'), (7, 'curvature'), (7, 'thickness'), (2, 'ssgi'), (2, 'ssr'),
+                                (7, 'nograin'), (7, 'flatgrain'), (7, 'nobevel'), (7, 'curvature'), (7, 'thickness'),
+                                (2, 'ssgi'), (2, 'ssr'),
                                 (2, 'shadows'), (2, 'probe'), (2, 'shaded')]:
             name = 'reflected' if (level, lighting) == (2, 'shaded') else lighting
             log = check(name, game + [f'--level={level}', '--fixed', '--frames=136', '--lighting=' + lighting,
@@ -146,7 +148,7 @@ def main():
             # Variant 5 combines base color (bit 0) with the UV1 map (bit 2).
             if level == 7 and ('openpbr_var-5_pipe' in log) != (lighting != 'unbaked'):
                 raise RuntimeError(f'Unexpected OpenPBR ambient variant for {lighting}')
-            if name not in ('nograin', 'noscatter'):
+            if name not in ('nograin', 'flatgrain', 'noscatter'):
                 screenshot(name, name)
         check_lighting(game)
     if args.archive:

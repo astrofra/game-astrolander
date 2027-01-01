@@ -2,6 +2,19 @@
     vec3 surfaceAtlas = texture2D(uAmbientMap, vTexCoord1).rgb;
     float stoneGrain = 0.0;
     if (uOpenPBRSpecular.w == 3.0) {
+        // Independent channels at two scales, fixed to the mesh and mip filtered.
+        vec3 p = vStonePosition * uStoneFinish.z;
+        vec3 fine = p * 2.5;
+        vec3 w = vStoneWeights / max(dot(vStoneWeights, vec3_splat(1.0)), 0.0001);
+        vec3 coarseNoise = texture2D(uStoneNoise, p.yz).rgb * w.x
+                         + texture2D(uStoneNoise, p.zx).gbr * w.y
+                         + texture2D(uStoneNoise, p.xy).brg * w.z;
+        vec3 fineNoise = texture2D(uStoneNoise, fine.yz).gbr * w.x
+                       + texture2D(uStoneNoise, fine.zx).brg * w.y
+                       + texture2D(uStoneNoise, fine.xy).rgb * w.z;
+        vec3 noise = mix(coarseNoise, fineNoise, 0.5) - vec3_splat(0.5);
+        float strength = floor(uOpenPBRSpecularColor.w) == 11.0 ? 0.0 : uStoneFinish.x;
+
         // Convert barycentric coordinates to pixel distances. Keep a single
         // flat facet along the closest convex edge, even as the camera zooms.
         vec3 sx = dFdx(vStoneEdge);
@@ -11,23 +24,27 @@
         vec3 axis = nearest == pixels.x ? vec3(1,0,0) : (nearest == pixels.y ? vec3(0,1,0) : vec3(0,0,1));
         vec3 dx = dFdx(vWorldPos);
         vec3 dy = dFdy(vWorldPos);
-        vec3 tangent = cross(dy, N) * dot(axis, sx) + cross(N, dx) * dot(axis, sy);
-        tangent *= -sign(dot(dx, cross(dy, N)));
+        vec3 tx = cross(dy, N);
+        vec3 ty = cross(N, dx);
+        float det = dot(dx, tx);
+        vec3 tangent = tx * dot(axis, sx) + ty * dot(axis, sy);
+        tangent *= -sign(det);
         tangent /= max(length(tangent), 1e-8);
-        float bevel = 1.0 - smoothstep(1.3, 2.3, nearest);
+        // Vary the width before curvature attenuates the grain on polished edges.
+        float width = 2.8 + clamp(4.0 * strength * noise.x, -0.75, 0.75);
+        float bevel = 1.0 - smoothstep(width - 0.5, width + 0.5, nearest);
         float angle = clamp(uStoneFinish.w, 0.0, 60.0) * 0.017453293;
         if (floor(uOpenPBRSpecularColor.w) != 10.0)
             N = normalize(N + tangent * (tan(angle) * bevel));
-        // Triplanar blue noise stays continuous across UV1 seams. Use a
-        // stationary tile with mip filtering, independent of the AAA frame.
-        vec3 p = vStonePosition * uStoneFinish.z;
-        vec3 samples = vec3(texture2D(uStoneNoise, p.yz).r,
-                            texture2D(uStoneNoise, p.zx).g,
-                            texture2D(uStoneNoise, p.xy).b);
-        float noise = dot(samples - vec3_splat(0.5), vStoneWeights) / max(dot(vStoneWeights, vec3_splat(1.0)), 0.0001);
         float edge = smoothstep(0.52, 0.83, surfaceAtlas.g);
-        if (floor(uOpenPBRSpecularColor.w) == 11.0) noise = 0.0;
-        stoneGrain = uStoneFinish.x * noise * (1.0 - 0.93 * edge);
-        orm.g = clamp(orm.g * (1.0 - uStoneFinish.y * edge) + stoneGrain * 0.37, 0.12, 1.0);
+        float finish = strength * (1.0 - 0.93 * edge);
+        stoneGrain = finish * noise.x;
+        // Project the local noise vector into the world-space tangent plane.
+        // Both the AAA prepass and the colour pass see the same microrelief.
+        vec3 slope = tx * dot(noise, dFdx(vStonePosition)) + ty * dot(noise, dFdy(vStonePosition));
+        slope *= sign(det) / max(abs(det), 1e-8);
+        float relief = floor(uOpenPBRSpecularColor.w) == 12.0 ? 0.0 : finish;
+        N = normalize(N + slope * (0.64 * relief));
+        orm.g = clamp(orm.g * (1.0 - uStoneFinish.y * edge) + 0.95 * relief * noise.x, 0.12, 1.0);
     }
 #endif

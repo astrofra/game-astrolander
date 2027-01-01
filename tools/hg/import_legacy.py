@@ -61,7 +61,7 @@ def core():
                                    'OptionalAmbientMap']
             program['uniforms'].extend([
                 dict(name='uStoneNoise', type='Sampler', channel=3, value='core/noise/LDR_RGBA_0.png'),
-                dict(name='uStoneFinish', type='Vec4', value=[0.24, 0.32, 0.19, 45],
+                dict(name='uStoneFinish', type='Vec4', value=[0.58, 0.32, 0.19, 45],
                      ui=dict(group='Stone', fields=[
                          dict(channel='x', label='Grain', min=0, max=1),
                          dict(channel='y', label='Edge polish', min=0, max=1),

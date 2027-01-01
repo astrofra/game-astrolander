@@ -184,7 +184,9 @@ The `.geo` stores UV1 per triangle corner. The scene binds one linear BC7 textur
 
 OpenPBR uses `uOpenPBRSurface.xy` to control curvature contrast and light scattered through thin areas. The game warms this contribution using the directional sun. This approximates subsurface scattering without tracing light through the volume at runtime. Use `--lighting=noscatter` to isolate its contribution by comparison with `shaded`.
 
-The block shader samples the fixed tile `core/noise/LDR_RGBA_0.png` on three planes in scaled object coordinates. The grain moves with the mesh and fades by up to 93 percent on convex edges. The stone starts at 0.55 roughness and about 0.30 on top faces. Polished edges reduce roughness by up to 32 percent in the prepass and colour pass. The Stone controls in `openpbr.hps` expose grain strength, polish, tile frequency and chamfer angle through `uStoneFinish`. Use `--lighting=nograin` to inspect the polished stone without the grain.
+The block shader mixes two layers of blue noise 50/50. The fine layer uses a different channel of `core/noise/LDR_RGBA_0.png` on each projection plane and repeats 2.5 times as often. Both layers use scaled object coordinates so the grain moves with the mesh. The mix changes colour and roughness. The shader also projects the noise vector onto the surface to perturb the normal in both the AAA prepass and the colour pass. This keeps reflections consistent with the lighting.
+
+The stone starts at 0.55 roughness and about 0.30 on top faces. Convex edges lose up to 93 percent of the grain and 32 percent of the base roughness. The Stone controls in `openpbr.hps` expose grain strength, polish, tile frequency and chamfer angle through `uStoneFinish`. Compare `--lighting=shaded` with `--lighting=flatgrain` to isolate the normal and roughness changes. Use `--lighting=nograin` to disable both noise layers entirely.
 
 #### Thin chamfers
 
@@ -192,7 +194,7 @@ The block shader samples the fixed tile `core/noise/LDR_RGBA_0.png` on three pla
 | --- | --- |
 | ![Original normals along the square blocks](img/harfang/nobevel.png) | ![Fine light-catching facets along the raised blocks](img/harfang/shaded.png) |
 
-`tools/hg/bevel.py` matches triangle edges across UV seams on the 104 block meshes. It marks convex joins and excludes coplanar diagonals and concave corners. UV2 stores the triangle corner index and a tagged three-bit mask. The batch refuses to overwrite an unrelated UV2 channel. OpenPBR reconstructs barycentric coordinates and uses screen derivatives to keep the simulated facet about two pixels wide per visible face. The normal turns by 45 degrees with a one-pixel transition. This changes lighting and reflections while preserving the original silhouettes and Bullet collision meshes.
+`tools/hg/bevel.py` matches triangle edges across UV seams on the 104 block meshes. It marks convex joins and excludes coplanar diagonals and concave corners. UV2 stores the triangle corner index and a tagged three-bit mask. The batch refuses to overwrite an unrelated UV2 channel. OpenPBR reconstructs barycentric coordinates and uses screen derivatives to keep the simulated facet 2.8 pixels wide on average per visible face. The same two noise layers vary this width by up to 0.75 pixels before the polish attenuates the grain. The normal turns by 45 degrees with a one-pixel transition. This changes lighting and reflections while preserving the original silhouettes and Bullet collision meshes.
 
 ### Rendering and interface
 
