@@ -55,10 +55,18 @@ def core():
         dest = ASSETS / 'core' / src.relative_to(base)
         if src.name == 'openpbr.hps':
             program = json.loads(src.read_bytes())
-            if 'OptionalAmbientMap' not in program['features']:
-                raise ValueError('The import requires HARFANG 4.1 OpenPBR')
+            if not any(v['name'] == 'uOpenPBRSurface' for v in program['uniforms']):
+                raise ValueError('The import requires HARFANG 4.1.1 OpenPBR')
             program['features'] = ['OptionalBaseColorOpacityMap', 'OptionalOcclusionRoughnessMetalnessMap',
                                    'OptionalAmbientMap']
+            program['uniforms'].extend([
+                dict(name='uStoneNoise', type='Sampler', channel=3, value='core/noise/LDR_RGBA_0.png'),
+                dict(name='uStoneFinish', type='Vec4', value=[0.24, 0.32, 0.19, 0],
+                     ui=dict(group='Stone', fields=[
+                         dict(channel='x', label='Grain', min=0, max=1),
+                         dict(channel='y', label='Edge polish', min=0, max=1),
+                         dict(channel='z', label='Noise tiles per metre', min=0, max=1)]))
+            ])
             write(dest, json.dumps(program, indent=2))
         elif src.name == 'compositing_fs.sc':
             code = src.read_text('utf8')
@@ -84,15 +92,25 @@ def core():
                   'return (irradiance + ambient) * diffuse + specularScale * (radiance * first + irradiance * multiple);',
                   'reflection = specularScale * radiance * first;\n'
                   '\treturn (irradiance + ambient) * diffuse + specularScale * irradiance * multiple;'))
+        elif src.name == 'openpbr_varying.def':
+            write(dest, src.read_text('utf8') + '\nvec3 vStonePosition : TEXCOORD9;\nvec3 vStoneWeights : TEXCOORD10;\n')
         elif src.name == 'openpbr_vs.sc':
             # Carry the atlas coordinates into the depth-only variant too.
-            code = src.read_text('utf8')
+            code = substitute(src.read_text('utf8'), 'vWorldPos, vNormal,', 'vWorldPos, vNormal, vStonePosition, vStoneWeights,')
+            code = substitute(code, 'vTexCoord1 = a_texcoord1;', '''vTexCoord1 = a_texcoord1;
+    // Scale object coordinates to metres. Moving platforms carry the grain with them.
+    vStonePosition = a_position * vec3(length(x), length(y), length(z));
+    vStoneWeights = (n*n) * (n*n);''')
             write(dest, substitute(code, 'void main() {', '''void main() {
 #if DEPTH_ONLY == 1 && USE_BASE_COLOR_OPACITY_MAP
     vTexCoord0 = a_texcoord0;
 #endif'''))
         elif src.name == 'openpbr_fs.sc':
-            code = src.read_text('utf8')
+            code = substitute(src.read_text('utf8'), 'vWorldPos, vNormal,', 'vWorldPos, vNormal, vStonePosition, vStoneWeights,')
+            code = substitute(code, 'SAMPLER2D(uAmbientMap, 6);',
+                              'SAMPLER2D(uAmbientMap, 6);\nSAMPLER2D(uStoneNoise, 3);\nuniform vec4 uStoneFinish;')
+            # Share the atlas sample between roughness, AO and the painted lighting.
+            code = substitute(code, 'vec3 surfaceAtlas = texture2D(uAmbientMap, vTexCoord1).rgb;\n\torm.r', 'orm.r')
             code = substitute(code, 'radiance = mix(radiance, ssr.rgb, ssr.a);',
                               'if (floor(uOpenPBRSpecularColor.w) != 6.0)\n'
                               '\t\tradiance = radiance * (1.0 - saturate(ssr.a)) + ssr.rgb;')
@@ -100,7 +118,8 @@ def core():
             code = substitute(code, marker, marker + '''
     // Smooth the tops of the landing surfaces in both the SSR and color passes.
     if (uOpenPBRSpecular.w == 3.0)
-        orm.g *= mix(1.0, 0.55, smoothstep(0.67, 0.98, N.y));''')
+        orm.g *= mix(1.0, 0.55, smoothstep(0.67, 0.98, N.y));
+''' + (ROOT / 'tools/hg/shaders/stone.sc').read_text('utf8'))
             code = substitute(code, 'color += orm.r * OpenPBRIndirect(',
                               'vec3 reflection;\n\tcolor += orm.r * OpenPBRIndirect(')
             code = substitute(code, 'radiance, brdf, specularScale);',
@@ -111,11 +130,12 @@ def core():
     if (uOpenPBRSpecular.w == 6.0 && texture2D(uBaseOpacityMap, vTexCoord0).a < fract(uOpenPBRSpecularColor.w))
         discard;
 #endif''')
-            key = 'color = mix(color + emission, uFogColor.rgb, fog);'
-            if key not in code:
-                raise ValueError('Unexpected OpenPBR revision')
+            key = '''#if USE_AMBIENT_MAP
+	color = OpenPBRBakedSurface(m, color, surfaceAtlas, uOpenPBRSurface.xy, dot(N, -uLightDir[0].xyz), uLightDiffuse[0].rgb, visibility);
+#endif
+	color = mix(color + emission, uFogColor.rgb, fog);'''
             # Keep AAA velocity, depth, indirect and specular. Soften the steps at grazing angles.
-            write(dest, code.replace(key, """
+            write(dest, substitute(code, key, """
     float lambert = dot(N, normalize(vec3(-0.4, 0.8, -0.5)));
     float bands = 0.32 + 0.34*smoothstep(-0.15, -0.07, lambert)
                        + 0.44*smoothstep(0.52, 0.60, lambert);
@@ -142,6 +162,14 @@ def core():
         color = base.rgb;
         base.a = 1.0;
     }
+#if USE_AMBIENT_MAP
+    // Apply the baked response to the painted stone before adding the reflection.
+    color *= 1.0 + stoneGrain;
+    vec3 warmSun = uLightDiffuse[0].rgb * vec3(1.85, 1.0, 0.44);
+    vec2 response = uOpenPBRSurface.xy;
+    if (floor(uOpenPBRSpecularColor.w) == 9.0) response.y = 0.0;
+    color = OpenPBRBakedSurface(m, color, surfaceAtlas, response, dot(N, -uLightDir[0].xyz), warmSun, visibility);
+#endif
     // Keep reflected radiance in linear space through the AAA composite.
     if (uOpenPBRSpecular.w == 3.0)
         reflection *= 1.0 + 1.15 * smoothstep(0.55, 1.0, N.y);
@@ -153,6 +181,13 @@ def core():
     if (floor(uOpenPBRSpecularColor.w) == 3.0) color = vec3_splat(ssr.a);
     if (floor(uOpenPBRSpecularColor.w) == 4.0) color = vec3_splat(orm.r);
     if (floor(uOpenPBRSpecularColor.w) == 5.0) color = vec3_splat(visibility);
+    if (floor(uOpenPBRSpecularColor.w) == 7.0 || floor(uOpenPBRSpecularColor.w) == 8.0) {
+        color = vec3_splat(0.0);
+#if USE_AMBIENT_MAP
+        float channel = floor(uOpenPBRSpecularColor.w) == 7.0 ? surfaceAtlas.g : surfaceAtlas.b;
+        color = vec3_splat(pow(channel, 1.0 / max(uAAAParams[1].y, 0.001)));
+#endif
+    }
 #endif"""))
         else:
             copy(src, dest)

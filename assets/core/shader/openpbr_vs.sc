@@ -1,5 +1,5 @@
 $input a_position, a_normal, a_texcoord0, a_texcoord1, a_tangent, a_bitangent, a_indices, a_weight
-$output vWorldPos, vNormal, vTexCoord0, vTexCoord1, vTangent, vBinormal, vLinearShadowCoord0, vLinearShadowCoord1, vLinearShadowCoord2, vLinearShadowCoord3, vSpotShadowCoord, vProjPos, vPrevProjPos
+$output vWorldPos, vNormal, vStonePosition, vStoneWeights, vTexCoord0, vTexCoord1, vTangent, vBinormal, vLinearShadowCoord0, vLinearShadowCoord1, vLinearShadowCoord2, vLinearShadowCoord3, vSpotShadowCoord, vProjPos, vPrevProjPos
 
 // HARFANG(R). Released under GPL/LGPL/Commercial Licence, see licence.txt for details.
 #include <forward_pipeline.sh>
@@ -37,6 +37,9 @@ void main() {
 #endif
 #if USE_AMBIENT_MAP
 	vTexCoord1 = a_texcoord1;
+    // Scale object coordinates to metres. Moving platforms carry the grain with them.
+    vStonePosition = a_position * vec3(length(x), length(y), length(z));
+    vStoneWeights = (n*n) * (n*n);
 #endif
 
 #if SLOT0_SHADOWS || SLOT1_SHADOWS

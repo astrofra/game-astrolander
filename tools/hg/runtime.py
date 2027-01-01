@@ -8,7 +8,7 @@ from build import HG, WORK, copy
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', type=Path, help='HARFANG 4.1.0 checkout with submodules initialized')
+    parser.add_argument('source', type=Path, help='HARFANG 4.1.1 checkout with submodules initialized')
     parser.add_argument('--build', type=Path, default=WORK / 'runtime-build')
     parser.add_argument('--with-ao', action='store_true', help='Build and stage the HARFANG 4.1 geo_ao tool')
     args = parser.parse_args()

@@ -23603,6 +23603,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -23689,6 +23699,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -23777,6 +23797,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -23863,6 +23893,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -23951,6 +23991,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -24038,6 +24088,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -24124,6 +24184,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -25134,6 +25204,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -25221,6 +25301,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -25307,6 +25397,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -25607,6 +25707,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -25694,6 +25804,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -25780,6 +25900,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -26080,6 +26210,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -26167,6 +26307,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -26253,6 +26403,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -26553,6 +26713,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -26640,6 +26810,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -26726,6 +26906,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -27026,6 +27216,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -27113,6 +27313,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -27199,6 +27409,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -27498,6 +27718,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -27586,6 +27816,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -27672,6 +27912,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -27759,6 +28009,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -28075,6 +28335,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -28162,6 +28432,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -28248,6 +28528,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -28548,6 +28838,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -28635,6 +28935,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -28722,6 +29032,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -28809,6 +29129,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -28895,6 +29225,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -29194,6 +29534,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -30334,6 +30684,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -30421,6 +30781,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -30507,6 +30877,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -32385,179 +32765,15 @@
         0.0,
         75
        ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/greece_column.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
-       "stage": 0
       },
       {
-       "name": "uAmbientMap",
-       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
-       "stage": 6
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
+       "name": "uOpenPBRSurface",
        "type": "vec4",
        "value": [
-        0.5882350206375122,
-        0.5882350206375122,
-        0.5882350206375122,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.68,
-        0.55,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
+        0.35,
+        0.22,
         0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/greece_column.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
-       "stage": 0
-      },
-      {
-       "name": "uAmbientMap",
-       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
-       "stage": 6
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.5882350206375122,
-        0.5882350206375122,
-        0.5882350206375122,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.68,
-        0.55,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
+        0.0
        ]
       }
      ],
@@ -32646,179 +32862,15 @@
         0.0,
         75
        ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/greece_column.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
-       "stage": 0
       },
       {
-       "name": "uAmbientMap",
-       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
-       "stage": 6
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
+       "name": "uOpenPBRSurface",
        "type": "vec4",
        "value": [
-        0.5882350206375122,
-        0.5882350206375122,
-        0.5882350206375122,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.68,
-        0.55,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
+        0.35,
+        0.22,
         0.0,
-        0.0,
-        0.0,
-        75
-       ]
-      }
-     ],
-     "write_a": true,
-     "write_b": true,
-     "write_g": true,
-     "write_r": true,
-     "write_z": true
-    }
-   ],
-   "name": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.geo"
-  },
-  {
-   "bones": [],
-   "material_infos": [
-    {
-     "name": "graphics/greece_column.nmm"
-    }
-   ],
-   "materials": [
-    {
-     "blend_mode": "opaque",
-     "depth_test": "less",
-     "face_culling": "cw",
-     "flags": [],
-     "program": "core/shader/openpbr.hps",
-     "textures": [
-      {
-       "name": "uBaseOpacityMap",
-       "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
-       "stage": 0
-      },
-      {
-       "name": "uAmbientMap",
-       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
-       "stage": 6
-      }
-     ],
-     "values": [
-      {
-       "name": "uOpenPBRBaseColor",
-       "type": "vec4",
-       "value": [
-        0.5882350206375122,
-        0.5882350206375122,
-        0.5882350206375122,
-        1.0
-       ]
-      },
-      {
-       "name": "uOpenPBRBase",
-       "type": "vec4",
-       "value": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecular",
-       "type": "vec4",
-       "value": [
-        0.68,
-        0.55,
-        1.5,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBRSpecularColor",
-       "type": "vec4",
-       "value": [
-        1,
-        1,
-        1,
-        0
-       ]
-      },
-      {
-       "name": "uOpenPBREmission",
-       "type": "vec4",
-       "value": [
-        0.0,
-        0.0,
-        0.0,
-        75
+        0.0
        ]
       }
      ],
@@ -32907,6 +32959,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -32993,6 +33055,404 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/greece_column.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/greece_column.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/greece_column.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/greece_column.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propgreececolumnbroken1/greece_column_diffuse.jpg.jpeg",
+       "stage": 0
+      },
+      {
+       "name": "uAmbientMap",
+       "path": "models/graphics_propgreececolumnbroken1/graphics_PropGreeceColumnBroken1.ao.png",
+       "stage": 6
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.68,
+        0.55,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -35609,6 +36069,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -35695,6 +36165,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],

@@ -1,4 +1,4 @@
-$input vWorldPos, vNormal, vTexCoord0, vTexCoord1, vTangent, vBinormal, vLinearShadowCoord0, vLinearShadowCoord1, vLinearShadowCoord2, vLinearShadowCoord3, vSpotShadowCoord, vProjPos, vPrevProjPos
+$input vWorldPos, vNormal, vStonePosition, vStoneWeights, vTexCoord0, vTexCoord1, vTangent, vBinormal, vLinearShadowCoord0, vLinearShadowCoord1, vLinearShadowCoord2, vLinearShadowCoord3, vSpotShadowCoord, vProjPos, vPrevProjPos
 
 // HARFANG(R). Released under GPL/LGPL/Commercial Licence, see licence.txt for details.
 #include <forward_pipeline.sh>
@@ -15,6 +15,9 @@ SAMPLER2D(uOcclusionRoughnessMetalnessMap, 1);
 SAMPLER2D(uNormalMap, 2);
 #if USE_AMBIENT_MAP
 SAMPLER2D(uAmbientMap, 6);
+SAMPLER2D(uStoneNoise, 3);
+uniform vec4 uStoneFinish;
+uniform vec4 uOpenPBRSurface; // curvature contrast, thin surface scattering
 #endif
 SAMPLER2D(uSelfMap, 4);
 
@@ -97,6 +100,23 @@ void main() {
     // Smooth the tops of the landing surfaces in both the SSR and color passes.
     if (uOpenPBRSpecular.w == 3.0)
         orm.g *= mix(1.0, 0.55, smoothstep(0.67, 0.98, N.y));
+#if USE_AMBIENT_MAP
+    vec3 surfaceAtlas = texture2D(uAmbientMap, vTexCoord1).rgb;
+    float stoneGrain = 0.0;
+    if (uOpenPBRSpecular.w == 3.0) {
+        // Triplanar blue noise stays continuous across UV1 seams. Use a
+        // stationary tile with mip filtering, independent of the AAA frame.
+        vec3 p = vStonePosition * uStoneFinish.z;
+        vec3 samples = vec3(texture2D(uStoneNoise, p.yz).r,
+                            texture2D(uStoneNoise, p.zx).g,
+                            texture2D(uStoneNoise, p.xy).b);
+        float noise = dot(samples - vec3_splat(0.5), vStoneWeights) / max(dot(vStoneWeights, vec3_splat(1.0)), 0.0001);
+        float edge = smoothstep(0.52, 0.83, surfaceAtlas.g);
+        stoneGrain = uStoneFinish.x * noise * (1.0 - 0.93 * edge);
+        orm.g = clamp(orm.g * (1.0 - uStoneFinish.y * edge) + stoneGrain * 0.37, 0.12, 1.0);
+    }
+#endif
+
 #if FORWARD_PIPELINE_AAA_PREPASS
 	vec2 velocity = vProjPos.xy / vProjPos.w - vPrevProjPos.xy / vPrevProjPos.w;
 	gl_FragData[0] = vec4(mul(u_view, vec4(N, 0.0)).xyz, vProjPos.z);
@@ -175,7 +195,7 @@ void main() {
 	// core/pbr/brdf.dds stores roughness from 1 to 0 down the rows (also recorded in B).
 	vec2 brdf = texture2D(uBrdfMap, clamp(vec2(NoV, 1.0 - m.roughness), halfTexel, 1.0 - halfTexel)).xy;
 #if USE_AMBIENT_MAP
-	orm.r *= texture2D(uAmbientMap, vTexCoord1).r;
+	orm.r *= surfaceAtlas.r;
 #endif
 	vec3 reflection;
 	color += orm.r * OpenPBRIndirect(m, d, NoV, irradiance, uAmbientColor.rgb, radiance, brdf, specularScale, reflection);
@@ -187,7 +207,7 @@ void main() {
 	emission *= texture2D(uSelfMap, vTexCoord0).rgb;
 #endif
 	float fog = clamp((depth - uFogState.x) * uFogState.y, 0.0, 1.0);
-	
+
     float lambert = dot(N, normalize(vec3(-0.4, 0.8, -0.5)));
     float bands = 0.32 + 0.34*smoothstep(-0.15, -0.07, lambert)
                        + 0.44*smoothstep(0.52, 0.60, lambert);
@@ -214,6 +234,14 @@ void main() {
         color = base.rgb;
         base.a = 1.0;
     }
+#if USE_AMBIENT_MAP
+    // Apply the baked response to the painted stone before adding the reflection.
+    color *= 1.0 + stoneGrain;
+    vec3 warmSun = uLightDiffuse[0].rgb * vec3(1.85, 1.0, 0.44);
+    vec2 response = uOpenPBRSurface.xy;
+    if (floor(uOpenPBRSpecularColor.w) == 9.0) response.y = 0.0;
+    color = OpenPBRBakedSurface(m, color, surfaceAtlas, response, dot(N, -uLightDir[0].xyz), warmSun, visibility);
+#endif
     // Keep reflected radiance in linear space through the AAA composite.
     if (uOpenPBRSpecular.w == 3.0)
         reflection *= 1.0 + 1.15 * smoothstep(0.55, 1.0, N.y);
@@ -225,6 +253,13 @@ void main() {
     if (floor(uOpenPBRSpecularColor.w) == 3.0) color = vec3_splat(ssr.a);
     if (floor(uOpenPBRSpecularColor.w) == 4.0) color = vec3_splat(orm.r);
     if (floor(uOpenPBRSpecularColor.w) == 5.0) color = vec3_splat(visibility);
+    if (floor(uOpenPBRSpecularColor.w) == 7.0 || floor(uOpenPBRSpecularColor.w) == 8.0) {
+        color = vec3_splat(0.0);
+#if USE_AMBIENT_MAP
+        float channel = floor(uOpenPBRSpecularColor.w) == 7.0 ? surfaceAtlas.g : surfaceAtlas.b;
+        color = vec3_splat(pow(channel, 1.0 / max(uAAAParams[1].y, 0.001)));
+#endif
+    }
 #endif
 	gl_FragColor = vec4(ForwardEncodeRGB(max(color, vec3_splat(0.0))), clamp(base.a, 0.0, 1.0));
 #endif // color pass

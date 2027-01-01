@@ -61,8 +61,6 @@ local function run()
 				load_config(project.index)
 				active_scene = project.scene
 			end
-			local effects = config.compositing_params1
-			config.compositing_params1 = hg.Vec4(effects.x, effects.y, frame % 127, effects.w)
 			hg.SubmitSceneToPipeline(0, project.scene, rect, true, pipeline, res, aaa, config, frame)
 		end
 		project:draw()

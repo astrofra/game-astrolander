@@ -126,6 +126,33 @@
       }
     },
     {
+      "name": "uOpenPBRSurface",
+      "type": "Vec4",
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ui": {
+        "group": "Baked surface",
+        "fields": [
+          {
+            "channel": "x",
+            "label": "Curvature contrast",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "channel": "y",
+            "label": "Thin surface scattering",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      }
+    },
+    {
       "name": "uOpenPBREmission",
       "type": "Vec4",
       "value": [
@@ -148,6 +175,45 @@
             "min": 0,
             "step": 1,
             "unit": "cd/m\u00b2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "uStoneNoise",
+      "type": "Sampler",
+      "channel": 3,
+      "value": "core/noise/LDR_RGBA_0.png"
+    },
+    {
+      "name": "uStoneFinish",
+      "type": "Vec4",
+      "value": [
+        0.24,
+        0.32,
+        0.19,
+        0
+      ],
+      "ui": {
+        "group": "Stone",
+        "fields": [
+          {
+            "channel": "x",
+            "label": "Grain",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "channel": "y",
+            "label": "Edge polish",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "channel": "z",
+            "label": "Noise tiles per metre",
+            "min": 0,
+            "max": 1
           }
         ]
       }

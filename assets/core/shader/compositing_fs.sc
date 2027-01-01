@@ -135,10 +135,16 @@ if (edge > 0.0 && uCompositingParams[1].y > 0.0) {
 	float inv_gamma = uAAAParams[1].y;
 	color = pow(max(color, vec3_splat(0.0)), vec3_splat(inv_gamma));
 	color = ApplyVignette(color, v_texcoord0);
-// Screen-space monochrome noise in display space, after gamma and vignette.
-vec2 pixel = floor(gl_FragCoord.xy) + uCompositingParams[1].z * vec2(5.588, 3.173);
-float grain = fract(52.982 * fract(dot(pixel, vec2(0.06711056, 0.00583715)))) - 0.5;
-color = saturate(color + vec3_splat(grain * uCompositingParams[1].x));
+// One blue noise texel per output pixel. The AAA pipeline advances the
+// frame. Alternate independent channels to break up the 64-pixel repeat.
+if (uCompositingParams[1].x > 0.0) {
+    vec2 pixel = floor(gl_FragCoord.xy);
+    vec4 noise = texelFetch(uNoiseMap, ivec2(mod(pixel, vec2_splat(64.0))), 0);
+    vec2 tile = mod(floor(pixel / 64.0), vec2_splat(2.0));
+    vec2 row = mix(noise.xy, noise.zw, tile.y);
+    float grain = mix(row.x, row.y, tile.x) - 0.5;
+    color = saturate(color + vec3_splat(grain * uCompositingParams[1].x));
+}
 
 
 	gl_FragColor = vec4(color, alpha);

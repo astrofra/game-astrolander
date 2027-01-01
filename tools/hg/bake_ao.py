@@ -1,4 +1,4 @@
-"""Bake static scenery in HARFANG scenes. Run again after editing the meshes."""
+"""Bake AO, signed curvature and thickness for the scenery on UV1."""
 import argparse
 from collections import defaultdict
 import hashlib
@@ -13,7 +13,10 @@ from tempfile import TemporaryDirectory
 from build import ASSETS, HG, WORK, copy, write
 
 # Local distances, independent of the per-instance transforms in the scene.
-SCENERY = {'graphics/blocks.nmm': 7, 'graphics/greece_column.nmm': 1.4, 'graphics/egypt.nmm': 1.4}
+# AO distance, curvature radius, thickness range.
+SCENERY = {'graphics/blocks.nmm': (7, 1.45, 5.5),
+           'graphics/greece_column.nmm': (1.4, 0.22, 1.4),
+           'graphics/egypt.nmm': (1.4, 0.22, 1.4)}
 # These three pristine imports contain an unused second UV set. Keep the
 # original data in legacy/ and never silently replace a new Studio unwrap.
 LEGACY_UV1 = {
@@ -82,9 +85,11 @@ def bake(tool, root, check=False):
             geo = stage / model
             copy(root / model, geo)
             png = model.with_suffix('.ao.png')
-            size = atlas_size(geo, distances[model])
+            distance, radius, thickness = distances[model]
+            size = atlas_size(geo, distance)
             cmd = [tool, geo, '--output', geo, '--asset-root', stage,
-                   '--size', str(size), '--distance', str(distances[model]), '--padding', '3', '--samples', '48']
+                   '--size', str(size), '--distance', str(distance), '--padding', '3', '--samples', '48',
+                   '--surface', '--curvature-radius', str(radius), '--thickness-distance', str(thickness)]
             # The legacy importer can reuse a previously baked mesh from its
             # model cache while regenerating the scene without texture bindings.
             cached = root == (WORK / 'imported').resolve() and (root / png).is_file()
@@ -118,7 +123,7 @@ def main():
     parser.add_argument('--check', action='store_true', help='Rebake in a temporary directory and compare bytes')
     args = parser.parse_args()
     if not args.tool.is_file():
-        parser.error('Build the HARFANG 4.1 geo_ao target and pass --tool or set HARFANG_GEO_AO')
+        parser.error('Build the HARFANG 4.1.1 geo_ao target and pass --tool or set HARFANG_GEO_AO')
     bake(args.tool.resolve(), args.assets.resolve(), args.check)
 
 

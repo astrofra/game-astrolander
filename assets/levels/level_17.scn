@@ -6330,6 +6330,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -6417,6 +6427,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -6503,6 +6523,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -8629,6 +8659,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -8715,6 +8755,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -9227,6 +9277,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -9314,6 +9374,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -9401,6 +9471,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -9488,6 +9568,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -9574,6 +9664,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -9662,6 +9762,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -9749,6 +9859,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -9836,6 +9956,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -9923,6 +10053,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -10009,6 +10149,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -11363,6 +11513,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -11450,6 +11610,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -11537,6 +11707,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -11624,6 +11804,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -11710,6 +11900,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
@@ -11798,6 +11998,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -11885,6 +12095,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -11972,6 +12192,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -12059,6 +12289,16 @@
         0.0,
         75
        ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
+       ]
       }
      ],
      "write_a": true,
@@ -12145,6 +12385,16 @@
         0.0,
         0.0,
         75
+       ]
+      },
+      {
+       "name": "uOpenPBRSurface",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.22,
+        0.0,
+        0.0
        ]
       }
      ],
