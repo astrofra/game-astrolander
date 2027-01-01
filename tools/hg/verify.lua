@@ -1,4 +1,5 @@
 local hg = require("harfang")
+local Camera = require("camera")
 
 local function simulate(level, frames, left, right)
 	for _ = 1, frames do
@@ -26,6 +27,36 @@ local function check_map(project)
 		assert(u >= 0 and u <= 1 and v >= 0 and v <= 1, "Marker outside map " .. project.index)
 		assert(math.abs(hud.x0 + u*hud.w - p.x) < 0.001 and math.abs(hud.y1 - v*hud.h - p.y) < 0.001)
 	end
+end
+
+local function check_camera(level)
+	local camera = Camera(level.world)
+	local still = hg.Vec3(0, 0, 0)
+	local pad = hg.Vec3(8, 0, 0)
+	local ceiling = hg.Vec3(8, 27.5, 0)
+	local open = camera:target_pitch(pad, still)
+	local wall = camera:target_pitch(hg.Vec3(3, 0, 0), still)
+	local roof = camera:target_pitch(ceiling, still)
+	local approach = camera:target_pitch(pad, hg.Vec3(-20, 0, 0))
+	local drop = camera:target_pitch(pad, hg.Vec3(0, -8, 0))
+	assert(open > hg.Deg(8), "Camera missed the landing surface")
+	assert(math.max(wall, roof, approach, drop) < hg.Deg(3), "Camera obscures a close obstacle")
+	-- Even a sudden change in clearance should never snap or overshoot.
+	local function transition(p, frames, direction)
+		local ship = {position=p, velocity=still}
+		for i = 1, frames do
+			local previous = camera.pitch
+			camera:update(ship, false, 1 / 60)
+			local delta = direction * (camera.pitch - previous)
+			assert(delta >= 0 and delta < hg.Deg(1.5), "Abrupt camera pitch change")
+		end
+	end
+	camera.pitch = open
+	transition(ceiling, 30, -1)
+	assert(math.abs(camera.pitch - roof) < hg.Deg(0.5))
+	transition(pad, 90, 1)
+	assert(math.abs(camera.pitch - open) < hg.Deg(0.5))
+	level.camera:apply()
 end
 
 local function check_lift(level)
@@ -114,6 +145,7 @@ return function(project, index)
 	print("Thrust", index, ship.position.y - y, ship.fuel, ship.life, ship.speed)
 	assert(ship.fuel < 100 and ship.position.y > y + 0.2, "takeoff failed")
 	if index == 0 then
+		check_camera(level)
 		fly(level, 8, 15)
 		fly(level, 24, 18)
 		assert(level.remaining == 0)
