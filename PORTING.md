@@ -1,6 +1,6 @@
 # Astrolander on HARFANG
 
-This Windows x64 port runs the 24 original missions on [HARFANG 4.1.0](https://github.com/astrofra/harfang3d/commit/88aee12c9bca72067ce3a033e8cfbebf25446eeb), Lua 5.4 and Bullet. The checked-in resources include static ambient occlusion for the scenery. Gameplay screenshots come from the Windows game at 1280 × 720.
+This Windows x64 port runs the 24 original missions on [HARFANG 4.1.1](https://github.com/astrofra/harfang3d/commit/47a104d1b4f245b007314ad222555918adab1ba6), Lua 5.4 and Bullet. The checked-in resources include ambient occlusion, curvature and thickness for the scenery. Gameplay screenshots come from the Windows game at 1280 × 720.
 
 ![First Flight. Both side jets lift the ship toward the first artifact.](img/harfang/flight.png)
 
@@ -34,7 +34,7 @@ The game keeps preferences and local records in `save/pilot.txt`, with the previ
 
 ## Build from source
 
-For a normal build, install Python 3.12 and the HARFANG Lua/Bullet SDK with assetc. The Lua source lives in `src/`. The uncompiled models, scenes, materials, audio, interface and shaders live in `assets/`. These are the editable sources used by the game. The GameStart project, original Win32 binaries and historical documentation live under `legacy/`.
+For a normal build, install Python 3.12 and the HARFANG Lua/Bullet SDK with assetc. Use the [4.1.1 runtime](#harfang-411-runtime-and-offline-baker) for the animated blue noise sampler in the AAA composite. The Lua source lives in `src/`. The uncompiled models, scenes, materials, audio, interface and shaders live in `assets/`. These are the editable sources used by the game. The GameStart project, original Win32 binaries and historical documentation live under `legacy/`.
 
 The game build uses only Python's standard library. FFmpeg is optional for PNG screenshots. Run these commands in PowerShell from the repository.
 
@@ -49,8 +49,8 @@ Run the build command again after editing `assets/`. Lua edits take effect on th
 | Input | Tested location or revision |
 | --- | --- |
 | [NeoGS](https://github.com/astrofra/engine-neogs/tree/0fc178e0df0fe464b03bd8eff4371907c8cb3798/source/tools/gs-convert) | `GS_CONVERT_SOURCE` in the NeoGS checkout, or set `GS_CONVERT` to an existing gs-convert 0.3.0 executable |
-| [HARFANG 4.1.0 sources](https://github.com/astrofra/harfang3d/tree/88aee12c9bca72067ce3a033e8cfbebf25446eeb) | Set `HARFANG_SOURCE` to the checkout or use `HARFANG_ROOT\astlan-hg` |
-| UV1 and AO baker | `build\sdk\geo_ao\geo_ao.exe` after the build below, or set `HARFANG_GEO_AO` to the executable |
+| [HARFANG 4.1.1 sources](https://github.com/astrofra/harfang3d/tree/47a104d1b4f245b007314ad222555918adab1ba6) | Set `HARFANG_SOURCE` to the checkout or use `HARFANG_ROOT\astlan-hg` |
+| UV1 and surface baker | `build\sdk\geo_ao\geo_ao.exe` after the build below, or set `HARFANG_GEO_AO` to the executable |
 | Lua host and Bullet module | `install\lua_bullet` or `install\lua_bullet\hg_lua` under `HARFANG_ROOT` |
 | Asset compiler and its tools | `install\lua_bullet\assetc\assetc.exe` under `HARFANG_ROOT` |
 | glTF importer | `install\gltf_importer\gltf_importer.exe` under `HARFANG_ROOT` |
@@ -92,21 +92,21 @@ cmake --build "$hg\build\astlan-import" --config Release --target gltf_importer
 cmake --install "$hg\build\astlan-import" --config Release --component gltf_importer --prefix "$hg\install"
 ```
 
-### HARFANG 4.1.0 runtime and offline baker
+### HARFANG 4.1.1 runtime and offline baker
 
 The engine patch adds detachable Bullet point constraints, removes joints when their bodies disappear and fixes removal of 6DoF constraints. Use a separate source directory so the stock SDK remains available for comparisons.
 
 ```powershell
 $hg = $env:HARFANG_ROOT
 git clone --branch hg-version https://github.com/astrofra/harfang3d.git "$hg\astlan-hg"
-git -C "$hg\astlan-hg" checkout 88aee12c9bca72067ce3a033e8cfbebf25446eeb
+git -C "$hg\astlan-hg" checkout 47a104d1b4f245b007314ad222555918adab1ba6
 git -C "$hg\astlan-hg" submodule update --init --recursive
 python tools/hg/runtime.py "$hg\astlan-hg" --with-ao
 ```
 
-This builds the host and GUI launcher, stages the DLLs in `build/runtime` and runs the engine's [constraint regression test](https://github.com/astrofra/harfang3d/blob/88aee12c9bca72067ce3a033e8cfbebf25446eeb/physics-qa/point_constraints.lua). The launcher, tests and packager prefer this runtime when present. To override their choice set `HARFANG_LUA` to the absolute path of a compatible `lua.exe` alongside its DLLs and `launcher_noconsole.exe`.
+This builds the host and GUI launcher, stages the DLLs in `build/runtime` and runs the engine's [constraint regression test](https://github.com/astrofra/harfang3d/blob/47a104d1b4f245b007314ad222555918adab1ba6/physics-qa/point_constraints.lua). The launcher, tests and packager prefer this runtime when present. To override their choice set `HARFANG_LUA` to the absolute path of a compatible `lua.exe` alongside its DLLs and `launcher_noconsole.exe`.
 
-The `--with-ao` switch also stages [geo_ao](https://github.com/astrofra/harfang3d/tree/88aee12c9bca72067ce3a033e8cfbebf25446eeb/tools/geo_ao) under `build/sdk`. The tool includes the xatlas unwrapper and the SDF Ride Editor CPU baker. No separate editor checkout is required. Omit the switch when building only the runtime.
+The `--with-ao` switch also stages [geo_ao](https://github.com/astrofra/harfang3d/tree/47a104d1b4f245b007314ad222555918adab1ba6/tools/geo_ao) under `build/sdk`. The tool includes the xatlas unwrapper and the SDF Ride Editor CPU baker. No separate editor checkout is required. Omit the switch when building only the runtime.
 
 ## How the port works
 
@@ -136,13 +136,17 @@ A fixed 60 Hz simulation consumes capped wall time. The ship uses eight authored
 
 The mobile handlers drive gates, gears, lasers, mines, underwater props and elevators. The motorized rotors use Bullet torque and locked translation. On 4.0.0 an elevator matches the passenger's velocity to the moving platform. On 4.0.1 and later it attaches the lander with two Bullet point constraints. Firing releases the anchors, inherits platform velocity and prevents reattachment for 250 ms. Only the visible platform has collision shapes because the old handler box catches the landing legs in Bullet.
 
-### Static ambient occlusion
+### Stone surfaces
 
-| Without the UV1 map | With the UV1 map | Occlusion alone |
+| Without the UV1 map | Ambient occlusion only | Finished material |
 | --- | --- | --- |
-| ![Level 7 with the ambient texture unbound](img/harfang/unbaked.png) | ![Level 7 with shadows around the raised square blocks](img/harfang/shaded.png) | ![Dark contact areas in the UV1 atlas projected onto the scenery](img/harfang/ao.png) |
+| ![Level 7 without the ambient texture](img/harfang/unbaked.png) | ![Contact shadows below the raised blocks](img/harfang/aoonly.png) | ![Textured stone and polished edges on the launch platform](img/harfang/shaded.png) |
 
-Look below the raised square on the ceiling and around the block at the lower right. These captures share the same camera, frame and material values. Run `start.bat --level=7 --lighting=shaded` and substitute `unbaked` or `ao` to compare them. The unbaked view unbinds the texture and selects the original OpenPBR variant. All three views hide the HUD and film effects.
+Look below the raised square on the ceiling and around the block at the lower right. Run `start.bat --level=7 --lighting=shaded` and substitute `unbaked` or `aoonly` to compare these views. The unbaked view unbinds the texture and selects the original OpenPBR variant. Lighting diagnostics hide the HUD and film effects.
+
+| Ambient visibility `ao` | Signed curvature `curvature` | Thickness `thickness` |
+| --- | --- | --- |
+| ![Dark contact areas](img/harfang/ao.png) | ![Light ridges, grey faces and dark recesses](img/harfang/curvature.png) | ![Thin edges are darker than solid blocks](img/harfang/thickness.png) |
 
 To update the editable source assets after changing geometry, close Studio and run the first two commands below. The third command is an optional repeatability test. It bakes to temporary files and fails if any bytes differ from the checked-in outputs.
 
@@ -154,9 +158,26 @@ python tools/hg/bake_ao.py --check
 
 The batch finds the block, Greek column and Egyptian column materials in all 24 scenes. It processes each of 110 unique meshes once, updates 1,057 material bindings and stages the full batch before copying changed files. Three Egyptian column imports have an unused UV1. The script recognizes their original file hashes before replacing that channel. Repeated bakes use the existing ambient binding to identify generated UVs. Keep custom unwraps and custom AO paths separate from this batch.
 
-Each atlas uses 256, 512 or 1024 pixels per side, three pixels of chart padding and up to 48 rays per covered texel. Rays travel up to 7 local units in terrain and 1.4 in columns. Only triangles in the same model cast occlusion. Separate props and moving objects cast no baked shadows on their neighbours. Flat fronts stay bright while recesses and side faces darken. Foliage and transparent effects are excluded.
+The batch runs `geo_ao --surface` with 256, 512 or 1024 pixels per side and three pixels of chart padding. Each covered texel uses up to 48 AO rays, eight pairs of grazing rays for curvature and five inward rays for thickness. All distances are in model units. Only triangles in the same model participate. Foliage and transparent effects are excluded.
 
-The `.geo` stores UV1 per triangle corner. The scene binds a linear BC4 texture to `uAmbientMap` at stage 6. OpenPBR multiplies its red channel by the existing indirect occlusion, including ORM red on UV0 when present. The cartoon shader also attenuates the painted ambient fill. A missing map leaves the ORM path intact. The selected stone materials use a specular weight of 0.68 and a roughness of 0.55. The shader reduces roughness to about 0.30 on upward-facing stone in both the depth prepass and the colour pass.
+| Mesh | AO distance | Curvature radius | Thickness range |
+| --- | --- | --- | --- |
+| Blocks | 7 | 1.45 | 5.5 |
+| Greek and Egyptian columns | 1.4 | 0.22 | 1.4 |
+
+The `.geo` stores UV1 per triangle corner. The scene binds one linear BC7 texture to `uAmbientMap` at stage 6. Red multiplies indirect occlusion, including ORM red on UV0 and the painted ambient fill. Green stores a signed edge mask with flat surfaces at byte 128. Blue holds normalized thickness. An open ray counts as fully thick. Intersecting shells can introduce local errors in this estimate.
+
+OpenPBR uses `uOpenPBRSurface.xy` to control curvature contrast and light scattered through thin areas. The game warms this contribution using the directional sun. This approximates subsurface scattering without tracing light through the volume at runtime. Use `--lighting=noscatter` to isolate its contribution by comparison with `shaded`.
+
+The block shader samples the fixed tile `core/noise/LDR_RGBA_0.png` on three planes in scaled object coordinates. The grain moves with the mesh and fades by up to 93 percent on convex edges. The stone starts at 0.55 roughness and about 0.30 on top faces. Polished edges reduce roughness by up to 32 percent in the prepass and colour pass. The Stone controls in `openpbr.hps` expose grain strength, polish, tile frequency and chamfer angle through `uStoneFinish`. Use `--lighting=nograin` to inspect the polished stone without the grain.
+
+#### Thin chamfers
+
+| Original face normals `--lighting=nobevel` | 45° chamfer `--lighting=shaded` |
+| --- | --- |
+| ![Original normals along the square blocks](img/harfang/nobevel.png) | ![Fine light-catching facets along the raised blocks](img/harfang/shaded.png) |
+
+`tools/hg/bevel.py` matches triangle edges across UV seams on the 104 block meshes. It marks convex joins and excludes coplanar diagonals and concave corners. UV2 stores the triangle corner index and a tagged three-bit mask. The batch refuses to overwrite an unrelated UV2 channel. OpenPBR reconstructs barycentric coordinates and uses screen derivatives to keep the simulated facet about two pixels wide per visible face. The normal turns by 45 degrees with a one-pixel transition. This changes lighting and reflections while preserving the original silhouettes and Bullet collision meshes.
 
 ### Rendering and interface
 
@@ -176,7 +197,11 @@ The OpenPBR variant adds reflected light after mixing the painted bands so the c
 
 The camera orbits its follow point at a nominal distance of 60 metres, with clipping planes at 4 and 420 metres. Each physics tick, eight 14-metre Bullet rays check the space above, below and beside the ship. The camera looks down by up to 10 degrees over an open landing surface. It returns towards a side view near walls, under low ceilings and during fast descents. The controller anticipates a closing gap by a quarter of a second. It remembers the tightest clearance for 300 ms to ignore brief openings in a tunnel, then eases back into the elevated view. Pass `--pitch=0` for the original side view or `--pitch=8` for a fixed downward angle.
 
-The final composite precedes the 2D interface. In each `.scn.aaa`, the first three components of `compositing_params2` set the violet vignette colour and the fourth sets the tint strength. Use `--clean` to turn off the animated grain, vignette and peripheral blur together.
+![Meet the Lasers with the final composite and the HUD](img/harfang/finish.png)
+
+The final composite precedes the 2D interface. A 21-sample blur reaches a 7.5-pixel radius in the corners. The kernel weights red and blue towards opposite sides for subtle chromatic dispersion. Its inner region leaves the flight area sharp. The AAA bloom threshold is 0.61, with a soft knee of 0.41 and intensity of 0.68.
+
+In each `.scn.aaa`, the first three components of `compositing_params1` set grain amplitude, corner radius in pixels and dispersion. The first three components of `compositing_params2` set the violet vignette colour and the fourth sets the tint strength. The AAA composite uses a different 64 × 64 blue noise tile each frame, repeating after 64 frames. Use `--clean` to disable animated grain, vignette, blur, dispersion and bloom. The stone retains its own stationary grain.
 
 The HUD uses the original Aerial and ProFont typefaces, two 100-stroke gauges, a 75 percent opacity map and the original marker sprites. The original 960-pixel layout scales vertically to 720p, with controls anchored to the edges of the widescreen frame.
 
@@ -202,7 +227,7 @@ python tools/hg/test.py --archive --installer
 - The save test runs in a temporary directory. It checks settings, independent records, the scoring thresholds and the total.
 - The campaign test flies the first mission from launch to pickup and landing using only the two thruster inputs. For missions 2–24 it launches normally, then places the ship at bonuses, artifacts and the landing site. It checks motor speed in scene 10 and rides and leaves a moving elevator in scene 16. These tests do not check every route between pickups.
 - The campaign also checks every minimap's dimensions and marker projection, pickup visibility and the camera response to changes in clearance on the first flight.
-- The interface test exercises the menu states, languages, level lock, flight, loss, pause, help, results and credits. `--shots` refreshes the documentation images using the renderer's TGA captures and FFmpeg. It compares the two launch platform views above and requires at least 1,000 pixels to change by 12 or more luma levels. Test logs are written to `build/test-*.log`.
+- The interface test exercises the menu states, languages, level lock, flight, loss, pause, help, results and credits. `--shots` refreshes the documentation images using the renderer's TGA captures and FFmpeg. It compares SSR, the packed surface, scattering, grain and chamfer switches at a fixed frame. It also checks that the blue noise in a patch of open sky changes on the next frame and returns after 64 frames. Test logs are written to `build/test-*.log`.
 - Packaging writes `dist/Astrolander-Windows-x64.zip` and `dist/Astrolander-Setup-x64.exe` from the same fresh staging directory. The switches also work individually. The archive test extracts the ZIP, launches the GUI executable, starts the title screen and loads every mission through its batch launcher. Developer scripts, Studio workspace data and pilot saves stay outside the package.
 - The optional installer test performs a real, silent, per-user installation into a temporary directory, captures a frame through the native launcher, uninstalls the game and checks that a test pilot file survived. It stops before installation if this edition is already registered for the current user. The build does not sign the installer.
 
