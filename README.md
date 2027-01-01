@@ -2,6 +2,14 @@
 
 # Astrolander
 
+## Windows · HARFANG edition
+
+Run `start.bat` for the Lua 5.4 port on HARFANG 4 with Bullet and AAA rendering. The first run converts the original project and requires the developer tools listed in the [build and porting guide](PORTING.md). If you have the Windows ZIP, extract it and run `Astrolander.bat` directly. The original GameStart launcher remains available as `start-gs.bat`.
+
+[![Flying the first mission on HARFANG](img/harfang/flight.png)](PORTING.md)
+
+## The original game
+
 [![hero image](img/astlan-hero.png)](img/astlan-hires.png)
 
 > Astrolander (aka `Cosmic Lander`, aka `Astlan`) is a 3D space navigation game inspired by classics such as [Lunar Lander](https://en.wikipedia.org/wiki/Lunar_Lander_(1979_video_game)), [Gravity Force](https://www.lemonamiga.com/games/details.php?id=1196) and Uchuusen by [Chris Nimmo](https://beadybox.itch.io/). Between 2011 and 2012 I crafted this game as a spare time project and documented the process extensively on the [TigSource.com](https://forums.tigsource.com/index.php?topic=20609.0) forums, a community hub for indie game developers. Additional 2D graphics by [Camille Coq](https://camillecee.weebly.com/).
@@ -10,7 +18,7 @@
 
 ### Game Overview
 
-In Astrolander, players control a spacecraft through 25 levels of increasing difficulty, navigating obstacles and collecting items to progress. I designed the game with a simplified two-button control system to optimize the experience on tablets and smartphones, providing intuitive gameplay suitable for both casual and seasoned gamers.
+In Astrolander, players control a spacecraft through 24 levels of increasing difficulty, navigating obstacles and collecting items to progress. I designed the game with a simplified two-button control system to optimize the experience on tablets and smartphones, providing intuitive gameplay suitable for both casual and seasoned gamers.
 
 ### Development Highlights
 

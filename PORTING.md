@@ -1,59 +1,131 @@
 # Astrolander on HARFANG
 
-The Windows target uses HARFANG 4.0.0, Lua 5.4 and Bullet. The Lua host owns the frame loop and game state. No embedded scene VM is required.
+This Windows x64 port runs the 24 original missions on HARFANG 4, Lua 5.4 and Bullet. It supports the stock 4.0.0 SDK and the [4.0.1 point constraint build](https://github.com/astrofra/harfang3d/commit/6fec14b3af7b577165bc2d945eb233ef7287995c). The screenshots below come from the Windows game at 1280 × 720.
 
-Set `HARFANG_ROOT` to the directory containing the `harfang3d` checkout and `install`. It defaults to `C:\works\dev\harfang`. The tested revision is `441964f90fa4ec9eed700c9165ae25a2723647c7`.
+![First Flight. Both side jets lift the ship toward the first artifact.](img/harfang/flight.png)
 
-## Build and run
+## Play
 
-Use Python 3.12, CMake 3.24 or newer and Visual Studio with the x64 C++ build tools. The build uses the local NeoGS checkout (tested at `0fc178e0df0fe464b03bd8eff4371907c8cb3798`). Set `GS_CONVERT_SOURCE` to override `S:\works\engine-neogs\source\tools\gs-convert` or set `GS_CONVERT` to a built gs-convert 0.3.0 executable. The converter builds independently of the GameStart runtime.
+**Windows ZIP** — Extract the entire archive to a writable folder and run `Astrolander.bat`. The archive contains the Lua host, DLLs and compiled assets. It runs without a GameStart installation or developer tools.
 
-```powershell
-python tools/hg/build.py
-.\play-hg.bat
-.\play-hg.bat --tour
-```
+**Source checkout** — Run `start.bat` after installing the [build dependencies](#build-from-source). It calls `play-hg.bat` and builds the game assets on the first launch. To compare with the original Win32 release, run `start-gs.bat`.
 
-The script builds gs-convert with CMake, exports the models referenced by the campaign as GLB and uses HARFANG's installed gltf_importer for geometry and textures. It stages the modified OpenPBR program, core resources and original interface and sound assets under `build/assets`. Only `build/assets_compiled` is mounted in the game. Conversion reports and cached importer results live in `build/models`. A new checkout needs both external tools, including the HARFANG source package, to rebuild.
-
-## Converting scenes
-
-`tools/hg/nms.py` reads ordered GameStart tags, including repeated shape and link records. `convert.py` expands 46 instance templates across the 24 numbered scenes and extracts 187 model dependencies. It converts transform rotations to degrees for SCN, keeps collision rotations in radians and exports the four slope meshes through assetc's Bullet compiler. The original lamp material points to a missing scratched metal image. It uses the project's bumped metal texture instead.
-
-The SCN stores object, camera, rigid body and collision components. A companion Lua data table links stable node keys to script roles, parameters and owning instances. The host resolves these once during loading. The shield follows the player as a child. This avoids recreating the four point constraints of the disabled shield collider. Editor helpers and inactive objects are excluded. The isolated `figures/trigger.nmg` editor icon fails gs-convert's polygon validation and has no campaign references. The source `level_generated.nms` is a level authoring utility referencing an absent `level_6.psd`. The shipped story ends at index 23 as defined by `screen_level_end.nut`.
-
-## Simulation
-
-`game/main.lua` owns the window and clock. The Lua Project owns an active Level. Each level creates a World, Camera, Lander and a set of mobile handlers. A fixed 60 Hz simulation consumes capped wall time. The ship uses the eight authored shapes, XY translation, Z rotation and thrust applied at the nozzle positions. A compensating force brings Bullet gravity from -9.81 to -4 m/s². The steering assist opposes tilt and spin. Fuel burns at 2.5 units per second of thrust. Collect every artifact within 2.5 m, then stop for half a second within 3 m of home.
-
-The portable Lua layer drives doors, rotors, lasers, mines, underwater props and elevators. On stock 4.0.0 an elevator matches the passenger's velocity to the moving platform while the engines are idle. On 4.0.1 it attaches the lander with two Bullet point constraints. Firing releases both anchors, inherits the platform velocity and prevents reattachment for 250 ms. Only the visible platform has collision shapes. The original invisible handler box catches the landing legs in Bullet.
-
-### Optional HARFANG 4.0.1 runtime
-
-[The engine patch](https://github.com/astrofra/harfang3d/commit/6fec14b3af7b577165bc2d945eb233ef7287995c) adds detachable point constraints and fixes removal of 6DoF constraints. From PowerShell with a Visual Studio C++ toolchain and CMake installed, use a separate engine checkout with its submodules. This example uses the existing FABGen checkout in `C:\works\dev\harfang\FABGen` (tested at `bbfd5594a238b399068c6344d306e0ffca79116a`).
-
-```powershell
-git clone --branch hg-version https://github.com/astrofra/harfang3d.git C:\works\dev\harfang\astlan-hg
-git -C C:\works\dev\harfang\astlan-hg checkout 6fec14b3
-git -C C:\works\dev\harfang\astlan-hg submodule update --init --recursive
-python tools/hg/runtime.py C:\works\dev\harfang\astlan-hg
-```
-
-The script builds Lua and the Bullet module, puts them in `build/runtime` and runs the engine's constraint regression test. The launcher prefers that directory. Set `HARFANG_LUA` to an absolute path to `lua.exe` to override it.
-
-Run `play-hg.bat --verify --mute` for the renderer and Bullet test. A feedback controller flies the first mission from the launch pad to the artifact and home exclusively through the two thruster inputs. For missions 2–24 the test launches normally, then places the ship at the pickups and the landing site to check collection and completion. It also rides and leaves a moving elevator in scene 16. These tests do not check every route between pickups. Run `play-hg.bat --ui_test --shots` to exercise the interface and capture screens in `build`.
-
-## Controls and progression
+Collect all the artifacts, follow the arrow home and settle on the pad. Each mission unlocks the next one. Enter the options menu to change the language, pilot name, volume, difficulty or nozzle direction. With reverse controls enabled, the left nozzle pushes the ship right.
 
 | Action | Input |
 | --- | --- |
-| Select, confirm, go back | Arrow keys, Enter, Escape or mouse |
-| Fire one side jet | Left or Right, A or D, or the corresponding mouse button |
+| Navigate, confirm or go back | Arrow keys, Enter, Escape or mouse |
+| Fire one jet | Left or Right, A or D, or the corresponding mouse button |
 | Climb | Both jets together, Up or Space |
-| Pause, help and resume | P or Escape, then select an action |
+| Pause and resume | P or Escape |
+| Help | Open the pause menu and select Help |
 | Restart | R |
 | Show position, speed and simulation state | F3 |
 
-With the original reverse setting on, a left nozzle push moves the ship right. Change direction, difficulty, pilot name, language or volume under Options. The five original active languages are English, French, Spanish, Italian and Japanese. Local records and preferences are stored as plain data in `save/pilot.txt`. A successful mission unlocks the next one. Every fourth mission reveals a story panel. The total is the sum of the best scores, with separate records for remaining fuel, life and time. There is no PHP connection.
+| Title screen | Options in Japanese |
+| --- | --- |
+| ![Title artwork and menu](img/harfang/title.png) | ![Language, controls, speed, volume and pilot name](img/harfang/options.png) |
 
-Use `--level=0` through `--level=23` to start a specific mission with temporary progress. `--fixed` advances exactly one sixtieth of a second per display frame. The audio stage keeps the original OGG streams and resamples 16 and 22.05 kHz effect WAVs for HARFANG's 48 and 44.1 kHz loaders.
+The game keeps preferences and local records in `save/pilot.txt`, with the previous save in `save/pilot.prev`. Each score starts at 150 plus 50 per zero-based level index. Each life point above 50 adds 10 points and each fuel unit above 25 adds 5. The total is the sum of each level's best score. Best time, life and fuel are tracked independently. The PHP leaderboard is disabled. Saves use a new plain-text format.
+
+## Build from source
+
+Use Python 3.12, Git, CMake and Visual Studio with the x64 C++ tools. The game build uses only Python's standard library. FFmpeg is optional and only needed to export the screenshots as PNG. Run these commands in PowerShell from the game repository.
+
+```powershell
+$env:HARFANG_ROOT = 'C:\works\dev\harfang'
+$env:GS_CONVERT_SOURCE = 'S:\works\engine-neogs\source\tools\gs-convert'
+python tools/hg/build.py
+.\start.bat
+```
+
+These environment variables already default to the paths shown. Run the Python command again after editing models, shaders, original assets or scenes. Lua gameplay edits take effect on the next launch. The tools expect the following inputs.
+
+| Input | Tested location or revision |
+| --- | --- |
+| [NeoGS](https://github.com/astrofra/engine-neogs/tree/0fc178e0df0fe464b03bd8eff4371907c8cb3798/source/tools/gs-convert) | `GS_CONVERT_SOURCE` in the NeoGS checkout, or set `GS_CONVERT` to an existing gs-convert 0.3.0 executable |
+| [HARFANG 4.0.0 sources](https://github.com/astrofra/harfang3d/tree/441964f90fa4ec9eed700c9165ae25a2723647c7) | `HARFANG_ROOT\harfang3d\core-package\core` |
+| Lua host and Bullet module | `install\lua_bullet` or `install\lua_bullet\hg_lua` under `HARFANG_ROOT` |
+| Asset compiler and its tools | `install\lua_bullet\assetc\assetc.exe` under `HARFANG_ROOT` |
+| glTF importer | `install\gltf_importer\gltf_importer.exe` under `HARFANG_ROOT` |
+
+### Preparing a new SDK directory
+
+Skip this section if the SDK and NeoGS source are already installed. Use fresh directories for the following commands. The HARFANG Lua build uses [FABGen](https://github.com/astrofra/FABGen/tree/bbfd5594a238b399068c6344d306e0ffca79116a) to generate bindings. Building the glTF importer separately avoids the FBX SDK dependency.
+
+```powershell
+$hg = $env:HARFANG_ROOT
+git clone https://github.com/astrofra/engine-neogs.git S:\works\engine-neogs
+git -C S:\works\engine-neogs checkout 0fc178e0df0fe464b03bd8eff4371907c8cb3798
+git clone https://github.com/astrofra/FABGen.git "$hg\FABGen"
+git -C "$hg\FABGen" checkout bbfd5594a238b399068c6344d306e0ffca79116a
+python -m pip install pyPEG2==2.15.2 PyYAML==6.0.2
+git clone https://github.com/astrofra/harfang3d.git "$hg\harfang3d"
+git -C "$hg\harfang3d" checkout 441964f90fa4ec9eed700c9165ae25a2723647c7
+git -C "$hg\harfang3d" submodule update --init --recursive
+& "$hg\harfang3d\rebuild_hg_lua_bullet.bat" Release
+cmake -S "$hg\harfang3d" -B "$hg\build\astlan-import" -A x64 `
+    -DHG_BUILD_GLTF_IMPORTER=ON -DHG_BUILD_GLTF_EXPORTER=OFF -DHG_BUILD_ASSETC=OFF `
+    -DHG_BUILD_ASSIMP_CONVERTER=OFF -DHG_BUILD_FBX_CONVERTER=OFF
+cmake --build "$hg\build\astlan-import" --config Release --target gltf_importer
+cmake --install "$hg\build\astlan-import" --config Release --component gltf_importer --prefix "$hg\install"
+```
+
+### Optional HARFANG 4.0.1 runtime
+
+The engine patch adds detachable Bullet point constraints, removes joints when their bodies disappear and fixes removal of 6DoF constraints. Use a separate source directory so the stock SDK remains available for comparisons.
+
+```powershell
+$hg = $env:HARFANG_ROOT
+git clone --branch hg-version https://github.com/astrofra/harfang3d.git "$hg\astlan-hg"
+git -C "$hg\astlan-hg" checkout 6fec14b3af7b577165bc2d945eb233ef7287995c
+git -C "$hg\astlan-hg" submodule update --init --recursive
+python tools/hg/runtime.py "$hg\astlan-hg"
+```
+
+This builds the host, stages the DLLs in `build/runtime` and runs the engine's [constraint regression test](https://github.com/astrofra/harfang3d/blob/6fec14b3af7b577165bc2d945eb233ef7287995c/physics-qa/point_constraints.lua). The launcher, tests and packager prefer this runtime when present. To override their choice set `HARFANG_LUA` to the absolute path of a compatible `lua.exe` alongside its DLLs.
+
+## How the port works
+
+### Models and scenes
+
+1. `tools/hg/nms.py` reads ordered GameStart tags, including repeated shape and link records. `convert.py` resolves the 46 instance templates referenced by the numbered scenes.
+2. CMake builds gs-convert from the NeoGS source. It exports 187 model dependencies to GLB. The HARFANG glTF importer supplies geometry, materials and textures. Cached imports and conversion reports live in `build/models`. The original lamp refers to a missing scratched metal image. The converter remaps it to the project's bumped metal texture.
+3. The converter expands the hierarchies into SCN files with camera, object, rigid body and collision components. It converts transform rotations to degrees, keeps collision rotations in radians and exports the four slope meshes through the Bullet compiler. A Lua table per scene pairs stable node keys with script roles, parameters and owning instances.
+4. `build.py` stages the converted scenes, core shaders, interface, fonts, translations and audio under `build/assets`. It keeps the original OGG streams and resamples 16 and 22.05 kHz effect WAVs to 48 and 44.1 kHz. Only `build/assets_compiled`, produced by assetc, is mounted by the game.
+
+The campaign ends at index 23 in `src/scripts/screen_level_end.nut`. The extra `level_generated.nms` is an authoring scene that references an absent `level_6.psd`. Inactive objects and editor helpers are excluded. The isolated `figures/trigger.nmg` icon has no campaign references and fails gs-convert's polygon validation.
+
+### Game loop and physics
+
+`game/main.lua` owns the window, frame clock and rendering. Lua classes in `game/` replace the Squirrel callbacks. The Project coordinates menus, progression, saves, sound and the active Level. Each Level creates a World, Camera, Lander and mobile object handlers. There is no dependency on embedded project or scene scripts. The original source remains in `src/` for conversion and reference.
+
+A fixed 60 Hz simulation consumes capped wall time. The ship uses eight authored shapes, XY translation, Z rotation and thrust at its nozzles. A compensating force brings gravity from −9.81 to −4 m/s². Steering assist opposes tilt and spin. Fuel burns at 2.5 units per second of thrust at normal speed. The pickup radius is 2.5 m. The ship must stop for half a second within 3 m of home. A shield follows the player and suppresses damage in Lua. The disabled GameStart shield collider and its four joints are omitted.
+
+The mobile handlers drive gates, gears, lasers, mines, underwater props and elevators. The motorized rotors use Bullet torque and locked translation. On 4.0.0 an elevator matches the passenger's velocity to the moving platform. On 4.0.1 it attaches the lander with two Bullet point constraints. Firing releases the anchors, inherits platform velocity and prevents reattachment for 250 ms. Only the visible platform has collision shapes because the old handler box catches the landing legs in Bullet.
+
+### Rendering and interface
+
+The AAA forward pipeline uses half-resolution effects, mild bloom and motion blur. The build specializes the SDK's OpenPBR fragment shader with soft lighting bands, tinted terrain, atmospheric silhouettes and separate treatments for flames, shields and underwater light shafts. It checks the source fragment before applying the changes. The stock SDK files stay untouched. Sprites and text render in a separate ordered 2D view. Particle effects use projected sprites and the original textures.
+
+| The Sunken Galeon | Story panel after four missions |
+| --- | --- |
+| ![Underwater landing pad with swaying plants](img/harfang/underwater.png) | ![The first illustrated interlude](img/harfang/story.png) |
+
+English, French, Spanish, Italian and Japanese strings come from the original locale files, with English fallback. Every fourth mission reveals an illustrated story panel. The ending scrolls the credits and alternates the original photo pairs. The interface and lighting were adapted for the new renderer. The current build targets Windows only.
+
+## Test and package
+
+```powershell
+python tools/hg/test.py --audio
+python tools/hg/test.py --shots
+python tools/hg/build.py --package
+python tools/hg/test.py --archive
+```
+
+- The save test runs in a temporary directory. It checks settings, independent records, the scoring thresholds and the total.
+- The campaign test flies the first mission from launch to pickup and landing using only the two thruster inputs. For missions 2–24 it launches normally, then places the ship at bonuses, artifacts and the landing site. It checks motor speed in scene 10 and rides and leaves a moving elevator in scene 16. These tests do not check every route between pickups.
+- The interface test exercises the menu states, languages, level lock, flight, loss, pause, help, results and credits. `--shots` refreshes the documentation images using the renderer's TGA captures and FFmpeg. Test logs are written to `build/test-*.log`.
+- Packaging writes `dist/Astrolander-Windows-x64.zip` from a fresh staging directory. The archive test extracts it to a new directory, starts the title screen and loads every mission through its own batch launcher. Developer scripts and pilot saves stay outside the package.
+
+For a specific scene, run `.\start.bat --level=19`. Indices range from 0 to 23 and use temporary progress. Add `--fixed --frames=160 --capture=build/deep` for a repeatable frame count. Use `--mute` for silent operation or `--tour` for a quick pass through all the scenes.
