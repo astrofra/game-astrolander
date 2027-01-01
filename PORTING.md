@@ -156,19 +156,31 @@ The batch finds the block, Greek column and Egyptian column materials in all 24 
 
 Each atlas uses 256, 512 or 1024 pixels per side, three pixels of chart padding and up to 48 rays per covered texel. Rays travel up to 7 local units in terrain and 1.4 in columns. Only triangles in the same model cast occlusion. Separate props and moving objects cast no baked shadows on their neighbours. Flat fronts stay bright while recesses and side faces darken. Foliage and transparent effects are excluded.
 
-The `.geo` stores UV1 per triangle corner. The scene binds a linear BC4 texture to `uAmbientMap` at stage 6. OpenPBR multiplies its red channel by the existing indirect occlusion, including ORM red on UV0 when present. The cartoon shader also attenuates the painted ambient fill. A missing map leaves the ORM path intact. For the selected stone materials, specular weight rises from 0.35 to 0.68 and roughness from 0.48 to 0.55. The rock shader retains 28 percent of the lit result to give reflections more weight while keeping the painted bands.
+The `.geo` stores UV1 per triangle corner. The scene binds a linear BC4 texture to `uAmbientMap` at stage 6. OpenPBR multiplies its red channel by the existing indirect occlusion, including ORM red on UV0 when present. The cartoon shader also attenuates the painted ambient fill. A missing map leaves the ORM path intact. The selected stone materials use a specular weight of 0.68 and a roughness of 0.55. The shader reduces roughness to about 0.30 on upward-facing stone in both the depth prepass and the colour pass.
 
 ### Rendering and interface
 
-The AAA forward pipeline uses half-resolution SSR and SSGI, mild bloom and motion blur. The OpenPBR variant keeps soft lighting bands and atmospheric silhouettes. Metal retains more of the original BRDF response than rock. The tree atlas supplies both colour and opacity. Bushes discard fragments below 0.5 alpha in the depth, normal, velocity and colour passes so a transparent texel cannot occlude the background or leave a white fringe.
+The AAA forward pipeline uses half-resolution screen-space reflections (SSR) and global illumination (SSGI), mild bloom and motion blur. The directional sun casts parallel-split shadow maps (PSSM) with four cascades ending at 45, 70, 90 and 144 metres. The painted lighting bands take on a cooler tint in shadow. The tree atlas supplies both colour and opacity. Bushes discard fragments below 0.5 alpha in the depth, normal, velocity and colour passes so a transparent texel cannot occlude the background or leave a white fringe.
 
-The camera is normally 60 metres from the flight plane. Its near and far limits are 4 and 420 metres. The two screen-space effects trace up to 26 metres with a 0.45 metre depth thickness. The diagnostic views below use `--level=2 --lighting=ssgi` and `--level=2 --lighting=ssr`. White in the SSR view indicates a high contribution from the screen-space ray. Reflections remain subtle on matte terrain and fall back to the environment probe when the reflected object is outside the frame.
+Run `start.bat --level=2 --lighting=probe`, then repeat with `--lighting=shaded`. Look at the sky and the bases of the columns reflected on the launch platform. These views use the same camera and omit the HUD and film effects.
 
-| Screen-space irradiance | Screen-space reflection weight |
+| Environment probe only | Environment probe with SSR |
 | --- | --- |
-| ![SSGI diagnostic on Three Parter](img/harfang/ssgi.png) | ![SSR weight on Three Parter](img/harfang/ssr.png) |
+| ![Warm stone platform lit by the environment probe](img/harfang/probe.png) | ![Sky and columns reflected on the launch platform](img/harfang/reflected.png) |
 
-Use `--clean` to turn off the animated grain, vignette and peripheral blur together. The final composite precedes the 2D interface. The HUD uses the original Aerial and ProFont typefaces, two 100-stroke gauges, a 75 percent opacity map and the original marker sprites. The map uses the cached artwork from GameStart and projects world coordinates into the padded level bounds. This avoids tracing thousands of physics rays at startup. The original 960-pixel layout is scaled vertically to 720p, with the controls anchored to the edges of the widescreen frame.
+The OpenPBR variant adds reflected light after mixing the painted bands so the cartoon shading preserves the reflections. Ambient occlusion still attenuates them. The game's SSR shader rejects invalid hits and back faces and uses motion vectors to sample the previous frame. The environment probe supplies the missing light when a ray leaves the frame or loses confidence. The per-level AAA files set the depth thickness to 0.08 metres.
+
+| Irradiance `--lighting=ssgi` | SSR confidence `--lighting=ssr` | Sun visibility `--lighting=shadows` |
+| --- | --- | --- |
+| ![Screen-space irradiance on Three Parter](img/harfang/ssgi.png) | ![White areas indicate reliable screen-space reflections](img/harfang/ssr.png) | ![The lander and columns cast shadows on the platform](img/harfang/shadows.png) |
+
+The camera orbits its follow point at a nominal distance of 60 metres, with clipping planes at 4 and 420 metres. Each physics tick, eight 14-metre Bullet rays check the space above, below and beside the ship. The camera looks down by up to 10 degrees over an open landing surface. It returns towards a side view near walls, under low ceilings and during fast descents. The controller anticipates a closing gap by a quarter of a second and restores the elevated view more gradually. Pass `--pitch=0` for the original side view or `--pitch=8` for a fixed downward angle.
+
+The final composite precedes the 2D interface. In each `.scn.aaa`, the first three components of `compositing_params2` set the violet vignette colour and the fourth sets the tint strength. Use `--clean` to turn off the animated grain, vignette and peripheral blur together.
+
+The HUD uses the original Aerial and ProFont typefaces, two 100-stroke gauges, a 75 percent opacity map and the original marker sprites. The original 960-pixel layout scales vertically to 720p, with controls anchored to the edges of the widescreen frame.
+
+The `.png.meta` files in `assets/ui/minimaps` tell AssetC to copy each cached GameStart map at its original dimensions. For example, Elevator Action must stay 512 × 288 pixels. The original map generator rounded each axis separately. The HUD projects each marker through the padded world bounds independently on both axes and skips markers outside the map. Collecting an artifact or bonus removes its marker, stops its animation and disables the entire mesh hierarchy, including nested parts.
 
 | The Sunken Galeon | Story panel after four missions |
 | --- | --- |
@@ -189,7 +201,8 @@ python tools/hg/test.py --archive --installer
 
 - The save test runs in a temporary directory. It checks settings, independent records, the scoring thresholds and the total.
 - The campaign test flies the first mission from launch to pickup and landing using only the two thruster inputs. For missions 2–24 it launches normally, then places the ship at bonuses, artifacts and the landing site. It checks motor speed in scene 10 and rides and leaves a moving elevator in scene 16. These tests do not check every route between pickups.
-- The interface test exercises the menu states, languages, level lock, flight, loss, pause, help, results and credits. `--shots` refreshes the documentation images using the renderer's TGA captures and FFmpeg. Test logs are written to `build/test-*.log`.
+- The campaign also checks every minimap's dimensions and marker projection, pickup visibility and the camera response to changes in clearance on the first flight.
+- The interface test exercises the menu states, languages, level lock, flight, loss, pause, help, results and credits. `--shots` refreshes the documentation images using the renderer's TGA captures and FFmpeg. It compares the two launch platform views above and requires at least 1,000 pixels to change by 12 or more luma levels. Test logs are written to `build/test-*.log`.
 - Packaging writes `dist/Astrolander-Windows-x64.zip` and `dist/Astrolander-Setup-x64.exe` from the same fresh staging directory. The switches also work individually. The archive test extracts the ZIP, launches the GUI executable, starts the title screen and loads every mission through its batch launcher. Developer scripts, Studio workspace data and pilot saves stay outside the package.
 - The optional installer test performs a real, silent, per-user installation into a temporary directory, captures a frame through the native launcher, uninstalls the game and checks that a test pilot file survived. It stops before installation if this edition is already registered for the current user. The build does not sign the installer.
 
