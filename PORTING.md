@@ -1,6 +1,6 @@
 # Astrolander on HARFANG
 
-This Windows x64 port runs the 24 original missions on HARFANG 4, Lua 5.4 and Bullet. It supports the stock 4.0.0 SDK and the [4.0.1 point constraint build](https://github.com/astrofra/harfang3d/commit/6fec14b3af7b577165bc2d945eb233ef7287995c). The screenshots below come from the Windows game at 1280 × 720.
+This Windows x64 port runs the 24 original missions on [HARFANG 4.1.0](https://github.com/astrofra/harfang3d/commit/88aee12c9bca72067ce3a033e8cfbebf25446eeb), Lua 5.4 and Bullet. The checked-in resources include static ambient occlusion for the scenery. Gameplay screenshots come from the Windows game at 1280 × 720.
 
 ![First Flight. Both side jets lift the ship toward the first artifact.](img/harfang/flight.png)
 
@@ -44,12 +44,13 @@ python tools/hg/build.py
 .\start.bat
 ```
 
-Run the build command again after editing `assets/`. Lua edits take effect on the next launch. Only the optional legacy import needs NeoGS, the glTF importer and the HARFANG source package. Building tools from source requires Git, CMake and Visual Studio with the x64 C++ tools.
+Run the build command again after editing `assets/`. Lua edits take effect on the next launch. Only the optional legacy import needs NeoGS and the glTF importer. The HARFANG source checkout supplies OpenPBR for that import and the optional offline baker. Building the tools requires Git, CMake and Visual Studio with the x64 C++ tools.
 
 | Input | Tested location or revision |
 | --- | --- |
 | [NeoGS](https://github.com/astrofra/engine-neogs/tree/0fc178e0df0fe464b03bd8eff4371907c8cb3798/source/tools/gs-convert) | `GS_CONVERT_SOURCE` in the NeoGS checkout, or set `GS_CONVERT` to an existing gs-convert 0.3.0 executable |
-| [HARFANG 4.0.0 sources](https://github.com/astrofra/harfang3d/tree/441964f90fa4ec9eed700c9165ae25a2723647c7) | `HARFANG_ROOT\harfang3d\core-package\core` |
+| [HARFANG 4.1.0 sources](https://github.com/astrofra/harfang3d/tree/88aee12c9bca72067ce3a033e8cfbebf25446eeb) | Set `HARFANG_SOURCE` to the checkout or use `HARFANG_ROOT\astlan-hg` |
+| UV1 and AO baker | `build\sdk\geo_ao\geo_ao.exe` after the build below, or set `HARFANG_GEO_AO` to the executable |
 | Lua host and Bullet module | `install\lua_bullet` or `install\lua_bullet\hg_lua` under `HARFANG_ROOT` |
 | Asset compiler and its tools | `install\lua_bullet\assetc\assetc.exe` under `HARFANG_ROOT` |
 | glTF importer | `install\gltf_importer\gltf_importer.exe` under `HARFANG_ROOT` |
@@ -58,7 +59,7 @@ Run the build command again after editing `assets/`. Lua edits take effect on th
 
 Open [assets/project.prj](assets/project.prj) in Studio and select `levels/level_0.scn`. The project disables node scripts in the editor because Lua runs the game loop separately. Every scene includes a `.scn.editor` view facing the launch pad. The `.scn.aaa` file next to it supplies the game's lighting and compositing parameters. Select the AAA pipeline in the viewport to preview the post-processing.
 
-![First Flight opened in HARFANG Studio](img/harfang/studio.png)
+![Level 7 with baked occlusion in HARFANG Studio](img/harfang/studio.png)
 
 Move props and pickups or edit materials in Studio. Keep the existing node names, since their companion `levels/level_N.lua` table uses these names to bind gameplay roles. New decorative nodes need no scripting. To add an interactive object, update the corresponding Lua table too. Preserve its zero-based group and parent indices. Save the scene and run the following from the repository root.
 
@@ -91,25 +92,34 @@ cmake --build "$hg\build\astlan-import" --config Release --target gltf_importer
 cmake --install "$hg\build\astlan-import" --config Release --component gltf_importer --prefix "$hg\install"
 ```
 
-### Optional HARFANG 4.0.1 runtime
+### HARFANG 4.1.0 runtime and offline baker
 
 The engine patch adds detachable Bullet point constraints, removes joints when their bodies disappear and fixes removal of 6DoF constraints. Use a separate source directory so the stock SDK remains available for comparisons.
 
 ```powershell
 $hg = $env:HARFANG_ROOT
 git clone --branch hg-version https://github.com/astrofra/harfang3d.git "$hg\astlan-hg"
-git -C "$hg\astlan-hg" checkout 6fec14b3af7b577165bc2d945eb233ef7287995c
+git -C "$hg\astlan-hg" checkout 88aee12c9bca72067ce3a033e8cfbebf25446eeb
 git -C "$hg\astlan-hg" submodule update --init --recursive
-python tools/hg/runtime.py "$hg\astlan-hg"
+python tools/hg/runtime.py "$hg\astlan-hg" --with-ao
 ```
 
-This builds the host and GUI launcher, stages the DLLs in `build/runtime` and runs the engine's [constraint regression test](https://github.com/astrofra/harfang3d/blob/6fec14b3af7b577165bc2d945eb233ef7287995c/physics-qa/point_constraints.lua). The launcher, tests and packager prefer this runtime when present. To override their choice set `HARFANG_LUA` to the absolute path of a compatible `lua.exe` alongside its DLLs and `launcher_noconsole.exe`.
+This builds the host and GUI launcher, stages the DLLs in `build/runtime` and runs the engine's [constraint regression test](https://github.com/astrofra/harfang3d/blob/88aee12c9bca72067ce3a033e8cfbebf25446eeb/physics-qa/point_constraints.lua). The launcher, tests and packager prefer this runtime when present. To override their choice set `HARFANG_LUA` to the absolute path of a compatible `lua.exe` alongside its DLLs and `launcher_noconsole.exe`.
+
+The `--with-ao` switch also stages [geo_ao](https://github.com/astrofra/harfang3d/tree/88aee12c9bca72067ce3a033e8cfbebf25446eeb/tools/geo_ao) under `build/sdk`. The tool includes the xatlas unwrapper and the SDF Ride Editor CPU baker. No separate editor checkout is required. Omit the switch when building only the runtime.
 
 ## How the port works
 
 ### Models and scenes
 
-To reproduce the initial conversion, run `python tools/hg/import_legacy.py`. This writes a separate tree in `build/imported` so that authored changes in `assets/` stay intact. Review it with `git diff --no-index --stat assets build/imported`. The default NeoGS converter source is `S:\works\engine-neogs\source\tools\gs-convert`. The importer includes the original shader adaptations under `tools/hg/shaders/`.
+To reproduce the conversion and the static lighting, run both steps in a separate tree. This preserves manual edits in `assets/`. The default NeoGS converter source is `S:\works\engine-neogs\source\tools\gs-convert`. The importer includes the shader adaptations under `tools/hg/shaders/`.
+
+```powershell
+python tools/hg/import_legacy.py
+python tools/hg/bake_ao.py --assets build/imported
+git diff --no-index --stat -- assets/models build/imported/models
+git diff --no-index --stat -- assets/levels build/imported/levels
+```
 
 1. `tools/hg/nms.py` reads ordered GameStart tags, including repeated shape and link records. `convert.py` resolves the 46 instance templates referenced by the numbered scenes.
 2. CMake builds gs-convert from the NeoGS source. It exports 187 model dependencies to GLB. The HARFANG glTF importer supplies geometry, materials and textures. Cached imports and conversion reports live in `build/models`. The original lamp refers to a missing scratched metal image. The converter remaps it to the project's bumped metal texture.
@@ -124,7 +134,29 @@ The campaign ends at index 23 in `legacy/src/scripts/screen_level_end.nut`. The 
 
 A fixed 60 Hz simulation consumes capped wall time. The ship uses eight authored shapes, XY translation, Z rotation and thrust at its nozzles. A compensating force brings gravity from −9.81 to −4 m/s². Steering assist opposes tilt and spin. Fuel burns at 2.5 units per second of thrust at normal speed. The pickup radius is 2.5 m. The ship must stop for half a second within 3 m of home. A shield follows the player and suppresses damage in Lua. The disabled GameStart shield collider and its four joints are omitted.
 
-The mobile handlers drive gates, gears, lasers, mines, underwater props and elevators. The motorized rotors use Bullet torque and locked translation. On 4.0.0 an elevator matches the passenger's velocity to the moving platform. On 4.0.1 it attaches the lander with two Bullet point constraints. Firing releases the anchors, inherits platform velocity and prevents reattachment for 250 ms. Only the visible platform has collision shapes because the old handler box catches the landing legs in Bullet.
+The mobile handlers drive gates, gears, lasers, mines, underwater props and elevators. The motorized rotors use Bullet torque and locked translation. On 4.0.0 an elevator matches the passenger's velocity to the moving platform. On 4.0.1 and later it attaches the lander with two Bullet point constraints. Firing releases the anchors, inherits platform velocity and prevents reattachment for 250 ms. Only the visible platform has collision shapes because the old handler box catches the landing legs in Bullet.
+
+### Static ambient occlusion
+
+| Without the UV1 map | With the UV1 map | Occlusion alone |
+| --- | --- | --- |
+| ![Level 7 with the ambient texture unbound](img/harfang/unbaked.png) | ![Level 7 with shadows around the raised square blocks](img/harfang/shaded.png) | ![Dark contact areas in the UV1 atlas projected onto the scenery](img/harfang/ao.png) |
+
+Look below the raised square on the ceiling and around the block at the lower right. These captures share the same camera, frame and material values. Run `start.bat --level=7 --lighting=shaded` and substitute `unbaked` or `ao` to compare them. The unbaked view unbinds the texture and selects the original OpenPBR variant. All three views hide the HUD and film effects.
+
+To update the editable source assets after changing geometry, close Studio and run the first two commands below. The third command is an optional repeatability test. It bakes to temporary files and fails if any bytes differ from the checked-in outputs.
+
+```powershell
+python tools/hg/bake_ao.py
+python tools/hg/build.py
+python tools/hg/bake_ao.py --check
+```
+
+The batch finds the block, Greek column and Egyptian column materials in all 24 scenes. It processes each of 110 unique meshes once, updates 1,057 material bindings and stages the full batch before copying changed files. Three Egyptian column imports have an unused UV1. The script recognizes their original file hashes before replacing that channel. Repeated bakes use the existing ambient binding to identify generated UVs. Keep custom unwraps and custom AO paths separate from this batch.
+
+Each atlas uses 256, 512 or 1024 pixels per side, three pixels of chart padding and up to 48 rays per covered texel. Rays travel up to 7 local units in terrain and 1.4 in columns. Only triangles in the same model cast occlusion. Separate props and moving objects cast no baked shadows on their neighbours. Flat fronts stay bright while recesses and side faces darken. Foliage and transparent effects are excluded.
+
+The `.geo` stores UV1 per triangle corner. The scene binds a linear BC4 texture to `uAmbientMap` at stage 6. OpenPBR multiplies its red channel by the existing indirect occlusion, including ORM red on UV0 when present. The cartoon shader also attenuates the painted ambient fill. A missing map leaves the ORM path intact. For the selected stone materials, specular weight rises from 0.35 to 0.68 and roughness from 0.48 to 0.55. The rock shader retains 28 percent of the lit result to give reflections more weight while keeping the painted bands.
 
 ### Rendering and interface
 
