@@ -79,7 +79,7 @@ def main():
         shutil.copytree(ROOT / 'game', package / 'game')
         for file in ('lua.exe', 'lua54.dll', 'harfang.dll', 'glfw3.dll'):
             copy(SDK / file, package / file)
-        write(package / 'Astrolander.bat', '@echo off\ncd /d "%~dp0"\nlua.exe game/main.lua %*\n')
+        write(package / 'Astrolander.bat', '@echo off\ncd /d "%~dp0"\nlua.exe game/main.lua --assets=assets_compiled %*\n')
 
 
 if __name__ == '__main__':

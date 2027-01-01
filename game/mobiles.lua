@@ -1,0 +1,155 @@
+local hg = require("harfang")
+local Mobiles = require("class")()
+local handlers = {}
+
+function Mobiles:init(level)
+	self.level, self.world = level, level.world
+	self.actors = {}
+	for _, item in ipairs(self.world.data.nodes) do
+		if handlers[item.script] then
+			item.args = item.args or {}
+			item.siblings = self.world.groups[item.parent]
+			item.clock = 0
+			self.actors[#self.actors + 1] = item
+		end
+		if item.role == "max_position" and item.link then
+			self.world.data.nodes[item.link + 1].height = item.pos.y
+		elseif item.script == "HomingMine" then
+			local p = self.world.physics
+			p:NodeSetLinearFactor(item.node, hg.Vec3(1, 1, 0))
+			p:NodeSetAngularFactor(item.node, hg.Vec3(0, 0, 0.2))
+			p:NodeSetDeactivation(item.node, false)
+		end
+	end
+end
+
+function handlers.MobileRotary(self, item, dt)
+	item.brake = math.max(0, (item.brake or 0) - dt * 0.25)
+	local speed = item.args.target_RPM * math.pi * (item.args.is_physic and 2 or 1)
+	item.angle = (item.angle or 0) + dt * speed * (1 - item.brake)
+	item.tr:SetRot(item.rot + hg.Vec3(0, 0, item.angle))
+end
+
+function handlers.SimpleRotation(self, item)
+	local a = item.args
+	local function axis(k)
+		return k and k ~= 0 and item.clock * (a.rpm or 0.5) * 2 * math.pi or 0
+	end
+	item.tr:SetRot(item.rot + hg.Vec3(axis(a.axis_x), axis(a.axis_y), axis(a.axis_z)))
+end
+
+function handlers.BuiltinItemRotate(self, item)
+	local a = item.args
+	local angle = hg.Deg(a.speed or 25) * item.clock
+	item.tr:SetRot(item.rot + hg.Vec3(a.rot_x and angle or 0, a.rot_y and angle or 0, a.rot_z and angle or 0))
+end
+
+function handlers.SpecialArtifactRotation(self, item)
+	item.tr:SetRot(item.rot + hg.Vec3(0, 0, 0.22 * math.sin(item.clock * 2)))
+end
+
+function handlers.MobileJawGate(self, item, dt)
+	local offset = math.floor(item.clock / 4) % 2 == 1 and (item.args.is_gate_top and 3 or -3) or 0
+	item.offset = (item.offset or 0) + (offset - (item.offset or 0)) * (1 - math.exp(-3.1 * dt))
+	item.tr:SetPos(item.pos + hg.Vec3(0, item.offset, 0))
+end
+
+function handlers.MobileElevator(self, item, dt)
+	local ship = self.level.ship
+	local delta = ship.position - hg.GetT(item.node:GetWorld())
+	local inside = math.abs(delta.x) < 2.7 and delta.y > 1.4 and delta.y < 3.1
+	if inside then
+		item.enabled = true
+	end
+	if not item.enabled then
+		return
+	end
+	local height = item.parent.height or 5
+	local old = item.offset or 0
+	item.offset = math.max(0, math.min(height, old + (item.down and -1 or 1) * dt * item.args.speed))
+	if item.offset == height or item.offset == 0 then
+		item.down = item.offset == height
+	end
+	item.tr:SetPos(item.pos + hg.Vec3(0, item.offset, 0))
+	-- A temporary velocity match replaces the two detachable GS point joints.
+	if inside and not self.level.firing and (ship.grounded or item.attached) then
+		item.attached = true
+		local speed = (item.offset - old) / dt
+		ship.physics:NodeSetLinearVelocity(ship.node, hg.Vec3(-delta.x * 2, speed + (2.25 - delta.y) * 6, 0))
+	else
+		item.attached = false
+	end
+end
+
+function handlers.HomingMine(self, item, dt)
+	local p = self.world.physics
+	local pos = hg.GetT(item.node:GetWorld())
+	local to_ship = self.level.ship.position - pos
+	local d = hg.Len(to_ship)
+	if d < 7 then
+		item.wake = (item.wake or 0) + dt
+	elseif d > 10 or (item.wake or 0) < 1.5 then
+		item.wake = 0
+	end
+	local target = item.pos - pos
+	local hunting = (item.wake or 0) >= 1.5
+	if hunting then
+		target = to_ship
+	end
+	local acceleration = target * ((hunting and 10 or 35) / math.max(1, hg.Len(target)))
+	local drag = p:NodeGetLinearVelocity(item.node) * (hunting and 0.9 or 6)
+	p:NodeAddForce(item.node, (acceleration - drag + hg.Vec3(0, 9.81, 0)) * 5)
+end
+
+function Mobiles:explode(item)
+	if item.dead then
+		return
+	end
+	item.dead = true
+	local ship = self.level.ship
+	local origin = hg.GetT(item.node:GetWorld())
+	local away = ship.position - origin
+	ship:damage(1)
+	ship.physics:NodeAddImpulse(ship.node, away * (5 * ship.mass / math.max(0.1, hg.Len(away))))
+	ship.physics:NodeDestroyPhysics(item.node)
+	item.node:Disable()
+	self.level:emit(origin, "hit", 35)
+	self.level.audio:play("sfx_explode")
+end
+
+function handlers.MobileLazerGun(self, item, dt)
+	local beam = item.siblings
+	local angle = 45 - math.abs((item.clock * 15 + 45) % 180 - 90)
+	item.tr:SetRot(hg.Deg3(0, 0, math.max(-36, math.min(36, angle))))
+	local start = hg.GetT(beam.beam_start.node:ComputeWorld())
+	local dir = hg.Normalize(hg.GetT(beam.beam_dir.node:ComputeWorld()) - start)
+	local hit = self.world.physics:RaycastFirstHit(self.world.scene, start, start + dir * 50)
+	local distance = 50
+	if hit.node:IsValid() then
+		distance = hit.t + 1
+		self.level:emit(hit.P, "laser", 1)
+		if hit.node:GetUid() == self.level.ship.node:GetUid() then
+			self.level.ship:damage(60 * dt)
+			self.world.physics:NodeSetLinearVelocity(self.level.ship.node, dir * 2)
+		end
+	end
+	beam.MobileLazerBeam_mesh.tr:SetScale(hg.Vec3(distance / 10, 1, 1))
+end
+
+function handlers.SeaPlantOscillation(self, item)
+	local a = item.args
+	local angle = hg.Deg(a.amplitude) * math.sin(item.clock * a.freq * 2 * math.pi)
+	item.tr:SetRot(item.rot + hg.Vec3(0, 0, angle))
+end
+handlers.GodRayOscillation = handlers.SeaPlantOscillation
+
+function Mobiles:update(dt)
+	for _, item in ipairs(self.actors) do
+		if not item.dead then
+			item.clock = item.clock + dt
+			handlers[item.script](self, item, dt)
+		end
+	end
+end
+
+return Mobiles

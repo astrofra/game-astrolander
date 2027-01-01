@@ -161,8 +161,6 @@ def scene_data(source, objects):
                 scn['environment']['current_camera'] = idx
             if i['shapes']:
                 mode = i['mode'].lower()
-                if role == 'homing_mine':
-                    mode = 'kinematic'
                 parts[4] = add('rigid_bodies', dict(type=mode, linear_damping=0.1, angular_damping=0.12,
                                 friction=0.68, restitution=0.1 if role=='player' else 0.45,
                                 continuous_collision_detection=role=='player'))
@@ -175,7 +173,7 @@ def scene_data(source, objects):
                                     pos=shape.vector('Position'), rot=shape.vector('Rotation'), scl=shape.vector('Dimensions'))
                     node['collisions'].append(dict(idx=add('collisions', collision)))
             meta['nodes'].append(dict(key=name, role=role, group=anchor, template=template, script=i['script'],
-                                      args=i['params'] or None, body=bool(i['shapes']), model=model))
+                                      link=parent, args=i['params'] or None, body=bool(i['shapes']), model=model))
             if i['template']:
                 children.append((read(SRC / i['template']), idx, Path(i['template']).stem))
         for child in children:

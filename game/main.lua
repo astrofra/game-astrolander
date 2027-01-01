@@ -29,6 +29,7 @@ local keyboard = hg.Keyboard()
 local mouse = hg.Mouse()
 local frame, ticks = 0, 0
 local project = Project(res, options)
+local verify = options.verify and dofile("tools/hg/verify.lua")
 hg.TickClock()
 
 local function run()
@@ -36,7 +37,11 @@ local function run()
 		keyboard:Update()
 		mouse:Update()
 		local dt = math.min(0.1, hg.time_to_sec_f(hg.TickClock()))
-		project:update(options.fixed and 1 / 60 or dt, keyboard, mouse)
+		if verify then
+			verify(project, ticks)
+		else
+			project:update(options.fixed and 1 / 60 or dt, keyboard, mouse)
+		end
 		if project.scene then
 			hg.SubmitSceneToPipeline(0, project.scene, rect, true, pipeline, res, aaa, config, frame)
 		end
