@@ -48,13 +48,18 @@ local function check_camera(level)
 			local previous = camera.pitch
 			camera:update(ship, false, 1 / 60)
 			local delta = direction * (camera.pitch - previous)
-			assert(delta >= 0 and delta < hg.Deg(1.5), "Abrupt camera pitch change")
+			assert(delta >= -hg.Deg(0.001) and delta < hg.Deg(0.6), "Abrupt camera pitch change")
 		end
 	end
-	camera.pitch = open
-	transition(ceiling, 30, -1)
+	camera.pitch, camera.filtered_pitch = open, open
+	transition(ceiling, 40, -1)
 	assert(math.abs(camera.pitch - roof) < hg.Deg(0.5))
-	transition(pad, 90, 1)
+	-- Repeated 200 ms openings in a tunnel must not rock the view.
+	for i = 1, 120 do
+		camera:update_pitch(i % 24 < 12 and open or roof, 1 / 60)
+		assert(math.abs(camera.pitch - roof) < hg.Deg(0.2), "Camera pitched up in a narrow gap")
+	end
+	transition(pad, 100, 1)
 	assert(math.abs(camera.pitch - open) < hg.Deg(0.5))
 	level.camera:apply()
 end

@@ -46,6 +46,7 @@ function Camera:init(world, pitch)
 	local p = world.player.pos
 	self.adaptive = pitch == nil
 	self.pitch = self.adaptive and self:target_pitch(p, hg.Vec3(0, 0, 0)) or hg.Deg(pitch)
+	self.recent_pitch, self.pitch_index, self.filtered_pitch = {}, 1, self.pitch
 	self.position = hg.Vec3(p.x, p.y, self.depth)
 	self.lead = hg.Vec3(0, 0, 0)
 	self.zoom, self.roll = 0, 0
@@ -61,13 +62,26 @@ function Camera:apply()
 	self.tr:SetPos(hg.Vec3(self.position.x, self.position.y, 0) + forward * (self.depth + self.zoom))
 end
 
+function Camera:update_pitch(desired, dt)
+	-- Keep the tightest clearance for 0.3 s at the fixed 60 Hz physics rate.
+	-- A gap between two overhangs should not start a new climb.
+	local history = self.recent_pitch
+	history[self.pitch_index] = desired
+	self.pitch_index = self.pitch_index % 19 + 1
+	for i = 1, #history do
+		desired = math.min(desired, history[i])
+	end
+	-- Two low-pass stages ease into each change as well as out of it.
+	local rate = desired < self.pitch and 9 or 4.2
+	local alpha = 1 - math.exp(-rate * dt)
+	self.filtered_pitch = self.filtered_pitch + (desired - self.filtered_pitch) * alpha
+	self.pitch = self.pitch + (self.filtered_pitch - self.pitch) * alpha
+end
+
 function Camera:update(ship, near, dt)
 	local p, v = ship.position, ship.velocity
 	if self.adaptive then
-		local desired = self:target_pitch(p, v)
-		-- Flatten promptly near obstacles. Ease back into the elevated view.
-		local rate = desired < self.pitch and 9 or 2.8
-		self.pitch = self.pitch + (desired - self.pitch) * (1 - math.exp(-rate * dt))
+		self:update_pitch(self:target_pitch(p, v), dt)
 	end
 	local follow = 1 - math.exp(-5 * dt)
 	self.position = self.position + (hg.Vec3(p.x, p.y, self.depth) - self.position) * follow
