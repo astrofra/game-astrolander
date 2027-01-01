@@ -115,6 +115,7 @@ function Level:tick(left, right)
 	self.ship:control(left, right, step)
 	self.mobiles:update(step)
 	local w = self.world
+	w.wind_time = w.wind_time + step
 	hg.SceneUpdateSystems(self.scene, w.clocks, ticks, w.physics, ticks, 1)
 	self.ship:contacts()
 	if self.phase == "flight" then

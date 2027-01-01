@@ -61,6 +61,14 @@ return function(p, frame)
 			end
 		end
 	elseif frame % 8 == 5 then
+		if action == "paused" and p.options.lighting ~= "still" then
+			local world = p.level.world
+			assert(#world.foliage > 0 and world.wind_time > 0)
+			for _, plant in ipairs(world.foliage) do
+				assert(plant.motion.x == plant.motion.y and math.abs(plant.motion.x - world.wind_time) < 1e-5,
+					"Foliage velocity must stop during pause")
+			end
+		end
 		p.shot = (action == "flight" and "flight" or p.state) .. "-" .. p.ui.code
 	end
 	p.age = p.age + 1/12

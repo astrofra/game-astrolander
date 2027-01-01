@@ -61,6 +61,7 @@ def core():
                                    'OptionalAmbientMap']
             program['uniforms'].extend([
                 dict(name='uStoneNoise', type='Sampler', channel=3, value='core/noise/LDR_RGBA_0.png'),
+                dict(name='uFoliageMotion', type='Vec4', value=[0, 0, 0, 0]),
                 dict(name='uStoneFinish', type='Vec4', value=[0.58, 0.32, 0.19, 45],
                      ui=dict(group='Stone', fields=[
                          dict(channel='x', label='Grain', min=0, max=1),
@@ -100,6 +101,9 @@ def core():
             # Carry the atlas coordinates into the depth-only variant too.
             code = substitute(src.read_text('utf8'), 'a_texcoord1,', 'a_texcoord1, a_texcoord2,')
             code = substitute(code, 'vWorldPos, vNormal,', 'vWorldPos, vNormal, vStonePosition, vStoneWeights, vStoneEdge,')
+            code = substitute(code, 'mul(model, position)', 'FoliageWorld(model, position, uFoliageMotion.x)')
+            code = substitute(code, 'mul(previous, position)', 'FoliageWorld(previous, position, uFoliageMotion.y)')
+            code = substitute(code, 'void main() {', (ROOT / 'tools/hg/shaders/foliage.sc').read_text('utf8') + '\nvoid main() {')
             code = substitute(code, 'vTexCoord1 = a_texcoord1;', '''vTexCoord1 = a_texcoord1;
     // Scale object coordinates to metres. Moving platforms carry the grain with them.
     vStonePosition = a_position * vec3(length(x), length(y), length(z));

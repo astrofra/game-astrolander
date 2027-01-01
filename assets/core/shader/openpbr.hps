@@ -186,6 +186,16 @@
       "value": "core/noise/LDR_RGBA_0.png"
     },
     {
+      "name": "uFoliageMotion",
+      "type": "Vec4",
+      "value": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
       "name": "uStoneFinish",
       "type": "Vec4",
       "value": [

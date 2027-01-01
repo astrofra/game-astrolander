@@ -103,6 +103,7 @@ local function run()
 				load_config(project.index)
 				active_scene = project.scene
 			end
+			project.level.world:prepare_foliage()
 			hg.SubmitSceneToPipeline(0, project.scene, rect, true, pipeline, res, aaa, config, frame)
 		end
 		project:draw()
