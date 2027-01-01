@@ -241,7 +241,7 @@ function Menus:credits(ending)
 		if ending and i % 2 == 1 then
 			local frame = math.floor(age * 8) % 2 == 0 and "a" or "b"
 			local file = string.format("photo_%d_%s.jpg", i // 2, frame)
-			if y < 720 and y > -512 then
+			if y < ui.bottom and y > ui.top - 512 then
 				ui:image(file, 331, y, 618, 512)
 			end
 			y = y + 584
@@ -261,7 +261,7 @@ function Menus:draw()
 	local from, to = panels[p.previous], panels[p.state]
 	if from and to and from ~= to and p.age < 0.32 then
 		local t = p.age / 0.32
-		local offset = (to - from) * 1280
+		local offset = (to - from) * ui.w
 		ui.offset = -offset * (t*t*(3 - 2*t))
 		self:page(p.previous)
 		ui.offset = ui.offset + offset
@@ -300,9 +300,10 @@ function Menus:page(state)
 		return
 	end
 	if state == "options" or state == "select" or state == "score" or state == "credits" then
-		ui:image("main_menu_back.png", -115, -108, 1500, 982)
+		local zoom = math.max(1, ui.w / 1490, ui.h / 936)
+		ui:image("main_menu_back.png", 640 - 755*zoom, 360 - 468*zoom, 1500*zoom, 982*zoom)
 	elseif state ~= "paused" then
-		ui:rect(0, 0, 1280, 720, ui.shade)
+		ui:rect(ui.left, ui.top, ui.w, ui.h, ui.shade)
 	end
 	if state == "select" then
 		self:selector()
@@ -334,10 +335,10 @@ function Menus:page(state)
 	elseif state == "lost" or state == "story" then
 		local lost = state == "lost"
 		local key = lost and "story_game_over" or "story_" .. (p.index // 4)
-		ui:rect(0, 0, 1280, 720, hg.Vec4(0, 0, 0, 1))
+		ui:rect(ui.left, ui.top, ui.w, ui.h, hg.Vec4(0, 0, 0, 1))
 		local w = 720 + 5 * math.min(12, p.age)
 		ui:image(key .. ".jpg", 640-w/2, 360-w/2, w, w)
-		ui:image("black_gradient_alpha.png", 0, 343, 1280, 377)
+		ui:image("black_gradient_alpha.png", ui.left, 343, ui.w, ui.bottom - 343)
 		ui:text(lost and t.game_over or t[key], 642, 507, 42, ui.ink, nil, nil, 780)
 		ui:text(lost and t.game_over or t[key], 640, 505, 42, ui.white, nil, nil, 780)
 		if lost then

@@ -36,7 +36,7 @@ function Hud:map(ui)
 	-- Original 512px map at 75% scale, adjusted from the 960px canvas to 720p.
 	local scale = 0.75 * 720 / 960
 	local w, h = t.w * scale, t.h * scale
-	local x, y = 1280 - w, 720 - 48 - h
+	local x, y = ui.right - w, ui.bottom - 48 - h
 	ui:image(file, x, y, w, h, 0.75)
 	local function dot(p, name)
 		local size = 64 * 0.35 * 0.75
@@ -56,7 +56,7 @@ end
 
 function Hud:effects(ui, view)
 	local level = self.level
-	local scale = 360 / math.tan(level.world.camera.node:GetCamera():GetFov() / 2)
+	local scale = ui.h * 0.5 / math.tan(level.world.camera.node:GetCamera():GetFov() / 2)
 	for _, fx in ipairs(level.effects) do
 		local d = view * fx.pos
 		local x = 640 + d.x * scale / d.z
@@ -80,19 +80,19 @@ function Hud:draw(ui)
 		ui:text(text, x, y, 25, ui.ink, hg.DTHA_Left, family or "aerial", limit)
 	end
 	local function gauge(text, n, y)
-		label(text, 14, y, 112)
-		ui:rect(136, y - 10, 375, 20, ui.white, nil, nil, 3, n)
+		label(text, ui.left + 14, ui.top + y, 112)
+		ui:rect(ui.left + 136, ui.top + y - 10, 375, 20, ui.white, nil, nil, 3, n)
 	end
 	gauge(t.hud_damage, ship.life, 25)
 	gauge(t.hud_fuel, ship.fuel, 56)
-	label(t.hud_stopwatch, 871, 25, 143)
+	label(t.hud_stopwatch, ui.right - 409, ui.top + 25, 143)
 	label(string.format("%02d'%02d\"%02d", level.time // 60, level.time % 60 // 1, level.time * 100 % 100 // 1),
-		1030, 25, 164, "profont")
-	label(t.hud_artifacts, 871, 56, 205)
-	label((level.total - level.remaining) .. "/" .. level.total, 1104, 56, 88)
-	label(t["level_" .. level.index], 15, 690, 615)
-	ui:image("hud_button.png", 1202, 6, 67, 67)
-	ui:text("||", 1236, 37, 55, ui.white)
+		ui.right - 250, ui.top + 25, 164, "profont")
+	label(t.hud_artifacts, ui.right - 409, ui.top + 56, 205)
+	label((level.total - level.remaining) .. "/" .. level.total, ui.right - 176, ui.top + 56, 88)
+	label(t["level_" .. level.index], ui.left + 15, ui.bottom - 30, 615)
+	ui:image("hud_button.png", ui.right - 78, ui.top + 6, 67, 67)
+	ui:text("||", ui.right - 44, ui.top + 37, 55, ui.white)
 	if level.project.options.compass and level.target and level.phase == "flight" then
 		local d = view * level.target - view * ship.position
 		local angle = math.atan(-d.y, d.x)
@@ -104,8 +104,8 @@ function Hud:draw(ui)
 	end
 	local row = 0
 	for name, seconds in pairs(level.timers) do
-		ui:rect(22, 85 + row*40, 205, 36, ui.shade)
-		ui:text(name:sub(6) .. "   " .. math.ceil(seconds), 124, 103 + row*40, 26, ui.cream)
+		ui:rect(ui.left + 22, ui.top + 85 + row*40, 205, 36, ui.shade)
+		ui:text(name:sub(6) .. "   " .. math.ceil(seconds), ui.left + 124, ui.top + 103 + row*40, 26, ui.cream)
 		row = row + 1
 	end
 	local message
@@ -127,10 +127,10 @@ function Hud:draw(ui)
 		end
 	end
 	if level.project.debug then
-		ui:rect(0, 680, 1020, 40, ui.ink)
+		ui:rect(ui.left, ui.bottom - 40, 1020, 40, ui.ink)
 		ui:text(string.format("X %.2f   Y %.2f    %.1f m/s    life %.1f    fuel %.1f    %s    %d nodes",
 			ship.position.x, ship.position.y, ship.speed or 0, ship.life, ship.fuel,
-			level.phase, level.scene:GetNodeCount()), 18, 699, 22, ui.white, hg.DTHA_Left, true)
+			level.phase, level.scene:GetNodeCount()), ui.left + 18, ui.bottom - 21, 22, ui.white, hg.DTHA_Left, true)
 	end
 end
 

@@ -1,16 +1,15 @@
 local hg = require("harfang")
 local Level = require("level")
 local Audio = require("audio")
-local Save = require("save")
 local UI = require("ui")
 local Hud = require("hud")
 local Menus = require("menus")
 local Project = require("class")()
 
-function Project:init(res, options)
+function Project:init(res, options, save)
 	self.res, self.options = res, options
 	self.root = options.assets or "build/assets_compiled"
-	self.save = Save(options.verify or options.tour or options.temporary or options.level ~= nil)
+	self.save = save
 	self.settings = self.save.settings
 	self.audio = Audio(self.settings, options.mute or options.tour)
 	self.ui = UI(self.root)
@@ -77,7 +76,7 @@ function Project:update(dt, keyboard, mouse)
 		return
 	end
 	if keyboard:Pressed(hg.K_P) or keyboard:Pressed(hg.K_Escape) or
-		(self.ui.clicked and self.ui:hit(1196, 0, 84, 84)) then
+		(self.ui.clicked and self.ui:hit(self.ui.right - 84, self.ui.top, 84, 84)) then
 		self:screen("paused")
 		return
 	end

@@ -126,7 +126,8 @@ def main():
     with TemporaryDirectory(dir=WORK) as tmp:
         check('save', [lua, ROOT / 'tools/hg/save_test.lua'], 'VERIFIED save', tmp,
               dict(os.environ, LUA_PATH=str(ROOT / 'src/?.lua') + ';;'))
-    game = [lua, 'src/main.lua'] + ([] if args.audio else ['--mute'])
+    # Keep reference captures independent of the desktop and pilot preferences.
+    game = [lua, 'src/main.lua', '--windowed'] + ([] if args.audio else ['--mute'])
     check('campaign', game + ['--verify'], 'VERIFIED campaign')
     check('menus', game + ['--ui_test'] + (['--shots'] if args.shots else []), 'VERIFIED interface')
     if args.shots:
@@ -156,9 +157,18 @@ def main():
             folder = Path(tmp) / 'Astrolander'
             check_native(folder)
             launcher = folder / 'Astrolander.bat'
-            check('archive-title', [launcher, '--title', '--temporary', '--mute', '--frames=40'],
-                  'Astrolander frames\t40', tmp)
+            pilot = folder / 'save/pilot.txt'
+            title = [launcher, '--title', '--mute', '--frames=40']
+            check('archive-title', title, 'Display borderless ', tmp)
+            original = pilot.read_text(encoding='utf8')
+            if 'fullscreen=true' not in original:
+                raise RuntimeError('Missing default display preference')
+            pilot.write_text(original.replace('fullscreen=true', 'fullscreen=false'), encoding='utf8')
+            check('archive-window', title, 'Display windowed 1280x720', tmp)
+            check('archive-override', title + ['--fullscreen'], 'Display borderless ', tmp)
             data = check('archive-tour', [launcher, '--tour'], 'Level\t23\tnodes', tmp)
+            if 'Display windowed 1280x720' not in data:
+                raise RuntimeError('A temporary override changed the pilot preference')
             if data.count('Level\t') != 24 or 'Astrolander frames' not in data:
                 raise RuntimeError('Packaged campaign did not load exactly 24 scenes')
     if args.installer:

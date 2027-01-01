@@ -1,6 +1,7 @@
 package.path = "src/?.lua;" .. package.path
 local hg = require("harfang")
 local Project = require("project")
+local Save = require("save")
 local options = {}
 for _, text in ipairs(arg) do
 	local k, v = text:match("^%-%-([%w_]+)=?(.*)$")
@@ -10,10 +11,37 @@ for _, text in ipairs(arg) do
 end
 
 options.clean = options.clean or options.lighting
-local width, height = 1280, 720
+local save = Save(options.verify or options.tour or options.temporary or options.ui_test or options.level ~= nil)
+local fullscreen = (save.settings.fullscreen or options.fullscreen) and not options.windowed
 hg.InputInit()
 hg.WindowSystemInit()
-local win = hg.RenderInit("Astrolander", width, height, hg.RF_VSync)
+local function open_window()
+	if fullscreen then
+		local monitors = hg.GetMonitors()
+		for i = 0, monitors:size() - 1 do
+			local monitor = monitors:at(i)
+			if hg.IsPrimaryMonitor(monitor) then
+				local bounds = hg.GetMonitorRect(monitor)
+				local w, h = hg.GetWidth(bounds), hg.GetHeight(bounds)
+				if w > 0 and h > 0 then
+					local win = hg.NewWindow("Astrolander", w, h, 32, hg.WV_Undecorated)
+					if win then
+						hg.SetWindowPos(win, hg.iVec2(bounds.sx, bounds.sy))
+						return win, "borderless"
+					end
+				end
+			end
+		end
+	end
+	return hg.NewWindow("Astrolander", 1280, 720, 32, hg.WV_Windowed), "windowed"
+end
+local win, mode = open_window()
+assert(win and hg.RenderInit(win), "Cannot initialize the display")
+local ok_size, width, height = hg.GetWindowFrameBufferSize(win)
+assert(ok_size and width > 0 and height > 0, "Invalid framebuffer size")
+hg.RenderReset(width, height, hg.RF_VSync)
+local position = hg.GetWindowPos(win)
+print(string.format("Display %s %dx%d at %d,%d", mode, width, height, position.x, position.y))
 hg.HideCursor()
 hg.AddAssetsFolder(options.assets or "build/assets_compiled")
 if not hg.IsAssetFile("core/shader/openpbr.hps") then
@@ -44,11 +72,24 @@ if options.ui_test then
 	options.temporary, options.title = true, true
 	verify = dofile("tools/hg/ui_test.lua")
 end
-local project = Project(res, options)
+local project = Project(res, options, save)
+local function resize()
+	local ok, w, h = hg.GetWindowClientSize(win)
+	if ok and w > 0 and h > 0 then
+		project.ui:resize(width, height, w, h)
+	end
+end
+resize()
 hg.TickClock()
 
 local function run()
 	while hg.IsWindowOpen(win) and not project.quit do
+		local changed
+		changed, width, height = hg.RenderResetToWindow(win, width, height, hg.RF_VSync)
+		if changed then
+			rect = hg.IntRect(0, 0, width, height)
+			resize()
+		end
 		keyboard:Update()
 		mouse:Update()
 		local dt = math.min(0.1, hg.time_to_sec_f(hg.TickClock()))

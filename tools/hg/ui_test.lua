@@ -1,5 +1,17 @@
 -- Exercise the host transitions without sending OS input or changing a pilot save.
 local hg = require("harfang")
+local function click(p, x, y)
+	local ui = p.ui
+	local function zero() return 0 end
+	local mouse = {
+		X=function() return (x - ui.left) * ui.scale * ui.client_w / ui.width end,
+		Y=function() return ui.client_h - (y - ui.top) * ui.scale * ui.client_h / ui.height end,
+		DtX=zero, DtY=zero, Pressed=function() return true end,
+	}
+	p:update(0, {Pressed=function() return false end}, mouse)
+	ui.cursor, ui.clicked = 0, false
+end
+
 local actions = {
 	"title", "options", "language", "language", "language", "language", "language",
 	"credits", "back", "back", "select", "page_next", "page_back", "next", "launch", "previous", "launch", "flight",
@@ -15,7 +27,13 @@ return function(p, frame)
 		return
 	end
 	if frame % 8 == 0 then
-		if action == "flight" then
+		if action == "options" then
+			click(p, 137, 573)
+			assert(p.state == "options", "Missed options button")
+		elseif action == "paused" then
+			click(p, p.ui.right - 44, p.ui.top + 37)
+			assert(p.state == "paused", "Missed pause button")
+		elseif action == "flight" then
 			assert(p.level and p.index == 0)
 			for i = 1, 229 do
 				p.level:update(1/60, i > 136, i > 136)

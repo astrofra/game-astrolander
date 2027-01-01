@@ -49,8 +49,24 @@ function UI:language(code)
 	self.glyphs = table.concat(list)
 end
 
+-- Keep the menus centred on a 1280 x 720 canvas. Extra space on a
+-- taller or wider display belongs to the scene and the edge-anchored HUD.
+function UI:resize(width, height, client_w, client_h)
+	self.width, self.height = width, height
+	self.scale = math.min(width / 1280, height / 720)
+	self.w, self.h = width / self.scale, height / self.scale
+	self.left, self.top = 640 - self.w / 2, 360 - self.h / 2
+	self.right, self.bottom = self.left + self.w, self.top + self.h
+	self.client_w, self.client_h = client_w, client_h
+	-- Rasterize text at the initial native resolution. Reuse the glyph
+	-- atlases when resizing a window instead of baking one per resize.
+	self.font_scale = self.font_scale or self.scale
+	local ratio = self.scale / self.font_scale
+	self.font_matrix = hg.ScaleMat4(hg.Vec3(ratio, ratio, 1))
+end
+
 function UI:begin(clear)
-	hg.SetView2D(view, 0, 0, 1280, 720, -1, 1, clear and (hg.CF_Color | hg.CF_Depth) or 0,
+	hg.SetView2D(view, 0, 0, self.width, self.height, -1, 1, clear and (hg.CF_Color | hg.CF_Depth) or 0,
 		hg.Color.Black, 1, 0, false)
 	hg.SetViewMode(view, hg.VM_Sequential)
 end
@@ -64,14 +80,14 @@ function UI:texture(file)
 	return self.textures[file]
 end
 
--- Screen space in pixels from the top left. Rotate around the rectangle centre.
+-- Rotate in logical coordinates before mapping to the framebuffer.
 function UI:rect(x, y, w, h, color, file, angle, mode, amount)
-	x = x + self.offset
+	x, y = x + self.offset - self.left, y - self.top
 	local tex = self:texture(file or "hud_button.png")
 	local c, s = math.cos(angle or 0), math.sin(angle or 0)
 	for i, t in ipairs(uv) do
 		local dx, dy = (t.x - 0.5) * w, (t.y - 0.5) * h
-		local p = hg.Vec3(x + w * 0.5 + dx*c - dy*s, y + h * 0.5 + dx*s + dy*c, 0)
+		local p = hg.Vec3((x + w * 0.5 + dx*c - dy*s) * self.scale, (y + h * 0.5 + dx*s + dy*c) * self.scale, 0)
 		self.quad:Begin(i - 1):SetPos(p):SetTexCoord0(t):End()
 	end
 	local uniforms = {hg.MakeUniformSetValue("u_color", color or white),
@@ -93,13 +109,14 @@ function UI:text(text, x, y, size, color, align, body, limit)
 		local key = self.code .. family .. size
 		if not self.fonts[key] then
 			local glyphs = family == "profont" and "0123456789'\": " or self.glyphs
-			self.fonts[key] = hg.LoadFontFromAssets("ui/" .. family .. ".ttf", size, 1024, 2, glyphs)
+			self.fonts[key] = hg.LoadFontFromAssets("ui/" .. family .. ".ttf", size * self.font_scale, 1024, 2, glyphs)
 		end
 		font = self.fonts[key]
 		size = size - 4
-	until not limit or size < 15 or hg.GetWidth(hg.ComputeTextRect(font, tostring(text))) <= limit
+	until not limit or size < 15 or hg.GetWidth(hg.ComputeTextRect(font, tostring(text))) <= limit * self.font_scale
+	local pos = hg.Vec3((x + self.offset - self.left) * self.font_scale, (y - self.top) * self.font_scale, 0)
 	hg.DrawText(view, font, tostring(text), self.font_program, "u_tex", 0,
-		hg.Mat4.Identity, hg.Vec3(x + self.offset, y, 0), align or hg.DTHA_Center, hg.DTVA_Center,
+		self.font_matrix, pos, align or hg.DTHA_Center, hg.DTVA_Center,
 		{hg.MakeUniformSetValue("u_color", color or white)}, {}, self.state)
 end
 
@@ -108,7 +125,8 @@ function UI:hit(x, y, w, h)
 end
 
 function UI:input(mouse, dt)
-	self.x, self.y = mouse:X(), 720 - mouse:Y()
+	self.x = self.left + mouse:X() * self.w / self.client_w
+	self.y = self.bottom - mouse:Y() * self.h / self.client_h
 	self.clicked = mouse:Pressed(hg.MB_0)
 	self.moved = mouse:DtX() ~= 0 or mouse:DtY() ~= 0
 	self.cursor = (self.moved or self.clicked) and 2 or math.max(0, (self.cursor or 0) - dt)

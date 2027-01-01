@@ -12,19 +12,24 @@ end
 function Save:init(temporary)
 	self.temporary = temporary
 	self.records = {}
-	self.settings = {music=0.7, sfx=0.7, reverse=true, rate=1, language="en", name="Guest"}
+	self.settings = {music=0.7, sfx=0.7, reverse=true, rate=1, language="en", name="Guest", fullscreen=true}
 	self.selected = 0
-	if temporary then
-		return
-	end
-	local file = io.open("save/pilot.txt", "r") or io.open("save/pilot.prev", "r")
+	local pilot = io.open("save/pilot.txt", "r")
+	local file = pilot or io.open("save/pilot.prev", "r")
 	if not file then
+		self:write()
 		return
 	end
 	local s = self.settings
+	local has_display = false
 	for line in file:lines() do
 		local key, value = line:match("^(%w+)=(.*)$")
-		if key == "record" then
+		if key == "fullscreen" then
+			has_display = true
+			s.fullscreen = value ~= "false"
+		elseif temporary then
+			-- Direct level launches share the display preference only.
+		elseif key == "record" then
 			local i, score, life, fuel, time = value:match("^(%d+) (%d+) (%d+) (%d+) ([%d.]+)$")
 			if i and tonumber(i) < 24 and tonumber(time) then
 				self.records[tonumber(i)] = {score=tonumber(score), life=tonumber(life), fuel=tonumber(fuel), time=tonumber(time)}
@@ -44,6 +49,16 @@ function Save:init(temporary)
 		end
 	end
 	file:close()
+	if not temporary and not pilot then
+		self:write()
+	elseif not temporary and not has_display then
+		-- Append only the new key. Keep scores, unknown lines and the backup intact.
+		local out = io.open("save/pilot.txt", "a")
+		if out then
+			out:write("\nfullscreen=true\n")
+			out:close()
+		end
+	end
 end
 
 function Save:write()
@@ -57,7 +72,7 @@ function Save:write()
 	if not file then
 		error(err)
 	end
-	for _, key in ipairs({"music", "sfx", "reverse", "rate", "language", "name"}) do
+	for _, key in ipairs({"fullscreen", "music", "sfx", "reverse", "rate", "language", "name"}) do
 		file:write(key, "=", tostring(self.settings[key]), "\n")
 	end
 	file:write("selected=", self.selected, "\n")
@@ -68,8 +83,10 @@ function Save:write()
 		end
 	end
 	assert(file:close())
-	os.remove("save/pilot.prev")
-	os.rename("save/pilot.txt", "save/pilot.prev")
+	if hg.IsFile("save/pilot.txt") then
+		os.remove("save/pilot.prev")
+		assert(os.rename("save/pilot.txt", "save/pilot.prev"))
+	end
 	assert(os.rename("save/pilot.tmp", "save/pilot.txt"))
 end
 

@@ -1,6 +1,6 @@
 # Astrolander on HARFANG
 
-This Windows x64 port runs the 24 original missions on [HARFANG 4.1.1](https://github.com/astrofra/harfang3d/commit/47a104d1b4f245b007314ad222555918adab1ba6), Lua 5.4 and Bullet. The checked-in resources include ambient occlusion, curvature and thickness for the scenery. Gameplay screenshots come from the Windows game at 1280 × 720.
+This Windows x64 port runs the 24 original missions on [HARFANG 4.1.1](https://github.com/astrofra/harfang3d/commit/47a104d1b4f245b007314ad222555918adab1ba6), Lua 5.4 and Bullet. The checked-in resources include ambient occlusion, curvature and thickness for the scenery.
 
 ![First Flight. Both side jets lift the ship toward the first artifact.](img/harfang/flight.png)
 
@@ -31,6 +31,21 @@ Collect all the artifacts, fly home and settle on the pad. The minimap shows the
 | ![Four-mission selection grid and map preview](img/harfang/select.png) | ![Resume, help, restart and quit buttons](img/harfang/paused.png) |
 
 The game keeps preferences and local records in `save/pilot.txt`, with the previous save in `save/pilot.prev`. Each score starts at 150 plus 50 per zero-based level index. Each life point above 50 adds 10 points and each fuel unit above 25 adds 5. The total is the sum of each level's best score. Best time, life and fuel are tracked independently. The PHP leaderboard is disabled. Saves use a new plain-text format.
+
+### Display mode
+
+The game starts in a borderless window covering the primary monitor at its current desktop resolution. HARFANG uses `WV_Undecorated` and leaves the desktop display mode unchanged.
+
+Close the game, edit `save/pilot.txt` in the game folder, then relaunch. The first regular launch adds the setting to an existing pilot file or creates a new file.
+
+| Pilot setting | Result |
+| --- | --- |
+| `fullscreen=true` | Borderless desktop window, the default |
+| `fullscreen=false` | Standard 1280 × 720 window |
+
+For one launch, use `.\start.bat --windowed` or `.\start.bat --fullscreen`. In a packaged build use `Astrolander.bat` with the same switches. Neither override changes the saved preference. Direct level launches read the display setting and keep progress temporary.
+
+![Borderless gameplay at the native 1920 × 1200 desktop resolution](img/harfang/desktop.png)
 
 ## Build from source
 
@@ -203,7 +218,7 @@ The final composite precedes the 2D interface. A 21-sample blur reaches a 7.5-pi
 
 In each `.scn.aaa`, the first three components of `compositing_params1` set grain amplitude, corner radius in pixels and dispersion. The first three components of `compositing_params2` set the violet vignette colour and the fourth sets the tint strength. The AAA composite uses a different 64 × 64 blue noise tile each frame, repeating after 64 frames. Use `--clean` to disable animated grain, vignette, blur, dispersion and bloom. The stone retains its own stationary grain.
 
-The HUD uses the original Aerial and ProFont typefaces, two 100-stroke gauges, a 75 percent opacity map and the original marker sprites. The original 960-pixel layout scales vertically to 720p, with controls anchored to the edges of the widescreen frame.
+The HUD uses the original Aerial and ProFont typefaces, two 100-stroke gauges, a 75 percent opacity map and the original marker sprites. The renderer fills the framebuffer. Menus scale uniformly around the centre of a 1280 × 720 reference canvas. The gauges, map and pause control follow the physical screen edges. Mouse coordinates map from the window client area back to the same canvas, including on displays with different client and framebuffer sizes.
 
 The `.png.meta` files in `assets/ui/minimaps` tell AssetC to copy each cached GameStart map at its original dimensions. For example, Elevator Action must stay 512 × 288 pixels. The original map generator rounded each axis separately. The HUD projects each marker through the padded world bounds independently on both axes and skips markers outside the map. Collecting an artifact or bonus removes its marker, stops its animation and disables the entire mesh hierarchy, including nested parts.
 
@@ -224,7 +239,7 @@ python tools/hg/build.py --package --installer
 python tools/hg/test.py --archive --installer
 ```
 
-- The save test runs in a temporary directory. It checks settings, independent records, the scoring thresholds and the total.
+- The save test runs in a temporary directory. It checks display defaults, migration from an older pilot file, settings, independent records, scoring thresholds and the total. The archive test starts both display modes and verifies that a command-line override leaves the preference intact. Reference captures use `--windowed` for consistent 1280 × 720 comparisons. To reproduce the desktop view, run `.\start.bat --fullscreen --level=7 --fixed --frames=140 --capture=build/desktop`.
 - The campaign test flies the first mission from launch to pickup and landing using only the two thruster inputs. For missions 2–24 it launches normally, then places the ship at bonuses, artifacts and the landing site. It checks motor speed in scene 10 and rides and leaves a moving elevator in scene 16. These tests do not check every route between pickups.
 - The campaign also checks every minimap's dimensions and marker projection, pickup visibility and the camera response to changes in clearance on the first flight.
 - The interface test exercises the menu states, languages, level lock, flight, loss, pause, help, results and credits. `--shots` refreshes the documentation images using the renderer's TGA captures and FFmpeg. It compares SSR, the packed surface, scattering, grain and chamfer switches at a fixed frame. It also checks that the blue noise in a patch of open sky changes on the next frame and returns after 64 frames. Test logs are written to `build/test-*.log`.
