@@ -238,7 +238,8 @@ def studio_files(scn, path):
 
 def convert():
     project = dict(recent_files=['levels/level_0.scn'], run_lua_in_editor=False)
-    write(ASSETS / 'project.prj', json.dumps(project, indent='\t') + '\n')
+    # Studio saves this file without a trailing newline.
+    write(ASSETS / 'project.prj', json.dumps(project, indent='\t'))
     levels = [read(SRC / f'levels/level_{i}.nms') for i in range(24)]
     templates = {i['template'] for s in levels for i in playable(s) if i['template']}
     nodes = [i for s in levels + [read(SRC/t) for t in sorted(templates)] for i in playable(s)]
