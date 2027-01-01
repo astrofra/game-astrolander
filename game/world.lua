@@ -1,0 +1,59 @@
+local hg = require("harfang")
+local World = require("class")()
+
+function World:init(res, root, index)
+	local name = "levels/level_" .. index
+	self.data = assert(loadfile(root .. "/" .. name .. ".lua", "bt", {}))()
+	self.scene = hg.Scene()
+	if not hg.LoadSceneFromAssets(name .. ".scn", self.scene, res, hg.GetForwardPipelineInfo()) then
+		error("Cannot load " .. name)
+	end
+	self.groups, self.by_name, self.by_uid = {}, {}, {}
+	for _, item in ipairs(self.data.nodes) do
+		local node = self.scene:GetNode(item.key)
+		if not node:IsValid() then
+			error("Missing scene node " .. item.key)
+		end
+		item.node = node
+		item.tr = node:GetTransform()
+		item.pos = item.tr:GetPos()
+		item.rot = item.tr:GetRot()
+		self.by_uid[node:GetUid()] = item
+		self.by_name[item.role] = item
+		if item.group then
+			local parent = self.data.nodes[item.group + 1]
+			self.groups[parent] = self.groups[parent] or {}
+			self.groups[parent][item.role] = item
+			item.parent = parent
+		end
+	end
+	self.player = self.by_name.player
+	self.camera = self.by_name.game_camera
+	self.scene:SetCurrentCamera(self.camera.node)
+	hg.CreateLinearLight(self.scene, hg.RotationMat4(hg.Deg3(42, -28, 0)),
+		hg.Color(2.4, 2.2, 1.94), hg.Color(1, 1, 1))
+	self.scene:Update(0)
+	self.physics = hg.SceneBullet3Physics()
+	self.clocks = hg.SceneClocks()
+	self.physics:SceneCreatePhysicsFromAssets(self.scene)
+	for _, item in ipairs(self.data.nodes) do
+		if item.body then
+			if not self.physics:NodeHasBody(item.node) then
+				error("Missing Bullet body " .. item.key)
+			end
+			self.physics:NodeStartTrackingCollisionEvents(item.node)
+		end
+	end
+	local node = self.player.node
+	self.physics:NodeSetLinearFactor(node, hg.Vec3(1, 1, 0))
+	self.physics:NodeSetAngularFactor(node, hg.Vec3(0, 0, 1))
+	self.physics:NodeSetDeactivation(node, false)
+	print("Level", index, "nodes", self.scene:GetNodeCount(), "player", self.player.key)
+end
+
+function World:close()
+	self.physics:Clear()
+	self.scene:Clear()
+end
+
+return World
