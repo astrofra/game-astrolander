@@ -10,11 +10,12 @@ This Windows x64 port runs the 24 original missions on HARFANG 4, Lua 5.4 and Bu
 
 **Source checkout** — Run `start.bat` after installing the [build dependencies](#build-from-source). It calls `play-hg.bat` and compiles the assets on the first launch. To compare with the original Win32 release, run `legacy\start.bat`.
 
-Collect all the artifacts, follow the arrow home and settle on the pad. Each mission unlocks the next one. Enter the options menu to change the language, pilot name, volume, difficulty or nozzle direction. With reverse controls enabled, the left nozzle pushes the ship right.
+Collect all the artifacts, fly home and settle on the pad. The minimap shows the ship in green, the landing pad in red, the artifacts in yellow and available fuel pickups. Use `--compass` for an optional direction arrow. Each mission unlocks the next one. Enter the options menu to change the language, pilot name, volume, difficulty or nozzle direction. With reverse controls enabled, the left nozzle pushes the ship right.
 
 | Action | Input |
 | --- | --- |
 | Navigate, confirm or go back | Arrow keys, Enter, Escape or mouse |
+| Select a mission | Click a numbered tile, then Start, or use the arrow keys and Enter |
 | Fire one jet | Left or Right, A or D, or the corresponding mouse button |
 | Climb | Both jets together, Up or Space |
 | Pause and resume | P or Escape |
@@ -25,6 +26,7 @@ Collect all the artifacts, follow the arrow home and settle on the pad. Each mis
 | Title screen | Options in Japanese |
 | --- | --- |
 | ![Title artwork and menu](img/harfang/title.png) | ![Language, controls, speed, volume and pilot name](img/harfang/options.png) |
+| ![Four-mission selection grid and map preview](img/harfang/select.png) | ![Resume, help, restart and quit buttons](img/harfang/paused.png) |
 
 The game keeps preferences and local records in `save/pilot.txt`, with the previous save in `save/pilot.prev`. Each score starts at 150 plus 50 per zero-based level index. Each life point above 50 adds 10 points and each fuel unit above 25 adds 5. The total is the sum of each level's best score. Best time, life and fuel are tracked independently. The PHP leaderboard is disabled. Saves use a new plain-text format.
 
@@ -109,7 +111,15 @@ The mobile handlers drive gates, gears, lasers, mines, underwater props and elev
 
 ### Rendering and interface
 
-The AAA forward pipeline uses half-resolution effects, mild bloom and motion blur. The build specializes the SDK's OpenPBR fragment shader with soft lighting bands, tinted terrain, atmospheric silhouettes and separate treatments for flames, shields and underwater light shafts. It checks the source fragment before applying the changes. The stock SDK files stay untouched. Sprites and text render in a separate ordered 2D view. Particle effects use projected sprites and the original textures.
+The AAA forward pipeline uses half-resolution SSR and SSGI, mild bloom and motion blur. The OpenPBR variant keeps soft lighting bands and atmospheric silhouettes. Metal retains more of the original BRDF response than rock. The tree atlas supplies both colour and opacity. Bushes discard fragments below 0.5 alpha in the depth, normal, velocity and colour passes so a transparent texel cannot occlude the background or leave a white fringe.
+
+The camera is normally 60 metres from the flight plane. Its near and far limits are 4 and 420 metres. The two screen-space effects trace up to 26 metres with a 0.45 metre depth thickness. The diagnostic views below use `--level=2 --lighting=ssgi` and `--level=2 --lighting=ssr`. White in the SSR view indicates a high contribution from the screen-space ray. Reflections remain subtle on matte terrain and fall back to the environment probe when the reflected object is outside the frame.
+
+| Screen-space irradiance | Screen-space reflection weight |
+| --- | --- |
+| ![SSGI diagnostic on Three Parter](img/harfang/ssgi.png) | ![SSR weight on Three Parter](img/harfang/ssr.png) |
+
+Use `--clean` to turn off the animated grain, vignette and peripheral blur together. The final composite precedes the 2D interface. The HUD uses the original Aerial and ProFont typefaces, two 100-stroke gauges, a 75 percent opacity map and the original marker sprites. The map uses the cached artwork from GameStart and projects world coordinates into the padded level bounds. This avoids tracing thousands of physics rays at startup. The original 960-pixel layout is scaled vertically to 720p, with the controls anchored to the edges of the widescreen frame.
 
 | The Sunken Galeon | Story panel after four missions |
 | --- | --- |

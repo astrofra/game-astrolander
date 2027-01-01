@@ -6,6 +6,7 @@ local uv = {hg.Vec2(0, 0), hg.Vec2(1, 0), hg.Vec2(1, 1), hg.Vec2(0, 1)}
 local indices = {0, 1, 2, 0, 2, 3}
 
 function UI:init(root)
+	self.offset = 0
 	self.font_program = hg.LoadProgramFromAssets("core/shader/font")
 	self.sprite_program = hg.LoadProgramFromAssets("core/shader/sprite")
 	self.state = hg.ComputeRenderState(hg.BM_Alpha, hg.DT_Always, hg.FC_Disabled, false)
@@ -14,7 +15,7 @@ function UI:init(root)
 	self.languages = assert(loadfile(root .. "/locale.lua", "bt", {}))()
 	self.white = white
 	self.cream = hg.Vec4(1, 0.93, 0.71, 1)
-	self.blue = hg.Vec4(0.52, 0.78, 0.87, 1)
+	self.blue = hg.Vec4(117/255, 155/255, 168/255, 1)
 	self.red = hg.Vec4(1, 0.21, 0.11, 1)
 	self.ink = hg.Vec4(0.045, 0.055, 0.1, 1)
 	self.shade = hg.Vec4(0.035, 0.045, 0.085, 0.86)
@@ -64,7 +65,8 @@ function UI:texture(file)
 end
 
 -- Screen space in pixels from the top left. Rotate around the rectangle centre.
-function UI:rect(x, y, w, h, color, file, angle, mode)
+function UI:rect(x, y, w, h, color, file, angle, mode, amount)
+	x = x + self.offset
 	local tex = self:texture(file or "hud_button.png")
 	local c, s = math.cos(angle or 0), math.sin(angle or 0)
 	for i, t in ipairs(uv) do
@@ -73,7 +75,7 @@ function UI:rect(x, y, w, h, color, file, angle, mode)
 		self.quad:Begin(i - 1):SetPos(p):SetTexCoord0(t):End()
 	end
 	local uniforms = {hg.MakeUniformSetValue("u_color", color or white),
-		hg.MakeUniformSetValue("u_mode", hg.Vec4(mode or (file and 0 or 1), 0, 0, 0))}
+		hg.MakeUniformSetValue("u_mode", hg.Vec4(mode or (file and 0 or 1), amount or 0, 0, 0))}
 	hg.DrawTriangles(view, indices, self.quad, self.sprite_program, uniforms, tex.uniform, self.state)
 end
 
@@ -81,14 +83,23 @@ function UI:image(file, x, y, w, h, alpha, angle)
 	self:rect(x, y, w, h, alpha and hg.Vec4(1, 1, 1, alpha) or white, file, angle)
 end
 
-function UI:text(text, x, y, size, color, align, body)
-	local family = self.code == "jp" and "tabimyou" or (body and "yanone_kaffeesatz" or "banksb20caps")
-	local key = self.code .. family .. size
-	if not self.fonts[key] then
-		self.fonts[key] = hg.LoadFontFromAssets("ui/" .. family .. ".ttf", size, 1024, 2, self.glyphs)
+function UI:text(text, x, y, size, color, align, body, limit)
+	local family = type(body) == "string" and body or (body and "yanone_kaffeesatz" or "banksb20caps")
+	if self.code == "jp" and family ~= "profont" then
+		family = "tabimyou"
 	end
-	hg.DrawText(view, self.fonts[key], tostring(text), self.font_program, "u_tex", 0,
-		hg.Mat4.Identity, hg.Vec3(x, y, 0), align or hg.DTHA_Center, hg.DTVA_Center,
+	local font
+	repeat
+		local key = self.code .. family .. size
+		if not self.fonts[key] then
+			local glyphs = family == "profont" and "0123456789'\": " or self.glyphs
+			self.fonts[key] = hg.LoadFontFromAssets("ui/" .. family .. ".ttf", size, 1024, 2, glyphs)
+		end
+		font = self.fonts[key]
+		size = size - 4
+	until not limit or size < 15 or hg.GetWidth(hg.ComputeTextRect(font, tostring(text))) <= limit
+	hg.DrawText(view, font, tostring(text), self.font_program, "u_tex", 0,
+		hg.Mat4.Identity, hg.Vec3(x + self.offset, y, 0), align or hg.DTHA_Center, hg.DTVA_Center,
 		{hg.MakeUniformSetValue("u_color", color or white)}, {}, self.state)
 end
 
@@ -96,10 +107,17 @@ function UI:hit(x, y, w, h)
 	return self.x >= x and self.x <= x + w and self.y >= y and self.y <= y + h
 end
 
-function UI:input(mouse)
+function UI:input(mouse, dt)
 	self.x, self.y = mouse:X(), 720 - mouse:Y()
 	self.clicked = mouse:Pressed(hg.MB_0)
 	self.moved = mouse:DtX() ~= 0 or mouse:DtY() ~= 0
+	self.cursor = (self.moved or self.clicked) and 2 or math.max(0, (self.cursor or 0) - dt)
+end
+
+function UI:drawCursor()
+	if self.cursor and self.cursor > 0 then
+		self:image("cursor.png", self.x, self.y, 36, 36, math.min(1, self.cursor * 3))
+	end
 end
 
 return UI

@@ -27,24 +27,25 @@ function Hud:map(ui)
 	local level = self.level
 	local file = "minimaps/level_" .. level.index .. ".png"
 	local t = ui:texture(file)
-	local scale = 210 / math.max(t.w, t.h)
+	-- Original 512px map at 75% scale, adjusted from the 960px canvas to 720p.
+	local scale = 0.75 * 720 / 960
 	local w, h = t.w * scale, t.h * scale
-	local x, y = 1258 - w, 695 - h
-	ui:rect(x - 5, y - 5, w + 10, h + 10, hg.Vec4(0.04, 0.06, 0.13, 0.46))
-	ui:image(file, x, y, w, h, 0.72)
-	local function dot(p, name, size)
-		local u, v = (p.x - self.x0) / self.w, (self.y1 - p.y) / self.h
-		if u >= 0 and u <= 1 and v >= 0 and v <= 1 then
-			ui:image("minimap_dot_" .. name .. ".png", x + u*w - size/2, y + v*h - size/2, size, size)
-		end
+	local x, y = 1280 - w, 720 - 48 - h
+	local pixels = math.max(w, h) / math.max(self.w, self.h)
+	ui:image(file, x, y, w, h, 0.75)
+	local function dot(p, name)
+		local size = 64 * 0.35 * 0.75
+		local u = math.max(0, math.min(w, (p.x - self.x0) * pixels))
+		local v = math.max(0, math.min(h, (self.y1 - p.y) * pixels))
+		ui:image("minimap_dot_" .. name .. ".png", x + u - size/2, y + v - size/2, size, size)
 	end
 	for _, item in ipairs(level.pickups) do
-		if not item.collected then
-			dot(item.pos, item.role == "Artifact" and "artefact" or "bonus", 12)
+		if not item.collected and (item.role == "Artifact" or item.role == "BonusFuel") then
+			dot(item.pos, item.role == "Artifact" and "artefact" or "bonus")
 		end
 	end
-	dot(level.home, "homebase", 17)
-	dot(level.ship.position, "player", 15)
+	dot(level.home, "homebase")
+	dot(level.ship.position, "player")
 end
 
 function Hud:effects(ui)
@@ -70,21 +71,25 @@ function Hud:draw(ui)
 	local ship = level.ship
 	self:effects(ui)
 	self:map(ui)
-	ui:rect(0, 0, 1280, 66, ui.shade)
-	ui:image("hud_button.png", 13, 7, 52, 52)
-	ui:text("II", 39, 31, 32)
-	local function gauge(label, n, y, color)
-		ui:text(label, 81, y, 22, ui.white, hg.DTHA_Left, true)
-		ui:rect(154, y - 6, 224, 13, ui.ink)
-		ui:rect(154, y - 6, 2.24 * n, 13, n < 20 and ui.red or color)
+	local function label(text, x, y, limit, family)
+		ui:text(text, x + 1, y + 1, 25, hg.Vec4(1, 1, 1, 0.45), hg.DTHA_Left, family or "aerial", limit)
+		ui:text(text, x, y, 25, ui.ink, hg.DTHA_Left, family or "aerial", limit)
 	end
-	gauge(t.hud_damage, ship.life, 21, ui.green)
-	gauge(t.hud_fuel, ship.fuel, 45, ui.cream)
-	ui:text(string.format("%02d   %s", level.index + 1, t["level_" .. level.index]), 640, 33, 32, ui.cream)
-	ui:text(t.hud_artifacts .. "   " .. level.total - level.remaining .. "/" .. level.total,
-		1000, 33, 26, ui.white, nil, true)
-	ui:text(string.format("%02d:%05.2f", level.time // 60, level.time % 60), 1190, 33, 32, ui.blue)
-	if level.target and level.phase == "flight" then
+	local function gauge(text, n, y)
+		label(text, 14, y, 112)
+		ui:rect(136, y - 10, 375, 20, ui.white, nil, nil, 3, n)
+	end
+	gauge(t.hud_damage, ship.life, 25)
+	gauge(t.hud_fuel, ship.fuel, 56)
+	label(t.hud_stopwatch, 871, 25, 143)
+	label(string.format("%02d'%02d\"%02d", level.time // 60, level.time % 60 // 1, level.time * 100 % 100 // 1),
+		1030, 25, 164, "profont")
+	label(t.hud_artifacts, 871, 56, 205)
+	label((level.total - level.remaining) .. "/" .. level.total, 1104, 56, 88)
+	label(t["level_" .. level.index], 15, 690, 615)
+	ui:image("hud_button.png", 1202, 6, 67, 67)
+	ui:text("||", 1236, 37, 55, ui.white)
+	if level.project.options.compass and level.target and level.phase == "flight" then
 		local d = level.target - ship.position
 		local angle = math.atan(-d.y, d.x) + level.camera.roll
 		local x, y = 640 + 112*math.cos(angle), 360 + 112*math.sin(angle)
@@ -103,15 +108,19 @@ function Hud:draw(ui)
 	if level.phase == "intro" then
 		message = t.get_ready
 	elseif level.phase == "lost" then
-		message = ship.fuel <= 0 and t.no_fuel or t.dead_by_damage
+		message = t.game_over .. "\n" .. (ship.fuel <= 0 and t.no_fuel or t.dead_by_damage)
 	elseif level.phase == "complete" then
 		message = t.mission_complete
 	elseif level.remaining == 0 then
-		message = t.return_base:match("[^\n]+")
+		message = t.return_base
 	end
 	if message then
-		ui:rect(382, 583, 516, 64, ui.shade)
-		ui:text(message, 640, 615, 38, ui.cream)
+		local first, second = message:match("([^\n]+)\n?(.*)")
+		ui:image("background_message.png", -510, 405, 2300, 288, 0.78)
+		ui:text(first, 640, second == "" and 549 or 528, 57, ui.ink, nil, nil, 880)
+		if second ~= "" then
+			ui:text(second, 640, 577, 32, ui.ink, nil, nil, 905)
+		end
 	end
 	if level.project.debug then
 		ui:rect(0, 680, 1020, 40, ui.ink)

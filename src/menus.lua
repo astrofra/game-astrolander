@@ -17,7 +17,11 @@ function Menus:activate(action, direction)
 		end
 		return list[1]
 	end
-	if action == "quit" then
+	if type(action) == "number" then
+		p.index, self.focus = action, 1
+		p.audio:play("gui_up_down", 0.3)
+		return
+	elseif action == "quit" then
 		p.quit = true
 	elseif action == "launch" then
 		if p.index > 0 and not p.save.records[p.index - 1] then
@@ -29,6 +33,11 @@ function Menus:activate(action, direction)
 		p:load(p.index)
 	elseif action == "previous" or action == "next" then
 		p.index = (p.index + (action == "next" and 1 or -1)) % 24
+		self.focus = 1
+		p.audio:play("gui_next_page")
+	elseif action == "page_back" or action == "page_next" then
+		p.index = math.min(5, math.max(0, p.index // 4 + (action == "page_next" and 1 or -1))) * 4
+		self.focus = 1
 		p.audio:play("gui_next_page")
 	elseif action == "resume" then
 		p.audio:play("gui_game_resume")
@@ -55,6 +64,9 @@ function Menus:activate(action, direction)
 		p.audio:volume()
 	elseif action == "name" then
 		self.editing = not self.editing
+	elseif action == "credits" then
+		self.credits_source = p.state
+		p:screen("credits")
 	else
 		p:screen(action)
 	end
@@ -71,6 +83,8 @@ function Menus:back()
 		p.quit = true
 	elseif p.state == "story" then
 		p:screen("score")
+	elseif p.state == "credits" then
+		p:screen(self.credits_source or "title")
 	else
 		if p.state == "options" then
 			p.save:write()
@@ -122,11 +136,11 @@ function Menus:update(key)
 	end
 	local direction = key:Pressed(hg.K_Left) and -1 or key:Pressed(hg.K_Right) and 1
 	local move = key:Pressed(hg.K_Up) and -1 or key:Pressed(hg.K_Down) and 1
-	if direction and p.state == "select" then
-		self:activate(direction < 0 and "previous" or "next")
+	if p.state == "select" and (direction or move) then
+		self:activate((p.index + (direction or move * 2)) % 24)
 		return
 	end
-	if direction and p.state == "options" and self.focus <= 5 then
+	if direction and p.state == "options" and self.focus > 1 and self.focus <= 6 then
 		self:activate(self.buttons[self.focus].action, direction)
 		return
 	end
@@ -137,7 +151,7 @@ function Menus:update(key)
 	end
 	for i, button in ipairs(self.buttons) do
 		if ui:hit(button.x, button.y, button.w, button.h) then
-			if ui.moved or ui.clicked then
+			if (ui.moved or ui.clicked) and type(button.action) ~= "number" then
 				self.focus = i
 			end
 			if ui.clicked then
@@ -151,18 +165,59 @@ function Menus:update(key)
 	end
 end
 
-function Menus:button(action, label, x, y, w, side)
+function Menus:button(action, label, x, y, w, side, size)
 	local ui = self.ui
-	local h = 70
+	local h = side:match("^generic") and 76 or w * 0.50
 	self.buttons[#self.buttons + 1] = {action=action, x=x-w/2, y=y-h/2, w=w, h=h}
 	local selected = self.focus == #self.buttons
-	if side then
-		ui:image("title_navigation_" .. side .. ".png", x-w/2, y-0.24*w, w, 0.48*w, selected and 1 or 0.78)
+	local scale = selected and (1.025 + math.sin(self.p.age * 5) * 0.018) or 1
+	ui:image("title_navigation_" .. side .. ".png", x-w*scale/2, y-h*scale/2, w*scale, h*scale, selected and 1 or 0.88)
+	local offset = side == "red_left" and 7 or side == "red_right" and -7 or 0
+	local first, second = label:match("([^\n]+)\n?(.*)")
+	local color = selected and ui.cream or ui.white
+	if second ~= "" then
+		ui:text(first, x + offset, y - 14, size, color, nil, nil, w * 0.82)
+		ui:text(second, x + offset, y + 12, size, color, nil, nil, w * 0.82)
 	else
-		ui:rect(x-w/2, y-h/2, w, h-4, selected and ui.cream or ui.shade)
+		ui:text(first, x + offset, y - 2, size or 37, color, nil, nil, w * 0.78)
 	end
-	local size = utf8.len(label) > 24 and 26 or 32
-	ui:text(label, x, y-2, size, selected and (side and ui.cream or ui.ink) or ui.white, nil, not side)
+end
+
+function Menus:selector()
+	local ui, p = self.ui, self.p
+	local t, index = ui.strings, p.index
+	local page = index // 4
+	local file = "minimaps/level_" .. index .. ".png"
+	local tex = ui:texture(file)
+	local w, h = tex.w * 0.47, tex.h * 0.47
+	ui:image("level_thumbnail_background.png", 847, 92, 250, 352)
+	ui:image(file, 972 - w/2, 286 - h/2, w, h)
+	ui:text(t["level_" .. index], 974, 53, 44, ui.ink, nil, nil, 537)
+	ui:text(t["level_" .. index], 972, 51, 44, ui.blue, nil, nil, 537)
+	local record = p.save.records[index]
+	if record then
+		ui:text(string.format("%d   /   %.2f s", record.score, record.time), 972, 483, 27, ui.cream)
+	end
+	-- Enter always launches the selected tile, including after a page change.
+	if index > 0 and not p.save.records[index - 1] then
+		ui:image("lock_2.png", 864, 156, 216, 216)
+		self.buttons[1] = {action="launch", x=847, y=92, w=250, h=352}
+	else
+		self:button("launch", t.play_level, 972, 423, 212, "validate_green", 43)
+	end
+	for i = 0, 3 do
+		local x, y, id = 128 + (i % 2)*267, 40 + (i // 2)*232, page*4 + i
+		ui:image("level_selector_background.png", x, y, 212, 212)
+		ui:text(id + 1, x+106, y+102, 99, ui.blue)
+		if id == index or (ui.x and ui:hit(x, y, 212, 212)) then
+			ui:image("level_selector_hilite.png", x, y, 212, 212, id == index and 1 or 0.38)
+		end
+		self.buttons[#self.buttons + 1] = {action=id, x=x, y=y, w=212, h=212}
+	end
+	self:button(page == 0 and "back" or "page_back", t.back_to_title, 137, 580, 228, "red_left", 43)
+	if page < 5 then
+		self:button("page_next", t.next_level, 1143, 580, 228, "red_right", 43)
+	end
 end
 
 function Menus:credits(ending)
@@ -196,12 +251,28 @@ function Menus:credits(ending)
 	if ending then
 		self.rollEnd = y + age * 48 + 50
 	end
-	self:button("title", t.back_to_title, ending and 150 or 640, 645, 210, "red_left")
+	self:button(ending and "title" or "back", t.back_to_title, ending and 150 or 640, 645, 210, "red_left")
 end
 
+local panels = {options=-1, title=0, select=1}
+
 function Menus:draw()
+	local p, ui = self.p, self.ui
+	local from, to = panels[p.previous], panels[p.state]
+	if from and to and from ~= to and p.age < 0.32 then
+		local t = p.age / 0.32
+		local offset = (to - from) * 1280
+		ui.offset = -offset * (t*t*(3 - 2*t))
+		self:page(p.previous)
+		ui.offset = ui.offset + offset
+	end
+	self:page(p.state)
+	ui.offset = 0
+end
+
+function Menus:page(state)
 	local ui, p = self.ui, self.p
-	local t, s, state = ui.strings, p.settings, p.state
+	local t, s = ui.strings, p.settings
 	self.buttons = {}
 	if state == "logo" then
 		if p.age < 1.5 then
@@ -212,55 +283,46 @@ function Menus:draw()
 		return
 	end
 	if state == "title" then
-		ui:image("title_hero.png", 230, -72, 820, 820)
+		local pulse = 1 - math.sin(p.age * math.pi / 10) * 0.05
+		local function hero(file, x, y, w, h, opacity)
+			ui:image(file, 640 + (x-512)*pulse*0.75, 309 + (y-512)*pulse*0.75, w*pulse*0.75, h*pulse*0.75, opacity)
+		end
+		hero("title_hero.png", 0, 0, 1024, 1024)
 		local shine = 0.35 + math.sin(p.age * 1.7) * 0.28
-		ui:image("title_hero_reflection_0.png", 424, 106, 205, 410, shine)
-		ui:image("title_hero_reflection_1.png", 639, 80, 205, 410, 0.8 - shine)
-		ui:image("title_astlan.png", 288, 10, 620, 155)
-		ui:text(t.game_subtitle, 601, 176, 38, ui.ink)
-		self:button("select", t.start_game, 1114, 570, 252, "red_right")
-		self:button("options", t.option, 163, 570, 252, "red_left")
-		self:button("credits", t.credits_button, 163, 460, 252, "red_left")
-		ui:text(t.copyright, 640, 683, 22, ui.blue, nil, true)
+		hero("title_hero_reflection_0.png", 242, 222, 256, 512, shine)
+		hero("title_hero_reflection_1.png", 511, 190, 256, 512, 0.8 - shine)
+		ui:image("title_astlan.png", 340, 11, 600, 150)
+		ui:text(t.game_subtitle, 642, 178, 38, ui.ink)
+		ui:text(t.game_subtitle, 640, 176, 38, ui.blue)
+		self:button("select", t.start_game, 1143, 573, 228, "red_right", 48)
+		self:button("options", t.option, 137, 573, 228, "red_left", 39)
+		ui:text(t.copyright, 640, 691, 22, ui.blue)
 		return
 	end
-	ui:rect(0, 0, 1280, 720, ui.shade)
+	if state == "options" or state == "select" or state == "score" or state == "credits" then
+		ui:image("main_menu_back.png", -115, -108, 1500, 982)
+	elseif state ~= "paused" then
+		ui:rect(0, 0, 1280, 720, ui.shade)
+	end
 	if state == "select" then
-		local index = p.index
-		ui:text(t["level_" .. index], 640, 78, 56, ui.cream)
-		local file = "minimaps/level_" .. index .. ".png"
-		local tex = ui:texture(file)
-		local scale = 358 / math.max(tex.w, tex.h)
-		local w, h = tex.w*scale, tex.h*scale
-		ui:image(file, 640 - w/2, 307 - h/2, w, h)
-		if index > 0 and not p.save.records[index - 1] then
-			ui:image("lock_2.png", 558, 227, 164, 164)
-		end
-		ui:text(string.format("%02d / 24", index + 1), 640, 535, 38, ui.blue)
-		local r = p.save.records[index]
-		if r then
-			ui:text(string.format("%s   %d    /    %.2f s", t.endlevel_score, r.score, r.time), 640, 576, 26, ui.cream)
-		end
-		self:button("launch", t.play_level, 640, 642, 214, "validate_green")
-		self:button("previous", "<", 230, 315, 172, "red_left")
-		self:button("next", ">", 1050, 315, 172, "red_right")
-		self:button("back", t.back_to_title, 163, 645, 192, "red_left")
+		self:selector()
 	elseif state == "options" then
-		ui:text(t.option, 640, 64, 56, ui.cream)
 		local rate = s.rate < 1 and t.level_easy or s.rate > 1 and t.level_hard or t.level_normal
-		self:button("language", t.language, 640, 150, 560)
-		self:button("reverse", t.control_reverse .. "    " .. (s.reverse and t.yes or t.no), 640, 222, 560)
-		self:button("rate", rate .. "    x" .. s.rate, 640, 294, 560)
-		self:button("music", t.music_volume .. "    " .. math.floor(s.music*100) .. "%", 640, 366, 560)
-		self:button("sfx", t.sound_fx_volume .. "    " .. math.floor(s.sfx*100) .. "%", 640, 438, 560)
-		self:button("name", t.player_nickname .. "    " .. s.name .. (self.editing and "_" or ""), 640, 510, 560)
-		self:button("back", t.back_to_title, 640, 632, 210, "red_left")
+		ui:text(t.player_nickname, 640, 75, 38, ui.white, nil, nil, 710)
+		self:button("name", s.name .. (self.editing and "_" or ""), 640, 141, 430, "generic_black", 34)
+		self:button("sfx", t.sound_fx_volume .. "\n" .. math.floor(s.sfx*100) .. "%", 503, 245, 233, "generic_red", 24)
+		self:button("music", t.music_volume .. "\n" .. math.floor(s.music*100) .. "%", 777, 245, 233, "generic_red", 24)
+		self:button("reverse", t.control_reverse .. "\n" .. (s.reverse and t.yes or t.no), 640, 342, 212, "validate_red", 25)
+		self:button("language", t.language, 640, 448, 212, "validate_red", 30)
+		self:button("rate", rate .. "   x" .. s.rate, 640, 548, 228, "generic_red", 24)
+		self:button("credits", t.credits_button, 640, 636, 228, "generic_black", 29)
+		self:button("back", t.back_to_title, 1143, 573, 228, "red_right", 43)
 	elseif state == "paused" then
-		ui:text(t["level_" .. p.index], 640, 148, 56, ui.cream)
-		self:button("resume", t.pause_resume_game, 640, 262, 420)
-		self:button("restart", t.pause_restart_level, 640, 342, 420)
-		self:button("help", t.pause_how_to, 640, 422, 420)
-		self:button("title", t.pause_quit_game, 640, 502, 420)
+		p.hud:draw(ui)
+		self:button("resume", t.pause_resume_game, 192, 549, 224, "validate_green")
+		self:button("help", t.pause_how_to, 490, 549, 224, "validate_green")
+		self:button("restart", t.pause_restart_level, 790, 549, 224, "validate_red")
+		self:button("title", t.pause_quit_game, 1088, 549, 224, "validate_red")
 	elseif state == "help" then
 		ui:text(t.pause_how_to, 640, 92, 56, ui.cream)
 		for i, name in ipairs({"left", "up", "right"}) do
@@ -272,30 +334,33 @@ function Menus:draw()
 	elseif state == "lost" or state == "story" then
 		local lost = state == "lost"
 		local key = lost and "story_game_over" or "story_" .. (p.index // 4)
-		ui:image(key .. ".jpg", 28, 10, 700, 700)
-		ui:text(lost and t.game_over or t[key], 988, 312, lost and 56 or 32, ui.cream, nil, true)
+		ui:rect(0, 0, 1280, 720, hg.Vec4(0, 0, 0, 1))
+		local w = 720 + 5 * math.min(12, p.age)
+		ui:image(key .. ".jpg", 640-w/2, 360-w/2, w, w)
+		ui:image("black_gradient_alpha.png", 0, 343, 1280, 377)
+		ui:text(lost and t.game_over or t[key], 642, 507, 42, ui.ink, nil, nil, 780)
+		ui:text(lost and t.game_over or t[key], 640, 505, 42, ui.white, nil, nil, 780)
 		if lost then
-			self:button("restart", t.pause_restart_level, 988, 460, 350)
-			self:button("title", t.back_to_title, 988, 540, 350)
+			self:button("restart", t.pause_restart_level, 1143, 573, 228, "red_right")
+			self:button("title", t.back_to_title, 137, 573, 228, "red_left")
 		else
-			self:button("score", t.next_level, 988, 523, 214, "red_right")
+			self:button("score", t.next_level, 1143, 573, 228, "red_right", 43)
 		end
 	elseif state == "score" then
 		local l = p.level
-		ui:text(t.mission_complete, 640, 94, 56, ui.cream)
-		ui:text(t["level_" .. p.index], 640, 157, 38, ui.blue)
-		for n, row in ipairs({{t.endlevel_time, string.format("%.2f s", l.time)},
-			{t.endlevel_remain_life, math.floor(l.ship.life)}, {t.endlevel_remain_fuel, math.floor(l.ship.fuel)},
-			{t.endlevel_score, p.score}, {t.total_score, p.save:total()}}) do
-			ui:text(row[1], 390, 196 + n*54, 32, ui.white, hg.DTHA_Left, true)
-			ui:text(row[2], 890, 196 + n*54, 32, ui.cream, hg.DTHA_Right)
+		ui:text(t["level_" .. p.index], 640, 86, 62, ui.cream, nil, nil, 990)
+		local stamp = string.format("%02d'%02d\"%02d", l.time // 60, l.time % 60 // 1, l.time * 100 % 100 // 1)
+		for n, row in ipairs({{t.endlevel_remain_life, math.floor(l.ship.life)}, {t.endlevel_remain_fuel, math.floor(l.ship.fuel)},
+			{t.endlevel_time, stamp}, {t.endlevel_score, p.score}, {t.total_score, p.save:total()}}) do
+			ui:text(row[1], 619, 130 + n*70, 38, ui.blue, hg.DTHA_Right, nil, 578)
+			ui:text(row[2], 661, 130 + n*70, n == 5 and 62 or 44, ui.cream, hg.DTHA_Left)
 		end
 		if p.record then
-			ui:text(t.endlevel_new_record, 640, 535, 32, ui.green)
+			ui:text(t.endlevel_new_record, 640, 554, 32, ui.green)
 		end
-		self:button("continue", t.next_level, 934, 630, 222, "validate_green")
-		self:button("restart", t.pause_restart_level, 640, 630, 216)
-		self:button("title", t.back_to_title, 331, 630, 222, "red_left")
+		self:button("continue", t.next_level, 1143, 573, 228, "red_right", 43)
+		self:button("restart", t.pause_restart_level, 640, 645, 216, "generic_red", 31)
+		self:button("title", t.back_to_title, 137, 573, 228, "red_left")
 	elseif state == "credits" or state == "ending" then
 		self:credits(state == "ending")
 	end

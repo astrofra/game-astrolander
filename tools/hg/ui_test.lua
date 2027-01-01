@@ -1,8 +1,8 @@
 -- Exercise the host transitions without sending OS input or changing a pilot save.
 local hg = require("harfang")
 local actions = {
-	"title", "options", "language", "language", "language", "language", "language", "back",
-	"credits", "back", "select", "next", "launch", "previous", "launch", "flight",
+	"title", "options", "language", "language", "language", "language", "language",
+	"credits", "back", "back", "select", "page_next", "page_back", "next", "launch", "previous", "launch", "flight",
 	"paused", "help", "back", "resume", "lost", "restart", "score", "story", "ending",
 	"photo1", "photo2", "photo3", "title"
 }
@@ -34,9 +34,16 @@ return function(p, frame)
 			p:screen(action)
 		else
 			p.menus:activate(action)
+			if action == "page_next" then
+				assert(p.index == 4)
+			elseif action == "page_back" then
+				assert(p.index == 0)
+			elseif action == "launch" and p.index == 1 then
+				assert(p.state == "select" and not p.level, "Locked level started")
+			end
 		end
 	elseif frame % 8 == 5 then
 		p.shot = (action == "flight" and "flight" or p.state) .. "-" .. p.ui.code
 	end
-	p.age = p.age + 1/60
+	p.age = p.age + 1/12
 end

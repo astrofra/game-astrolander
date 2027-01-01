@@ -25,6 +25,7 @@ function Project:init(res, options)
 end
 
 function Project:screen(name)
+	self.previous = self.state
 	self.state, self.age = name, 0
 	self.menus.focus = 1
 	self.menus.buttons = {}
@@ -58,7 +59,7 @@ function Project:complete(level)
 end
 
 function Project:update(dt, keyboard, mouse)
-	self.ui:input(mouse)
+	self.ui:input(mouse, dt)
 	self.age = self.age + dt
 	if keyboard:Pressed(hg.K_F3) then
 		self.debug = not self.debug
@@ -76,7 +77,7 @@ function Project:update(dt, keyboard, mouse)
 		return
 	end
 	if keyboard:Pressed(hg.K_P) or keyboard:Pressed(hg.K_Escape) or
-		(self.ui.clicked and self.ui:hit(0, 0, 72, 66)) then
+		(self.ui.clicked and self.ui:hit(1196, 0, 84, 84)) then
 		self:screen("paused")
 		return
 	end
@@ -101,11 +102,17 @@ function Project:update(dt, keyboard, mouse)
 end
 
 function Project:draw()
+	if self.options.lighting and self.state == "playing" then
+		return
+	end
 	self.ui:begin(not self.scene)
 	if self.state == "playing" then
 		self.hud:draw(self.ui)
 	else
 		self.menus:draw()
+	end
+	if not self.options.capture then
+		self.ui:drawCursor()
 	end
 end
 

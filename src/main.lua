@@ -14,6 +14,7 @@ local width, height = 1280, 720
 hg.InputInit()
 hg.WindowSystemInit()
 local win = hg.RenderInit("Astrolander", width, height, hg.RF_VSync)
+hg.HideCursor()
 hg.AddAssetsFolder(options.assets or "build/assets_compiled")
 if not hg.IsAssetFile("core/shader/openpbr.hps") then
 	error("Compile the assets with python tools/hg/build.py first")
@@ -82,6 +83,7 @@ end
 
 local ok, failure = xpcall(run, debug.traceback)
 project:close()
+hg.ShowCursor()
 hg.DestroyForwardPipelineAAA(aaa)
 hg.DestroyForwardPipeline(pipeline)
 hg.RenderShutdown()
