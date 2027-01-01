@@ -89,19 +89,27 @@ def materialize(name, scene):
             tex.update(name='uBaseOpacityMap', stage=0)
             mat['textures'] = [tex]
         key = name.lower()
+        effect = 0
         if 'background' in key or '/back_' in key:
             color = [0.07, 0.13, 0.18, 1]
+            effect = 2
+        if 'blocks.nmm' in info['name']:
+            effect = 3
         if 'crate' in key:
             color = [1, 0.6, 0.06, 1]
             emission = [1, 0.52, 0.02, 75]
         if 'thrust_flame' in key or 'lazerbeam' in key or 'particle_' in key or 'god_ray' in key or 'pod_shield' in key:
             mat.update(blend_mode='add', write_z=False, face_culling='disabled')
             emission = [0, 0, 0, 0]
+            effect = 1
+        if 'thrust_flame' in key:
+            mat['blend_mode'] = 'alpha'
+            effect = 4
         if 'bonus' in key or 'deadzone' in key:
             emission = [*color[:3], 40]
         mat['values'] = [dict(name='uOpenPBR' + k, type='vec4', value=v)
                          for k, v in dict(BaseColor=color, Base=[1, 0, 0, 1],
-                                          Specular=[0.35, 0.48, 1.5, 0],
+                                          Specular=[0.35, 0.48, 1.5, effect],
                                           SpecularColor=[1, 1, 1, 1], Emission=emission).items()]
     return obj
 
@@ -159,13 +167,16 @@ def scene_data(source, objects):
                 parts[1] = add('cameras', dict(fov=2*math.atan(1/(i['zoom'] or 5.14)), ortho=False,
                                                size=1, zrange=dict(znear=0.15, zfar=2000)))
                 scn['environment']['current_camera'] = idx
-            if i['shapes']:
+            # The handler is a joint anchor. Its dummy box would trap the landing legs.
+            # Use its co-located kinematic child as the physical platform and anchor.
+            shapes = [] if role == 'elevator_handler' else i['shapes']
+            if shapes:
                 mode = i['mode'].lower()
                 parts[4] = add('rigid_bodies', dict(type=mode, linear_damping=0.1, angular_damping=0.12,
                                 friction=0.68, restitution=0.1 if role=='player' else 0.45,
                                 continuous_collision_detection=role=='player'))
                 node['collisions'] = []
-                for shape in i['shapes']:
+                for shape in shapes:
                     mesh = shape.get('Mesh')
                     path = Path(objects[mesh]['name']).with_suffix('.physics').as_posix() if mesh else ''
                     collision = dict(type={'Box':'cube', 'Sphere':'sphere', 'Mesh':'mesh', 'Convex':'mesh'}[shape.get('Type')],
@@ -173,7 +184,7 @@ def scene_data(source, objects):
                                     pos=shape.vector('Position'), rot=shape.vector('Rotation'), scl=shape.vector('Dimensions'))
                     node['collisions'].append(dict(idx=add('collisions', collision)))
             meta['nodes'].append(dict(key=name, role=role, group=anchor, template=template, script=i['script'],
-                                      link=parent, args=i['params'] or None, body=bool(i['shapes']), model=model))
+                                      link=parent, args=i['params'] or None, body=bool(shapes), model=model))
             if i['template']:
                 children.append((read(SRC / i['template']), idx, Path(i['template']).stem))
         for child in children:

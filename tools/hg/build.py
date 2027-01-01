@@ -82,7 +82,18 @@ def core():
     color = mix(color, base.rgb * bands, 0.8);
     color = max(vec3_splat(0.0), (color - vec3_splat(0.045)) * 1.15);
     color *= mix(vec3(0.68,0.78,1.0),vec3(1.04,0.95,0.84),uAmbientColor.r);
-    color = mix(color + emission, uFogColor.rgb, fog);"""))
+    vec3 sky = pow(uFogColor.rgb, vec3_splat(1.94));
+    if (uOpenPBRSpecular.w == 1.0) {
+        color = base.rgb * base.a * 2.0;
+    } else if (uOpenPBRSpecular.w == 2.0) {
+        color = sky * vec3(0.20,0.27,0.44);
+    } else if (uOpenPBRSpecular.w == 3.0) {
+        color = base.rgb * (0.32 + bands * 0.73) * uAmbientColor.rgb * 1.55;
+    } else if (uOpenPBRSpecular.w == 4.0) {
+        if (base.a < 0.12) discard;
+        color = base.rgb * 1.7;
+    }
+    color = mix(color + emission, sky, fog);"""))
         else:
             copy(src, dest)
     shaders = ASSETS / 'core/shader'
@@ -125,8 +136,9 @@ def main():
         package.mkdir(parents=True, exist_ok=False)
         shutil.copytree(OUT, package / 'assets_compiled')
         shutil.copytree(ROOT / 'game', package / 'game')
+        runtime = WORK / 'runtime' if (WORK / 'runtime/lua.exe').exists() else SDK
         for file in ('lua.exe', 'lua54.dll', 'harfang.dll', 'glfw3.dll'):
-            copy(SDK / file, package / file)
+            copy(runtime / file, package / file)
         write(package / 'Astrolander.bat', '@echo off\ncd /d "%~dp0"\nlua.exe game/main.lua --assets=assets_compiled %*\n')
 
 

@@ -31,7 +31,7 @@ function Project:screen(name)
 	if name == "title" then
 		if self.level then
 			self.level:close()
-			self.level, self.scene = nil, nil
+			self.level, self.scene, self.hud = nil, nil, nil
 		end
 		self.audio:music("audio/music/chill_main_menu_music.ogg")
 	elseif name == "logo" then

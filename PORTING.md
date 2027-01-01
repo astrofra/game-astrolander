@@ -26,9 +26,22 @@ The SCN stores object, camera, rigid body and collision components. A companion 
 
 `game/main.lua` owns the window and clock. The Lua Project owns an active Level. Each level creates a World, Camera, Lander and a set of mobile handlers. A fixed 60 Hz simulation consumes capped wall time. The ship uses the eight authored shapes, XY translation, Z rotation and thrust applied at the nozzle positions. A compensating force brings Bullet gravity from -9.81 to -4 m/s². The steering assist opposes tilt and spin. Fuel burns at 2.5 units per second of thrust. Collect every artifact within 2.5 m, then stop for half a second within 3 m of home.
 
-The portable Lua layer drives doors, rotors, lasers, mines, underwater props and elevators. The local HARFANG 4.0.0 implementation of `Remove6DofConstraint` calls `addConstraint`. An elevator therefore matches the passenger's velocity to the moving platform while the engines are idle. The original constraint API and collision masks do not map one-to-one.
+The portable Lua layer drives doors, rotors, lasers, mines, underwater props and elevators. On stock 4.0.0 an elevator matches the passenger's velocity to the moving platform while the engines are idle. On 4.0.1 it attaches the lander with two Bullet point constraints. Firing releases both anchors, inherits the platform velocity and prevents reattachment for 250 ms. Only the visible platform has collision shapes. The original invisible handler box catches the landing legs in Bullet.
 
-Run `play-hg.bat --verify --mute` for the renderer and Bullet test. It exercises every spawn and takeoff. A feedback controller flies the first mission from the launch pad to the artifact and home exclusively through the two thruster inputs. Run `play-hg.bat --ui_test --shots` to exercise the interface and capture screens in `build`.
+### Optional HARFANG 4.0.1 runtime
+
+[The engine patch](https://github.com/astrofra/harfang3d/commit/6fec14b3af7b577165bc2d945eb233ef7287995c) adds detachable point constraints and fixes removal of 6DoF constraints. From PowerShell with a Visual Studio C++ toolchain and CMake installed, use a separate engine checkout with its submodules. This example uses the existing FABGen checkout in `C:\works\dev\harfang\FABGen` (tested at `bbfd5594a238b399068c6344d306e0ffca79116a`).
+
+```powershell
+git clone --branch hg-version https://github.com/astrofra/harfang3d.git C:\works\dev\harfang\astlan-hg
+git -C C:\works\dev\harfang\astlan-hg checkout 6fec14b3
+git -C C:\works\dev\harfang\astlan-hg submodule update --init --recursive
+python tools/hg/runtime.py C:\works\dev\harfang\astlan-hg
+```
+
+The script builds Lua and the Bullet module, puts them in `build/runtime` and runs the engine's constraint regression test. The launcher prefers that directory. Set `HARFANG_LUA` to an absolute path to `lua.exe` to override it.
+
+Run `play-hg.bat --verify --mute` for the renderer and Bullet test. A feedback controller flies the first mission from the launch pad to the artifact and home exclusively through the two thruster inputs. For missions 2–24 the test launches normally, then places the ship at the pickups and the landing site to check collection and completion. It also rides and leaves a moving elevator in scene 16. These tests do not check every route between pickups. Run `play-hg.bat --ui_test --shots` to exercise the interface and capture screens in `build`.
 
 ## Controls and progression
 

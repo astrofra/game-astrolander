@@ -71,14 +71,38 @@ function handlers.MobileElevator(self, item, dt)
 		item.down = item.offset == height
 	end
 	item.tr:SetPos(item.pos + hg.Vec3(0, item.offset, 0))
-	-- A temporary velocity match replaces the two detachable GS point joints.
-	if inside and not self.level.firing and (ship.grounded or item.attached) then
-		item.attached = true
-		local speed = (item.offset - old) / dt
-		ship.physics:NodeSetLinearVelocity(ship.node, hg.Vec3(-delta.x * 2, speed + (2.25 - delta.y) * 6, 0))
-	else
-		item.attached = false
+	local physics = ship.physics
+	local speed = (item.offset - old) / dt
+	if item.attached and self.level.firing then
+		local v = physics:NodeGetLinearVelocity(ship.node)
+		v.y = math.max(v.y, speed)
+		physics:NodeSetLinearVelocity(ship.node, v)
+		item.release = item.clock
 	end
+	local engage = inside and not self.level.firing and (ship.grounded or item.attached)
+		and (not item.release or item.clock - item.release >= 0.25)
+	if physics.AddPointConstraint then
+		if engage and not item.joints then
+			item.joints = {}
+			for _, y in ipairs({-1.5, 3}) do
+				local handle = physics:AddPointConstraint(ship.node, item.siblings.elevator.node,
+					hg.Vec3(0, y, 0), hg.Vec3(0, y + 2.25, 0))
+				if handle == 0 then
+					error("Bullet could not attach the passenger to " .. item.key)
+				end
+				table.insert(item.joints, handle)
+			end
+		elseif not engage and item.joints then
+			for _, handle in ipairs(item.joints) do
+				physics:RemovePointConstraint(handle)
+			end
+			item.joints = nil
+		end
+	elseif engage then
+		-- 4.0.0 has no detachable point joints.
+		physics:NodeSetLinearVelocity(ship.node, hg.Vec3(-delta.x * 2, speed + (2.25 - delta.y) * 6, 0))
+	end
+	item.attached = engage
 end
 
 function handlers.HomingMine(self, item, dt)
@@ -129,8 +153,12 @@ function handlers.MobileLazerGun(self, item, dt)
 		distance = hit.t + 1
 		self.level:emit(hit.P, "laser", 1)
 		if hit.node:GetUid() == self.level.ship.node:GetUid() then
-			self.level.ship:damage(60 * dt)
-			self.world.physics:NodeSetLinearVelocity(self.level.ship.node, dir * 2)
+			local ship = self.level.ship
+			if math.random() < 0.30 then
+				ship:damage(60 * dt)
+			end
+			local repel = hg.Normalize(ship.position - hit.P)
+			ship.physics:NodeAddForce(ship.node, repel * (ship.mass * 25), hit.P)
 		end
 	end
 	beam.MobileLazerBeam_mesh.tr:SetScale(hg.Vec3(distance / 10, 1, 1))

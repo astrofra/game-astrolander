@@ -16,7 +16,7 @@ return function(p, frame)
 	if frame % 8 == 0 then
 		if action == "flight" then
 			assert(p.level and p.index == 0)
-			for i = 1, 200 do
+			for i = 1, 229 do
 				p.level:update(1/60, i > 136, i > 136)
 			end
 		elseif action == "score" then

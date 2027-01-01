@@ -106,7 +106,7 @@ function Lander:contacts()
 		if item and contacts:size() > 0 then
 			local hit = contacts:at(0)
 			self.grounded = self.grounded or math.abs(hit.N.y) > 0.65
-			if item.role == "DeadlySlimeItem" then
+			if item.role == "DeadlySlimeItem" and self.speed >= 5 then
 				self:damage(100)
 			elseif item.role == "homing_mine" then
 				self.level.mobiles:explode(item)
