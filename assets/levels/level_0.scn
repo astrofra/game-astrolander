@@ -1,0 +1,6445 @@
+{
+ "nodes": [
+  {
+   "idx": 0,
+   "name": "0_game_camera",
+   "components": [
+    0,
+    0,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 1,
+   "name": "1_start",
+   "components": [
+    1,
+    4294967295,
+    0,
+    4294967295,
+    0,
+    4294967295
+   ],
+   "disabled": false,
+   "collisions": [
+    {
+     "idx": 0
+    }
+   ]
+  },
+  {
+   "idx": 2,
+   "name": "2_background Atmosphere Layer",
+   "components": [
+    2,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 3,
+   "name": "3_background Atmosphere Layer",
+   "components": [
+    3,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 4,
+   "name": "4_background Atmosphere Layer",
+   "components": [
+    4,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 5,
+   "name": "5_background_handler",
+   "components": [
+    5,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 6,
+   "name": "6_homebase",
+   "components": [
+    6,
+    4294967295,
+    1,
+    4294967295,
+    1,
+    4294967295
+   ],
+   "disabled": false,
+   "collisions": [
+    {
+     "idx": 1
+    }
+   ]
+  },
+  {
+   "idx": 7,
+   "name": "7_g_block_Merged",
+   "components": [
+    7,
+    4294967295,
+    2,
+    4294967295,
+    2,
+    4294967295
+   ],
+   "disabled": false,
+   "collisions": [
+    {
+     "idx": 2
+    },
+    {
+     "idx": 3
+    },
+    {
+     "idx": 4
+    },
+    {
+     "idx": 5
+    },
+    {
+     "idx": 6
+    },
+    {
+     "idx": 7
+    },
+    {
+     "idx": 8
+    },
+    {
+     "idx": 9
+    },
+    {
+     "idx": 10
+    },
+    {
+     "idx": 11
+    },
+    {
+     "idx": 12
+    },
+    {
+     "idx": 13
+    },
+    {
+     "idx": 14
+    },
+    {
+     "idx": 15
+    },
+    {
+     "idx": 16
+    },
+    {
+     "idx": 17
+    },
+    {
+     "idx": 18
+    },
+    {
+     "idx": 19
+    },
+    {
+     "idx": 20
+    },
+    {
+     "idx": 21
+    },
+    {
+     "idx": 22
+    },
+    {
+     "idx": 23
+    },
+    {
+     "idx": 24
+    },
+    {
+     "idx": 25
+    },
+    {
+     "idx": 26
+    },
+    {
+     "idx": 27
+    },
+    {
+     "idx": 28
+    },
+    {
+     "idx": 29
+    },
+    {
+     "idx": 30
+    },
+    {
+     "idx": 31
+    },
+    {
+     "idx": 32
+    }
+   ]
+  },
+  {
+   "idx": 8,
+   "name": "8_background_Merged",
+   "components": [
+    8,
+    4294967295,
+    3,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 9,
+   "name": "9_Lander",
+   "components": [
+    9,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 10,
+   "name": "10_Artifact",
+   "components": [
+    10,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 11,
+   "name": "11_BonusTime",
+   "components": [
+    11,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 12,
+   "name": "12_BonusShield",
+   "components": [
+    12,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 13,
+   "name": "13_PropTree0",
+   "components": [
+    13,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 14,
+   "name": "14_PropTreeBush0",
+   "components": [
+    14,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 15,
+   "name": "15_PropTreeBush0",
+   "components": [
+    15,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 16,
+   "name": "16_PropTreeBush0",
+   "components": [
+    16,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 17,
+   "name": "17_PropGreeceColumn",
+   "components": [
+    17,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 18,
+   "name": "18_PropGreeceColumn",
+   "components": [
+    18,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 19,
+   "name": "19_PropTreeBush1",
+   "components": [
+    19,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 20,
+   "name": "20_PropTreeBush1",
+   "components": [
+    20,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 21,
+   "name": "21_PropTreeBush1",
+   "components": [
+    21,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 22,
+   "name": "22_PropTreeBush1",
+   "components": [
+    22,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 23,
+   "name": "23_PropTreeBush1",
+   "components": [
+    23,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 24,
+   "name": "24_PropTreeBush1",
+   "components": [
+    24,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 25,
+   "name": "25_PropTreeBush1",
+   "components": [
+    25,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 26,
+   "name": "26_PropTreeBush1",
+   "components": [
+    26,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 27,
+   "name": "27_PropTreeBush1",
+   "components": [
+    27,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 28,
+   "name": "28_PropTreeBush1",
+   "components": [
+    28,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 29,
+   "name": "29_player",
+   "components": [
+    29,
+    4294967295,
+    4294967295,
+    4294967295,
+    3,
+    4294967295
+   ],
+   "disabled": false,
+   "collisions": [
+    {
+     "idx": 33
+    },
+    {
+     "idx": 34
+    },
+    {
+     "idx": 35
+    },
+    {
+     "idx": 36
+    },
+    {
+     "idx": 37
+    },
+    {
+     "idx": 38
+    },
+    {
+     "idx": 39
+    },
+    {
+     "idx": 40
+    }
+   ]
+  },
+  {
+   "idx": 30,
+   "name": "30_thrust_item_l",
+   "components": [
+    30,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 31,
+   "name": "31_thrust_item_r",
+   "components": [
+    31,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 32,
+   "name": "32_pod_body",
+   "components": [
+    32,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 33,
+   "name": "33_pod_brain",
+   "components": [
+    33,
+    4294967295,
+    4,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 34,
+   "name": "34_pod_edge",
+   "components": [
+    34,
+    4294967295,
+    5,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 35,
+   "name": "35_flame_item_l",
+   "components": [
+    35,
+    4294967295,
+    6,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 36,
+   "name": "36_flame_item_r",
+   "components": [
+    36,
+    4294967295,
+    7,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 37,
+   "name": "37_flame_item_m",
+   "components": [
+    37,
+    4294967295,
+    8,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 38,
+   "name": "38_smoke_emitter",
+   "components": [
+    38,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 39,
+   "name": "39_hit_emitter",
+   "components": [
+    39,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 40,
+   "name": "40_weak_zone",
+   "components": [
+    40,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 41,
+   "name": "41_shield_mesh",
+   "components": [
+    41,
+    4294967295,
+    9,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 42,
+   "name": "42_pod_body_wounded",
+   "components": [
+    42,
+    4294967295,
+    10,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 43,
+   "name": "43_pod_body_mesh",
+   "components": [
+    43,
+    4294967295,
+    11,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 44,
+   "name": "44_artefact_mesh",
+   "components": [
+    44,
+    4294967295,
+    12,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 45,
+   "name": "45_artifact_sparkle_emitter",
+   "components": [
+    45,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 46,
+   "name": "46_Black Box",
+   "components": [
+    46,
+    4294967295,
+    13,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 47,
+   "name": "47_bonus_time_mesh",
+   "components": [
+    47,
+    4294967295,
+    14,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 48,
+   "name": "48_bonus_time_mesh",
+   "components": [
+    48,
+    4294967295,
+    15,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 49,
+   "name": "49_tree_0",
+   "components": [
+    49,
+    4294967295,
+    16,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 50,
+   "name": "50_PropBush0",
+   "components": [
+    50,
+    4294967295,
+    17,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 51,
+   "name": "51_PropBush0",
+   "components": [
+    51,
+    4294967295,
+    18,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 52,
+   "name": "52_PropBush0",
+   "components": [
+    52,
+    4294967295,
+    19,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 53,
+   "name": "53_PropGreeceColumn_mesh",
+   "components": [
+    53,
+    4294967295,
+    20,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 54,
+   "name": "54_PropGreeceColumn_col",
+   "components": [
+    54,
+    4294967295,
+    4294967295,
+    4294967295,
+    4,
+    4294967295
+   ],
+   "disabled": false,
+   "collisions": [
+    {
+     "idx": 41
+    },
+    {
+     "idx": 42
+    },
+    {
+     "idx": 43
+    }
+   ]
+  },
+  {
+   "idx": 55,
+   "name": "55_PropGreeceBrokenColumn2_mesh",
+   "components": [
+    55,
+    4294967295,
+    21,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 56,
+   "name": "56_PropGreeceBrokenColumn2_col",
+   "components": [
+    56,
+    4294967295,
+    4294967295,
+    4294967295,
+    5,
+    4294967295
+   ],
+   "disabled": false,
+   "collisions": [
+    {
+     "idx": 44
+    },
+    {
+     "idx": 45
+    },
+    {
+     "idx": 46
+    },
+    {
+     "idx": 47
+    }
+   ]
+  },
+  {
+   "idx": 57,
+   "name": "57_PropBush1",
+   "components": [
+    57,
+    4294967295,
+    22,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 58,
+   "name": "58_PropBush1",
+   "components": [
+    58,
+    4294967295,
+    23,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 59,
+   "name": "59_PropBush1",
+   "components": [
+    59,
+    4294967295,
+    24,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 60,
+   "name": "60_PropBush1",
+   "components": [
+    60,
+    4294967295,
+    25,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 61,
+   "name": "61_PropBush1",
+   "components": [
+    61,
+    4294967295,
+    26,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 62,
+   "name": "62_PropBush1",
+   "components": [
+    62,
+    4294967295,
+    27,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 63,
+   "name": "63_PropBush1",
+   "components": [
+    63,
+    4294967295,
+    28,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 64,
+   "name": "64_PropBush1",
+   "components": [
+    64,
+    4294967295,
+    29,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 65,
+   "name": "65_PropBush1",
+   "components": [
+    65,
+    4294967295,
+    30,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  },
+  {
+   "idx": 66,
+   "name": "66_PropBush1",
+   "components": [
+    66,
+    4294967295,
+    31,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "disabled": false
+  }
+ ],
+ "transforms": [
+  {
+   "parent": null,
+   "pos": [
+    9.396818,
+    1.460318,
+    -60.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    8.0,
+    -2.03081,
+    0.022
+   ],
+   "rot": [
+    -0.0,
+    -179.99996255206332,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 5,
+   "pos": [
+    100.0,
+    20.137386,
+    200.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    25.0,
+    25.0,
+    1.0
+   ]
+  },
+  {
+   "parent": 2,
+   "pos": [
+    10.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 2,
+   "pos": [
+    -10.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    -126.71051,
+    -6.31604,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    42.0,
+    -2.031,
+    0.021
+   ],
+   "rot": [
+    -0.0,
+    -179.99996255206332,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    8.0,
+    0.434975,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    24.0,
+    18.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    85.797997,
+    13.326759,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    104.90004,
+    -13.861002,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    6.863832,
+    46.265648,
+    -3.866057
+   ],
+   "rot": [
+    -0.0,
+    -161.55003399949666,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    -6.078042,
+    49.701393,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    30.692125,
+    45.899082,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    -180.00001984784282,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    24.029207,
+    9.541942,
+    -1.5e-05
+   ],
+   "rot": [
+    -0.0,
+    179.99996255206332,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    -17.995333,
+    6.147571,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    65.807983,
+    6.147571,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    43.899014,
+    49.982174,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    35.088451,
+    45.597252,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    26.742908,
+    44.353821,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    3.852737,
+    44.617527,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    -2.795723,
+    47.498596,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    -8.854327,
+    48.045288,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    -12.49616,
+    45.446327,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    53.604828,
+    48.211876,
+    1.011066
+   ],
+   "rot": [
+    -0.0,
+    -180.00001984784282,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    34.357574,
+    -3.254321,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    14.839333,
+    -2.850034,
+    0.551528
+   ],
+   "rot": [
+    -0.0,
+    -180.00001984784282,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": null,
+   "pos": [
+    7.938,
+    0.434975,
+    0.032
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    -1.225,
+    -1.196672,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -175.00004635285418
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    1.225,
+    -1.196672,
+    0.0
+   ],
+   "rot": [
+    -0.0009740282517223995,
+    179.99996255206332,
+    -175.00004635285418
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 32,
+   "pos": [
+    0.0,
+    0.996,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 32,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    -1.361343,
+    -1.331343,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -135.000029209827
+   ],
+   "scl": [
+    1.25,
+    0.499,
+    1.0
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    1.320387,
+    -1.287117,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -44.99999063801583
+   ],
+   "scl": [
+    1.25,
+    0.499,
+    1.0
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    -0.0,
+    -1.723288,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -89.99998127603166
+   ],
+   "scl": [
+    1.25,
+    0.499,
+    1.0
+   ]
+  },
+  {
+   "parent": 9,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 9,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 29,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 10,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 44,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 44,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    -1.1,
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "parent": 11,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -14.99997778074544
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 12,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -14.99997778074544
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 13,
+   "pos": [
+    0.0,
+    0.0,
+    -1.175
+   ],
+   "rot": [
+    0.0,
+    89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    2.5,
+    2.5,
+    2.5
+   ]
+  },
+  {
+   "parent": 14,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "parent": 15,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "parent": 16,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "parent": 17,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    -89.99998127603166,
+    89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "parent": 17,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 18,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    -89.99998127603166,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "parent": 18,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": 19,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  {
+   "parent": 20,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  {
+   "parent": 21,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  {
+   "parent": 22,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  {
+   "parent": 23,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  {
+   "parent": 24,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  {
+   "parent": 25,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  {
+   "parent": 26,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  {
+   "parent": 27,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  {
+   "parent": 28,
+   "pos": [
+    -0.0,
+    -0.562298,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -89.99998127603166,
+    0.0
+   ],
+   "scl": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/grey.nmm"
+    },
+    {
+     "name": "graphics/red.nmm"
+    },
+    {
+     "name": "graphics/white.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.9843140244483948,
+        0.23529399931430817,
+        0.05490199849009514,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.9411770105361938,
+        0.9411770105361938,
+        0.9411770105361938,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/graphics_target/graphics_target.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/grey.nmm"
+    },
+    {
+     "name": "graphics/red.nmm"
+    },
+    {
+     "name": "graphics/white.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.9843140244483948,
+        0.23529399931430817,
+        0.05490199849009514,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.9411770105361938,
+        0.9411770105361938,
+        0.9411770105361938,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/graphics_target/graphics_target.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/blocks.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_blocks_level_0_merged/blocks_stone_diffuse.jpg.jpeg",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.3921569883823395,
+        0.4274510145187378,
+        0.4745100140571594,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        3
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_blocks_level_0_merged/graphics_blocks_level_0_merged.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/background_elements.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.07,
+        0.13,
+        0.18,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        2
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.18431399762630463,
+        0.2862749993801117,
+        0.34902000427246094,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/graphics_background_0_merged/graphics_background_0_merged.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/pod_brain.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_pod_brain/pod_brain_color.jpg.jpeg",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        1.0,
+        0.6588240265846252,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_pod_brain/graphics_pod_brain.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/pod_edge.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.1411760002374649,
+        0.18039199709892273,
+        0.20392200350761414,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.07451000064611435,
+        0.1294119954109192,
+        0.16078400611877441,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/graphics_pod_edge/graphics_pod_edge.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/thrust_flame-material-0.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "alpha",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_thrust_flame/thrust_flame.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.6705880165100098,
+        0.6705880165100098,
+        0.6705880165100098,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        4
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": false
+    }
+   ],
+   "name": "models/graphics_thrust_flame/graphics_thrust_flame.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/thrust_flame-material-0.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "alpha",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_thrust_flame/thrust_flame.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.6705880165100098,
+        0.6705880165100098,
+        0.6705880165100098,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        4
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": false
+    }
+   ],
+   "name": "models/graphics_thrust_flame/graphics_thrust_flame.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/thrust_flame-material-0.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "alpha",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_thrust_flame/thrust_flame.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.6705880165100098,
+        0.6705880165100098,
+        0.6705880165100098,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        4
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": false
+    }
+   ],
+   "name": "models/graphics_thrust_flame/graphics_thrust_flame.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/pod_shield.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "add",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_pod_shield/pod_shield.jpg.jpeg",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": false
+    }
+   ],
+   "name": "models/graphics_pod_shield/graphics_pod_shield.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/pod_body_wounded.nmm"
+    },
+    {
+     "name": "graphics/pod_body_wounded.nmm"
+    },
+    {
+     "name": "graphics/pod_body_wounded.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        1.0,
+        0.33333298563957214,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.38431400060653687,
+        0.19215700030326843,
+        0.2862749993801117,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        1.0,
+        0.33333298563957214,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.38431400060653687,
+        0.19215700030326843,
+        0.2862749993801117,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        1.0,
+        0.33333298563957214,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.38431400060653687,
+        0.19215700030326843,
+        0.2862749993801117,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/graphics_pod_body_wounded/graphics_pod_body_wounded.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/pod_body.nmm"
+    },
+    {
+     "name": "graphics/pod_thruster.nmm"
+    },
+    {
+     "name": "graphics/pod_glass_inside.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_pod_body/pod_body_color.jpg.jpeg",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    },
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_pod_body/pod_body_color.jpg.jpeg",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        1.0,
+        0.6588240265846252,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    },
+    {
+     "blend_mode": "alpha",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        1.0,
+        1.0,
+        1.0,
+        0.25
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.33333298563957214,
+        0.5098040103912354,
+        0.5882350206375122,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/graphics_pod_body/graphics_pod_body.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "Librairies/Astrofra - RAD Kit/props/crate-material-0.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        1,
+        0.6,
+        0.06,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        1,
+        0.52,
+        0.02,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/librairies_astrofra_rad_kit_props_crate/Librairies_Astrofra - RAD Kit_props_crate.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/black.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true,
+     "textures": []
+    }
+   ],
+   "name": "models/graphics_black_box/graphics_black_box.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/bonus_time.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_bonus_time/bonus_time.jpg.jpeg",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        40
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_bonus_time/graphics_bonus_time.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/bonus_shield.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_bonus_shield/bonus_shield.jpg.jpeg",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        40
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_bonus_shield/graphics_bonus_shield.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_tree_0_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_tree_0_mobile/graphics_tree_0_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush0_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush0_mobile/graphics_PropBush0_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush0_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush0_mobile/graphics_PropBush0_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush0_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush0_mobile/graphics_PropBush0_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/greece_column.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propgreececolumn/greece_column_diffuse.jpg.jpeg",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propgreececolumn/graphics_PropGreeceColumn.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/greece_column.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "cw",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propgreececolumnbroken2/greece_column_diffuse.jpg.jpeg",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.5882350206375122,
+        0.5882350206375122,
+        0.5882350206375122,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        75
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propgreececolumnbroken2/graphics_PropGreeceColumnBroken2.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  },
+  {
+   "bones": [],
+   "material_infos": [
+    {
+     "name": "graphics/tree_mobile.nmm"
+    }
+   ],
+   "materials": [
+    {
+     "blend_mode": "opaque",
+     "depth_test": "less",
+     "face_culling": "disabled",
+     "flags": [],
+     "program": "core/shader/openpbr.hps",
+     "textures": [
+      {
+       "name": "uBaseOpacityMap",
+       "path": "models/graphics_propbush1_mobile/trees_alpha.png.png",
+       "stage": 0
+      }
+     ],
+     "values": [
+      {
+       "name": "uOpenPBRBaseColor",
+       "type": "vec4",
+       "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "name": "uOpenPBRBase",
+       "type": "vec4",
+       "value": [
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecular",
+       "type": "vec4",
+       "value": [
+        0.35,
+        0.48,
+        1.5,
+        6
+       ]
+      },
+      {
+       "name": "uOpenPBRSpecularColor",
+       "type": "vec4",
+       "value": [
+        1,
+        1,
+        1,
+        0.5
+       ]
+      },
+      {
+       "name": "uOpenPBREmission",
+       "type": "vec4",
+       "value": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "write_a": true,
+     "write_b": true,
+     "write_g": true,
+     "write_r": true,
+     "write_z": true
+    }
+   ],
+   "name": "models/graphics_propbush1_mobile/graphics_PropBush1_mobile.geo"
+  }
+ ],
+ "collisions": [
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    3.6,
+    0.4,
+    3.6
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    3.6,
+    0.4,
+    3.6
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.0,
+    -10.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    16.0,
+    32.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    32.0,
+    -10.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    16.0,
+    32.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    -8.0,
+    5.949,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    16.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    -8.0,
+    22.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    16.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    56.0,
+    -10.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    16.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    55.887863,
+    5.949214,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    16.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_8x8/graphics_g_block_tr_8x8.physics",
+   "pos": [
+    18.0,
+    -2.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    24.0,
+    8.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    4.0,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    24.0,
+    2.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    4.0,
+    8.0,
+    4.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_8x8/graphics_g_block_tr_8x8.physics",
+   "pos": [
+    26.0,
+    2.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -1.570796
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.0,
+    38.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    16.0,
+    32.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    48.0,
+    37.999001,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    16.0,
+    32.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    24.0,
+    38.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    16.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    55.887001,
+    22.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    16.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_4x8/graphics_g_block_tr_4x8.physics",
+   "pos": [
+    56.032372,
+    48.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -1.570796
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    48.0,
+    48.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    4.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_4x8/graphics_g_block_tr_4x8.physics",
+   "pos": [
+    40.034344,
+    47.999992,
+    -1e-06
+   ],
+   "rot": [
+    -0.0,
+    3.141592,
+    -1.570796
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_4x8/graphics_g_block_tr_4x8.physics",
+   "pos": [
+    -4.0,
+    47.999001,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -1.570796
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_4x8/graphics_g_block_tr_4x8.physics",
+   "pos": [
+    -8.0,
+    47.999001,
+    -0.001
+   ],
+   "rot": [
+    -0.0,
+    3.141592,
+    -1.570796
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    -6.0,
+    48.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    4.0,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_8x16/graphics_g_block_tr_8x16.physics",
+   "pos": [
+    -0.003975,
+    -22.036316,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_8x16/graphics_g_block_tr_8x16.physics",
+   "pos": [
+    48.0,
+    -22.037001,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    3.141592,
+    1.570779
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    24.0,
+    -22.0,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    8.0,
+    32.0,
+    4.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_4x8/graphics_g_block_tr_4x8.physics",
+   "pos": [
+    16.011101,
+    -27.988752,
+    1e-06
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    24.000002,
+    -28.014359,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    1.570796
+   ],
+   "scl": [
+    4.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "mesh",
+   "mass": 0,
+   "path": "models/graphics_g_block_tr_4x8/graphics_g_block_tr_4x8.physics",
+   "pos": [
+    31.959476,
+    -28.001484,
+    0.000304
+   ],
+   "rot": [
+    -0.0,
+    3.141575,
+    1.570796
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    -17.985113,
+    -1.83327,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    4.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    65.895386,
+    -1.83327,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    4.0,
+    16.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.491282,
+    -0.04681,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1.0,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.479426,
+    2.371818,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    47.353252,
+    -1.555042,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    4.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 10.0,
+   "path": "",
+   "pos": [
+    0.684011,
+    -1.228,
+    -0.587792
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    0.35,
+    1.0,
+    0.35
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 10.0,
+   "path": "",
+   "pos": [
+    0.625442,
+    -1.228,
+    0.650686
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    0.35,
+    1.0,
+    0.35
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 10.0,
+   "path": "",
+   "pos": [
+    -0.574338,
+    -1.228,
+    0.663044
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    0.35,
+    1.0,
+    0.35
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 10.0,
+   "path": "",
+   "pos": [
+    -0.606601,
+    -1.228,
+    -0.59768
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    0.35,
+    1.0,
+    0.35
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 100.0,
+   "path": "",
+   "pos": [
+    0.0,
+    -0.228466,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    2.25,
+    1.5,
+    2.25
+   ]
+  },
+  {
+   "type": "sphere",
+   "mass": 1,
+   "path": "",
+   "pos": [
+    1.0,
+    -1.015,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "sphere",
+   "mass": 1,
+   "path": "",
+   "pos": [
+    -1.0,
+    -1.015,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "sphere",
+   "mass": 1,
+   "path": "",
+   "pos": [
+    0.0,
+    1.244109,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.0,
+    3.756672,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1.5,
+    7.5,
+    1.5
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.0,
+    7.257848,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    2.0,
+    0.5,
+    2.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.0,
+    0.328354,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    2.0,
+    0.75,
+    2.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.087284,
+    2.283585,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.803724
+   ],
+   "scl": [
+    0.548076,
+    1.0,
+    1.311687
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.0,
+    0.328354,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    2.0,
+    0.75,
+    2.0
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    0.0,
+    1.376245,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "scl": [
+    1.370761,
+    1.468206,
+    1.5
+   ]
+  },
+  {
+   "type": "cube",
+   "mass": 0,
+   "path": "",
+   "pos": [
+    -0.39765,
+    2.413728,
+    0.0
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -0.015708
+   ],
+   "scl": [
+    0.548,
+    0.999,
+    1.433382
+   ]
+  }
+ ],
+ "rigid_bodies": [
+  {
+   "type": "static",
+   "linear_damping": 0.1,
+   "angular_damping": 0.12,
+   "friction": 0.68,
+   "restitution": 0.45,
+   "continuous_collision_detection": false
+  },
+  {
+   "type": "static",
+   "linear_damping": 0.1,
+   "angular_damping": 0.12,
+   "friction": 0.68,
+   "restitution": 0.45,
+   "continuous_collision_detection": false
+  },
+  {
+   "type": "static",
+   "linear_damping": 0.1,
+   "angular_damping": 0.12,
+   "friction": 0.68,
+   "restitution": 0.45,
+   "continuous_collision_detection": false
+  },
+  {
+   "type": "dynamic",
+   "linear_damping": 0.1,
+   "angular_damping": 0.12,
+   "friction": 0.68,
+   "restitution": 0.1,
+   "continuous_collision_detection": true
+  },
+  {
+   "type": "static",
+   "linear_damping": 0.1,
+   "angular_damping": 0.12,
+   "friction": 0.68,
+   "restitution": 0.45,
+   "continuous_collision_detection": false
+  },
+  {
+   "type": "static",
+   "linear_damping": 0.1,
+   "angular_damping": 0.12,
+   "friction": 0.68,
+   "restitution": 0.45,
+   "continuous_collision_detection": false
+  }
+ ],
+ "cameras": [
+  {
+   "fov": 0.3839724366016489,
+   "ortho": false,
+   "size": 1,
+   "zrange": {
+    "znear": 4,
+    "zfar": 420
+   }
+  }
+ ],
+ "canvas": {
+  "clear_color": true,
+  "clear_z": true,
+  "color": [
+   86,
+   219,
+   255,
+   255
+  ]
+ },
+ "environment": {
+  "ambient": [
+   151,
+   104,
+   88,
+   255
+  ],
+  "fog_color": [
+   86,
+   219,
+   255,
+   255
+  ],
+  "fog_near": 100.0,
+  "fog_far": 250.0,
+  "brdf_map": "core/pbr/brdf.dds",
+  "probe": {
+   "type": "sphere",
+   "parallax": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scl": [
+    1,
+    1,
+    1
+   ],
+   "irradiance_map": "core/pbr/probe.hdr.irradiance",
+   "radiance_map": "core/pbr/probe.hdr.radiance"
+  },
+  "current_camera": 0
+ }
+}

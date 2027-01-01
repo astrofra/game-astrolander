@@ -1,0 +1,7 @@
+# Preserve byte-identical input data across Windows and Unix checkouts.
+assets/** -text
+assets/**/*.hdr binary
+assets/**/*.geo binary
+assets/**/*.dds binary
+legacy/** -text
+licenses/harfang/** -text

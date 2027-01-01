@@ -38,8 +38,8 @@ def main():
     print(f'Using {lua}')
     with TemporaryDirectory(dir=WORK) as tmp:
         check('save', [lua, ROOT / 'tools/hg/save_test.lua'], 'VERIFIED save', tmp,
-              dict(os.environ, LUA_PATH=str(ROOT / 'game/?.lua') + ';;'))
-    game = [lua, 'game/main.lua'] + ([] if args.audio else ['--mute'])
+              dict(os.environ, LUA_PATH=str(ROOT / 'src/?.lua') + ';;'))
+    game = [lua, 'src/main.lua'] + ([] if args.audio else ['--mute'])
     check('campaign', game + ['--verify'], 'VERIFIED campaign')
     check('menus', game + ['--ui_test'] + (['--shots'] if args.shots else []), 'VERIFIED interface')
     if args.shots:

@@ -1,4 +1,4 @@
--- Run from a throwaway working directory, with game/ on the Lua search path.
+-- Run from a throwaway working directory, with src/ on the Lua search path.
 local Save = require("save")
 local save = Save()
 save.settings.language = "fr"

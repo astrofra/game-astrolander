@@ -9,5 +9,5 @@ if not exist "build\assets_compiled\levels\level_23.scn" (
     python tools\hg\build.py
     if errorlevel 1 exit /b 1
 )
-"%HARFANG_LUA%" game/main.lua %*
+"%HARFANG_LUA%" src/main.lua %*
 exit /b %errorlevel%

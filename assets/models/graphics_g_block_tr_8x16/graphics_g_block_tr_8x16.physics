@@ -1,0 +1,1 @@
+{"collision": {"type": "tree", "input": [{"type": "triangle", "geometry": "models/graphics_g_block_tr_8x16/graphics_g_block_tr_8x16.geo", "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}]}}

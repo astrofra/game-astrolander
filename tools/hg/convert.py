@@ -9,7 +9,8 @@ import os
 import re
 import subprocess
 
-from build import SRC, ASSETS, WORK, HG, copy, write
+from build import WORK, HG, copy, write
+from import_legacy import SRC, ASSETS
 from nms import items, params, read
 
 NONE = 0xffffffff

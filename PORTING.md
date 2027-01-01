@@ -8,7 +8,7 @@ This Windows x64 port runs the 24 original missions on HARFANG 4, Lua 5.4 and Bu
 
 **Windows ZIP** — Extract the entire archive to a writable folder and run `Astrolander.bat`. The archive contains the Lua host, DLLs and compiled assets. It runs without a GameStart installation or developer tools.
 
-**Source checkout** — Run `start.bat` after installing the [build dependencies](#build-from-source). It calls `play-hg.bat` and builds the game assets on the first launch. To compare with the original Win32 release, run `start-gs.bat`.
+**Source checkout** — Run `start.bat` after installing the [build dependencies](#build-from-source). It calls `play-hg.bat` and compiles the assets on the first launch. To compare with the original Win32 release, run `legacy\start.bat`.
 
 Collect all the artifacts, follow the arrow home and settle on the pad. Each mission unlocks the next one. Enter the options menu to change the language, pilot name, volume, difficulty or nozzle direction. With reverse controls enabled, the left nozzle pushes the ship right.
 
@@ -30,16 +30,17 @@ The game keeps preferences and local records in `save/pilot.txt`, with the previ
 
 ## Build from source
 
-Use Python 3.12, Git, CMake and Visual Studio with the x64 C++ tools. The game build uses only Python's standard library. FFmpeg is optional and only needed to export the screenshots as PNG. Run these commands in PowerShell from the game repository.
+For a normal build, install Python 3.12 and the HARFANG Lua/Bullet SDK with assetc. The Lua source lives in `src/`. The uncompiled models, scenes, materials, audio, interface and shaders live in `assets/`. These are the editable sources used by the game. The GameStart project, original Win32 binaries and historical documentation live under `legacy/`.
+
+The game build uses only Python's standard library. FFmpeg is optional for PNG screenshots. Run these commands in PowerShell from the repository.
 
 ```powershell
 $env:HARFANG_ROOT = 'C:\works\dev\harfang'
-$env:GS_CONVERT_SOURCE = 'S:\works\engine-neogs\source\tools\gs-convert'
 python tools/hg/build.py
 .\start.bat
 ```
 
-These environment variables already default to the paths shown. Run the Python command again after editing models, shaders, original assets or scenes. Lua gameplay edits take effect on the next launch. The tools expect the following inputs.
+Run the build command again after editing `assets/`. Lua edits take effect on the next launch. Only the optional legacy import needs NeoGS, the glTF importer and the HARFANG source package. Building tools from source requires Git, CMake and Visual Studio with the x64 C++ tools.
 
 | Input | Tested location or revision |
 | --- | --- |
@@ -89,16 +90,18 @@ This builds the host, stages the DLLs in `build/runtime` and runs the engine's [
 
 ### Models and scenes
 
+To reproduce the initial conversion, run `python tools/hg/import_legacy.py`. This writes a separate tree in `build/imported` so that authored changes in `assets/` stay intact. Review it with `git diff --no-index --stat assets build/imported`. The default NeoGS converter source is `S:\works\engine-neogs\source\tools\gs-convert`. The importer includes the original shader adaptations under `tools/hg/shaders/`.
+
 1. `tools/hg/nms.py` reads ordered GameStart tags, including repeated shape and link records. `convert.py` resolves the 46 instance templates referenced by the numbered scenes.
 2. CMake builds gs-convert from the NeoGS source. It exports 187 model dependencies to GLB. The HARFANG glTF importer supplies geometry, materials and textures. Cached imports and conversion reports live in `build/models`. The original lamp refers to a missing scratched metal image. The converter remaps it to the project's bumped metal texture.
 3. The converter expands the hierarchies into SCN files with camera, object, rigid body and collision components. It converts transform rotations to degrees, keeps collision rotations in radians and exports the four slope meshes through the Bullet compiler. A Lua table per scene pairs stable node keys with script roles, parameters and owning instances.
-4. `build.py` stages the converted scenes, core shaders, interface, fonts, translations and audio under `build/assets`. It keeps the original OGG streams and resamples 16 and 22.05 kHz effect WAVs to 48 and 44.1 kHz. Only `build/assets_compiled`, produced by assetc, is mounted by the game.
+4. The importer keeps the original OGG streams and resamples 16 and 22.05 kHz effect WAVs to 48 and 44.1 kHz. The regular `build.py` compiles the checked-in assets with assetc. The game mounts only `build/assets_compiled`.
 
-The campaign ends at index 23 in `src/scripts/screen_level_end.nut`. The extra `level_generated.nms` is an authoring scene that references an absent `level_6.psd`. Inactive objects and editor helpers are excluded. The isolated `figures/trigger.nmg` icon has no campaign references and fails gs-convert's polygon validation.
+The campaign ends at index 23 in `legacy/src/scripts/screen_level_end.nut`. The extra `level_generated.nms` is an authoring scene that references an absent `level_6.psd`. Inactive objects and editor helpers are excluded. The isolated `figures/trigger.nmg` icon has no campaign references and fails gs-convert's polygon validation.
 
 ### Game loop and physics
 
-`game/main.lua` owns the window, frame clock and rendering. Lua classes in `game/` replace the Squirrel callbacks. The Project coordinates menus, progression, saves, sound and the active Level. Each Level creates a World, Camera, Lander and mobile object handlers. There is no dependency on embedded project or scene scripts. The original source remains in `src/` for conversion and reference.
+`src/main.lua` owns the window, frame clock and rendering. Lua classes in `src/` replace the Squirrel callbacks. The Project coordinates menus, progression, saves, sound and the active Level. Each Level creates a World, Camera, Lander and mobile object handlers. There is no dependency on embedded project or scene scripts. The original source remains in `legacy/src/` for conversion and reference.
 
 A fixed 60 Hz simulation consumes capped wall time. The ship uses eight authored shapes, XY translation, Z rotation and thrust at its nozzles. A compensating force brings gravity from −9.81 to −4 m/s². Steering assist opposes tilt and spin. Fuel burns at 2.5 units per second of thrust at normal speed. The pickup radius is 2.5 m. The ship must stop for half a second within 3 m of home. A shield follows the player and suppresses damage in Lua. The disabled GameStart shield collider and its four joints are omitted.
 
