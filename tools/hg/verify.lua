@@ -13,6 +13,21 @@ local function position(level, pos)
 	simulate(level, 6)
 end
 
+local function check_map(project)
+	local hud = project.hud
+	local map = project.ui:texture("minimaps/level_" .. project.index .. ".png")
+	local scale = 512 / math.max(hud.w, hud.h)
+	local function dimension(length)
+		return math.floor(length * scale / 16 + 1e-5) * 16
+	end
+	assert(map.w == dimension(hud.w) and map.h == dimension(hud.h), "Distorted minimap " .. project.index)
+	for _, p in ipairs({project.level.ship.position, project.level.home}) do
+		local u, v = hud:map_uv(p)
+		assert(u >= 0 and u <= 1 and v >= 0 and v <= 1, "Marker outside map " .. project.index)
+		assert(math.abs(hud.x0 + u*hud.w - p.x) < 0.001 and math.abs(hud.y1 - v*hud.h - p.y) < 0.001)
+	end
+end
+
 local function check_lift(level)
 	for _, lift in ipairs(level.mobiles.actors) do
 		if lift.script == "MobileElevator" then
@@ -73,6 +88,7 @@ return function(project, index)
 		project:load(index)
 	end
 	local level = project.level
+	check_map(project)
 	local ship = level.ship
 	simulate(level, 135)
 	assert(level.phase == "flight")
@@ -140,5 +156,10 @@ return function(project, index)
 		simulate(level, 160)
 		print("Return", index, level.phase, ship.speed, ship.life, ship.position.y - level.home.y)
 		assert(level.phase == "complete", "homebase " .. index)
+	end
+	for _, item in ipairs(level.world.data.nodes) do
+		if item.collected or (item.parent and item.parent.collected) then
+			assert(not item.node:IsEnabled(), "Collected pickup still enabled " .. item.key)
+		end
 	end
 end

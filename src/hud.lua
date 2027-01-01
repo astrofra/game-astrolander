@@ -23,6 +23,12 @@ function Hud:init(level)
 	self.x0, self.y1, self.w, self.h = x0 - 5, y1 + 5, x1 - x0 + 10, y1 - y0 + 10
 end
 
+-- The original ray tracer rounded each texture dimension down to 16 pixels.
+-- Normalize each axis separately, exactly like the two world-space ray steps.
+function Hud:map_uv(p)
+	return (p.x - self.x0) / self.w, (self.y1 - p.y) / self.h
+end
+
 function Hud:map(ui)
 	local level = self.level
 	local file = "minimaps/level_" .. level.index .. ".png"
@@ -31,13 +37,13 @@ function Hud:map(ui)
 	local scale = 0.75 * 720 / 960
 	local w, h = t.w * scale, t.h * scale
 	local x, y = 1280 - w, 720 - 48 - h
-	local pixels = math.max(w, h) / math.max(self.w, self.h)
 	ui:image(file, x, y, w, h, 0.75)
 	local function dot(p, name)
 		local size = 64 * 0.35 * 0.75
-		local u = math.max(0, math.min(w, (p.x - self.x0) * pixels))
-		local v = math.max(0, math.min(h, (self.y1 - p.y) * pixels))
-		ui:image("minimap_dot_" .. name .. ".png", x + u - size/2, y + v - size/2, size, size)
+		local u, v = self:map_uv(p)
+		if u >= 0 and u <= 1 and v >= 0 and v <= 1 then
+			ui:image("minimap_dot_" .. name .. ".png", x + u*w - size/2, y + v*h - size/2, size, size)
+		end
 	end
 	for _, item in ipairs(level.pickups) do
 		if not item.collected and (item.role == "Artifact" or item.role == "BonusFuel") then

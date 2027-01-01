@@ -216,7 +216,7 @@ function handlers.MobileDeadlySlime(self, item)
 end
 
 function handlers.ParticleEmitter(self, item)
-	if item.role == "artifact_sparkle_emitter" and not item.parent.collected
+	if item.role == "artifact_sparkle_emitter"
 		and item.clock >= (item.nextSpark or 0) then
 		local pos = hg.GetT(item.node:GetWorld())
 		self.level:emit(pos, "spark", 1, item.args.particle_life)
@@ -245,7 +245,7 @@ handlers.GodRayOscillation = handlers.SeaPlantOscillation
 
 function Mobiles:update(dt)
 	for _, item in ipairs(self.actors) do
-		if not item.dead then
+		if not item.dead and not (item.parent and item.parent.collected) then
 			item.clock = item.clock + dt
 			handlers[item.script](self, item, dt)
 		end

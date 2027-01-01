@@ -133,6 +133,10 @@ def core():
                 sound(src, ASSETS / src.relative_to(SRC))
             elif src.suffix.lower() in ('.png', '.jpg', '.ttf', '.ogg'):
                 copy(src, ASSETS / src.relative_to(SRC))
+                if src.parent == SRC / 'ui/minimaps' and src.suffix.lower() == '.png':
+                    # Preserve the cached map's exact aspect ratio in the HUD and level picker.
+                    write(ASSETS / (src.relative_to(SRC).as_posix() + '.meta'),
+                          json.dumps({'profiles': {'default': {'type': 'Copy'}}}) + '\n')
 
 
 def locales():

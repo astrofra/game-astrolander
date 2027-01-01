@@ -46,9 +46,19 @@ function Level:emit(pos, kind, count, duration)
 	end
 end
 
+-- Instance templates are expanded into ordinary transform hierarchies. HARFANG
+-- disables only the requested node, so visit the mesh and all nested parts.
+local function disable_pickup(scene, node)
+	local children = scene:GetNodeChildren(node)
+	for i = 0, children:size() - 1 do
+		disable_pickup(scene, children:at(i))
+	end
+	node:Disable()
+end
+
 function Level:collect(item)
 	item.collected = true
-	item.node:Disable()
+	disable_pickup(self.scene, item.node)
 	local role = item.role
 	self:emit(item.pos, "spark", 28)
 	if role == "Artifact" then
