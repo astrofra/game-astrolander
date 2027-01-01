@@ -94,6 +94,9 @@ void main() {
 	orm.r *= uOpenPBRBase.w;
 #endif
 	orm = clamp(orm, vec3_splat(0.0), vec3_splat(1.0));
+    // Smooth the tops of the landing surfaces in both the SSR and color passes.
+    if (uOpenPBRSpecular.w == 3.0)
+        orm.g *= mix(1.0, 0.55, smoothstep(0.67, 0.98, N.y));
 #if FORWARD_PIPELINE_AAA_PREPASS
 	vec2 velocity = vProjPos.xy / vProjPos.w - vPrevProjPos.xy / vPrevProjPos.w;
 	gl_FragData[0] = vec4(mul(u_view, vec4(N, 0.0)).xyz, vProjPos.z);
@@ -156,7 +159,8 @@ void main() {
 	vec2 uv = gl_FragCoord.xy / uResolution.xy;
 	vec3 irradiance = texture2D(uSSIrradianceMap, uv).rgb;
 	vec4 ssr = texture2D(uSSRadianceMap, uv);
-	radiance = mix(radiance, ssr.rgb, ssr.a);
+	if (floor(uOpenPBRSpecularColor.w) != 6.0)
+		radiance = radiance * (1.0 - saturate(ssr.a)) + ssr.rgb;
 	float specularScale = uAAAParams[2].x;
 #else
 	vec3 irradiance = textureCube(uIrradianceMap, ReprojectProbe(vWorldPos, N)).rgb;
@@ -173,7 +177,9 @@ void main() {
 #if USE_AMBIENT_MAP
 	orm.r *= texture2D(uAmbientMap, vTexCoord1).r;
 #endif
-	color += orm.r * OpenPBRIndirect(m, d, NoV, irradiance, uAmbientColor.rgb, radiance, brdf, specularScale);
+	vec3 reflection;
+	color += orm.r * OpenPBRIndirect(m, d, NoV, irradiance, uAmbientColor.rgb, radiance, brdf, specularScale, reflection);
+	reflection *= orm.r;
 
 	// Scene convention for this program: white at 100 cd/m² contributes one linear unit.
 	vec3 emission = uOpenPBREmission.rgb * (max(uOpenPBREmission.w, 0.0) * 0.01);
@@ -187,7 +193,8 @@ void main() {
                        + 0.44*smoothstep(0.52, 0.60, lambert);
     // Occlude the ambient part of the painted lighting as well as OpenPBR indirect light.
     float fill = mix(1.0, orm.r, 0.78);
-    color = mix(color, base.rgb * bands * fill, mix(0.76, 0.36, m.metalness));
+    vec3 shade = mix(vec3(0.50, 0.61, 0.78), vec3_splat(1.0), visibility);
+    color = mix(color, base.rgb * bands * fill * shade, mix(0.76, 0.36, m.metalness));
     color = max(vec3_splat(0.0), (color - vec3_splat(0.045)) * 1.15);
     color *= mix(vec3(0.68,0.78,1.0),vec3(1.04,0.95,0.84),uAmbientColor.r);
     vec3 sky = pow(uFogColor.rgb, vec3_splat(1.94));
@@ -197,7 +204,7 @@ void main() {
         color = sky * vec3(0.20,0.27,0.44);
     } else if (uOpenPBRSpecular.w == 3.0) {
         vec3 rock = base.rgb * (0.32 + bands * 0.73) * uAmbientColor.rgb * 1.55;
-        color = mix(rock * fill, color, 0.28);
+        color = mix(rock * fill * shade, color, 0.28);
     } else if (uOpenPBRSpecular.w == 4.0) {
         if (base.a < 0.12) discard;
         color = base.rgb * 1.7;
@@ -207,11 +214,17 @@ void main() {
         color = base.rgb;
         base.a = 1.0;
     }
+    // Keep reflected radiance in linear space through the AAA composite.
+    if (uOpenPBRSpecular.w == 3.0)
+        reflection *= 1.0 + 1.15 * smoothstep(0.55, 1.0, N.y);
+    if (uOpenPBRSpecular.w == 0.0 || uOpenPBRSpecular.w == 3.0)
+        color += reflection;
     color = mix(color + emission, sky, fog);
 #if FORWARD_PIPELINE_AAA
     if (floor(uOpenPBRSpecularColor.w) == 2.0) color = irradiance;
     if (floor(uOpenPBRSpecularColor.w) == 3.0) color = vec3_splat(ssr.a);
     if (floor(uOpenPBRSpecularColor.w) == 4.0) color = vec3_splat(orm.r);
+    if (floor(uOpenPBRSpecularColor.w) == 5.0) color = vec3_splat(visibility);
 #endif
 	gl_FragColor = vec4(ForwardEncodeRGB(max(color, vec3_splat(0.0))), clamp(base.a, 0.0, 1.0));
 #endif // color pass

@@ -66,8 +66,24 @@ def core():
                               'vec3 color = in_sample.xyz;\n\tfloat alpha = in_sample.w;\n'
                               + (ROOT / 'tools/hg/shaders/edge_blur.sc').read_text('utf8') + '\n#else')
             marker = 'color = ApplyVignette(color, v_texcoord0);'
+            code = substitute(code, 'return color * mix(1.0, mask, strength);',
+                              'vec4 tint = uCompositingParams[2];\n'
+                              '\treturn mix(color, tint.rgb * tint.w, strength * (1.0 - mask));')
             write(dest, substitute(code, marker, marker + '\n'
                                    + (ROOT / 'tools/hg/shaders/grain.sc').read_text('utf8')))
+        elif src.name == 'ssr_fs.sc':
+            header, marker, _ = src.read_text('utf8').partition('void main() {')
+            if not marker:
+                raise ValueError('Unexpected SSR revision')
+            write(dest, header + (ROOT / 'tools/hg/shaders/ssr_body.sc').read_text('utf8'))
+        elif src.name == 'openpbr.sh':
+            # Keep the Fresnel/BRDF response separate from the painted diffuse bands.
+            code = substitute(src.read_text('utf8'), 'vec2 brdf, float specularScale) {',
+                              'vec2 brdf, float specularScale, out vec3 reflection) {')
+            write(dest, substitute(code,
+                  'return (irradiance + ambient) * diffuse + specularScale * (radiance * first + irradiance * multiple);',
+                  'reflection = specularScale * radiance * first;\n'
+                  '\treturn (irradiance + ambient) * diffuse + specularScale * irradiance * multiple;'))
         elif src.name == 'openpbr_vs.sc':
             # Carry the atlas coordinates into the depth-only variant too.
             code = src.read_text('utf8')
@@ -77,6 +93,18 @@ def core():
 #endif'''))
         elif src.name == 'openpbr_fs.sc':
             code = src.read_text('utf8')
+            code = substitute(code, 'radiance = mix(radiance, ssr.rgb, ssr.a);',
+                              'if (floor(uOpenPBRSpecularColor.w) != 6.0)\n'
+                              '\t\tradiance = radiance * (1.0 - saturate(ssr.a)) + ssr.rgb;')
+            marker = 'orm = clamp(orm, vec3_splat(0.0), vec3_splat(1.0));'
+            code = substitute(code, marker, marker + '''
+    // Smooth the tops of the landing surfaces in both the SSR and color passes.
+    if (uOpenPBRSpecular.w == 3.0)
+        orm.g *= mix(1.0, 0.55, smoothstep(0.67, 0.98, N.y));''')
+            code = substitute(code, 'color += orm.r * OpenPBRIndirect(',
+                              'vec3 reflection;\n\tcolor += orm.r * OpenPBRIndirect(')
+            code = substitute(code, 'radiance, brdf, specularScale);',
+                              'radiance, brdf, specularScale, reflection);\n\treflection *= orm.r;')
             code = substitute(code, 'void main() {', '''void main() {
 #if USE_BASE_COLOR_OPACITY_MAP
     // Clip before depth, velocity and normal output, not just the visible pass.
@@ -93,7 +121,8 @@ def core():
                        + 0.44*smoothstep(0.52, 0.60, lambert);
     // Occlude the ambient part of the painted lighting as well as OpenPBR indirect light.
     float fill = mix(1.0, orm.r, 0.78);
-    color = mix(color, base.rgb * bands * fill, mix(0.76, 0.36, m.metalness));
+    vec3 shade = mix(vec3(0.50, 0.61, 0.78), vec3_splat(1.0), visibility);
+    color = mix(color, base.rgb * bands * fill * shade, mix(0.76, 0.36, m.metalness));
     color = max(vec3_splat(0.0), (color - vec3_splat(0.045)) * 1.15);
     color *= mix(vec3(0.68,0.78,1.0),vec3(1.04,0.95,0.84),uAmbientColor.r);
     vec3 sky = pow(uFogColor.rgb, vec3_splat(1.94));
@@ -103,7 +132,7 @@ def core():
         color = sky * vec3(0.20,0.27,0.44);
     } else if (uOpenPBRSpecular.w == 3.0) {
         vec3 rock = base.rgb * (0.32 + bands * 0.73) * uAmbientColor.rgb * 1.55;
-        color = mix(rock * fill, color, 0.28);
+        color = mix(rock * fill * shade, color, 0.28);
     } else if (uOpenPBRSpecular.w == 4.0) {
         if (base.a < 0.12) discard;
         color = base.rgb * 1.7;
@@ -113,11 +142,17 @@ def core():
         color = base.rgb;
         base.a = 1.0;
     }
+    // Keep reflected radiance in linear space through the AAA composite.
+    if (uOpenPBRSpecular.w == 3.0)
+        reflection *= 1.0 + 1.15 * smoothstep(0.55, 1.0, N.y);
+    if (uOpenPBRSpecular.w == 0.0 || uOpenPBRSpecular.w == 3.0)
+        color += reflection;
     color = mix(color + emission, sky, fog);
 #if FORWARD_PIPELINE_AAA
     if (floor(uOpenPBRSpecularColor.w) == 2.0) color = irradiance;
     if (floor(uOpenPBRSpecularColor.w) == 3.0) color = vec3_splat(ssr.a);
     if (floor(uOpenPBRSpecularColor.w) == 4.0) color = vec3_splat(orm.r);
+    if (floor(uOpenPBRSpecularColor.w) == 5.0) color = vec3_splat(visibility);
 #endif"""))
         else:
             copy(src, dest)

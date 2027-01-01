@@ -96,7 +96,8 @@ vec3 ApplyVignette(vec3 color, vec2 uv) {
 	pos.x *= uResolution.x / max(uResolution.y, 1.0);
 	float mask = 1.0 - smoothstep(radius, radius + softness, length(pos));
 
-	return color * mix(1.0, mask, strength);
+	vec4 tint = uCompositingParams[2];
+	return mix(color, tint.rgb * tint.w, strength * (1.0 - mask));
 }
 
 void main() {

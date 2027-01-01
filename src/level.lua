@@ -15,7 +15,7 @@ function Level:init(project, index)
 	self.phase, self.wait, self.time, self.accum = "intro", 2, 0, 0
 	self.rate = project.settings.rate
 	self.ship = Lander(self)
-	self.camera = Camera(self.world)
+	self.camera = Camera(self.world, project.options.pitch)
 	self.mobiles = Mobiles(self)
 	self.home = self.world.by_name.homebase.pos
 	self.remaining = 0

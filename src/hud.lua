@@ -54,16 +54,13 @@ function Hud:map(ui)
 	dot(level.ship.position, "player")
 end
 
-function Hud:effects(ui)
+function Hud:effects(ui, view)
 	local level = self.level
-	local cam = level.camera.tr:GetPos()
 	local scale = 360 / math.tan(level.world.camera.node:GetCamera():GetFov() / 2)
-	local a = level.camera.roll
-	local c, s = math.cos(a), math.sin(a)
 	for _, fx in ipairs(level.effects) do
-		local d = fx.pos - cam
-		local x = 640 + (d.x*c + d.y*s) * scale / d.z
-		local y = 360 - (d.y*c - d.x*s) * scale / d.z
+		local d = view * fx.pos
+		local x = 640 + d.x * scale / d.z
+		local y = 360 - d.y * scale / d.z
 		local fade = fx.life / fx.duration
 		local size = (fx.kind == "dust" and 32 or 16) * math.sqrt(fade)
 		local file = fx.kind == "dust" and "smoke.tga" or fx.kind == "bubble" and "solid_bubble_color.png" or "glow_additive.tga"
@@ -75,7 +72,8 @@ end
 function Hud:draw(ui)
 	local level, t = self.level, ui.strings
 	local ship = level.ship
-	self:effects(ui)
+	local view = hg.InverseFast(level.camera.tr:GetWorld())
+	self:effects(ui, view)
 	self:map(ui)
 	local function label(text, x, y, limit, family)
 		ui:text(text, x + 1, y + 1, 25, hg.Vec4(1, 1, 1, 0.45), hg.DTHA_Left, family or "aerial", limit)
@@ -96,8 +94,8 @@ function Hud:draw(ui)
 	ui:image("hud_button.png", 1202, 6, 67, 67)
 	ui:text("||", 1236, 37, 55, ui.white)
 	if level.project.options.compass and level.target and level.phase == "flight" then
-		local d = level.target - ship.position
-		local angle = math.atan(-d.y, d.x) + level.camera.roll
+		local d = view * level.target - view * ship.position
+		local angle = math.atan(-d.y, d.x)
 		local x, y = 640 + 112*math.cos(angle), 360 + 112*math.sin(angle)
 		ui:rect(x - 17, y - 17, 34, 34, ui.ink, nil, angle, 2)
 		ui:rect(x - 13, y - 13, 26, 26, ui.cream, nil, angle, 2)

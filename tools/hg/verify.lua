@@ -89,6 +89,9 @@ return function(project, index)
 	end
 	local level = project.level
 	check_map(project)
+	assert(level.world.sun:GetShadowType() == hg.LST_Map, "Missing directional shadows")
+	local split = level.world.sun:GetPSSMSplit()
+	assert(split.x < 50 and split.y > 60 and split.w > 100, "Camera zoom outside the PSSM range")
 	local ship = level.ship
 	simulate(level, 135)
 	assert(level.phase == "flight")

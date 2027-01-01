@@ -110,7 +110,7 @@ vec3 OpenPBRGGXMultiple(vec3 first, vec3 averageFresnel, float missing) {
 	return first * recycled / max(1.0 - recycled, vec3_splat(1e-5));
 }
 
-vec3 OpenPBRIndirect(OpenPBRSurface m, OpenPBRDiffuse d, float NoV, vec3 irradiance, vec3 ambient, vec3 radiance, vec2 brdf, float specularScale) {
+vec3 OpenPBRIndirect(OpenPBRSurface m, OpenPBRDiffuse d, float NoV, vec3 irradiance, vec3 ambient, vec3 radiance, vec2 brdf, float specularScale, out vec3 reflection) {
 	float missing = clamp(1.0 - brdf.x - brdf.y, 0.0, 1.0);
 	float F0 = DielectricFresnel(1.0, m.ior);
 	float F = m.ior == 1.0 ? 0.0 : clamp(F0 * brdf.x + brdf.y, 0.0, 1.0);
@@ -133,5 +133,6 @@ vec3 OpenPBRIndirect(OpenPBRSurface m, OpenPBRDiffuse d, float NoV, vec3 irradia
 	// The broad return uses cosine-weighted irradiance. Ambient remains diffuse-only.
 	vec3 first = mix(F * m.specularColor, tinted, m.metalness);
 	vec3 multiple = mix(dielectricMS * m.specularColor, metalMS, m.metalness);
-	return (irradiance + ambient) * diffuse + specularScale * (radiance * first + irradiance * multiple);
+	reflection = specularScale * radiance * first;
+	return (irradiance + ambient) * diffuse + specularScale * irradiance * multiple;
 }

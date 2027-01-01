@@ -17,8 +17,8 @@ function World:init(res, root, index, lighting)
 		item.node = node
 		if lighting and item.model then
 			local obj = node:GetObject()
-			local pass = assert(({shaded=0, unbaked=0, ssgi=2, ssr=3, ao=4})[lighting],
-				"Expected --lighting=shaded, unbaked, ssgi, ssr or ao")
+			local pass = assert(({shaded=0, unbaked=0, ssgi=2, ssr=3, ao=4, shadows=5, probe=6})[lighting],
+				"Expected --lighting=shaded, unbaked, ssgi, ssr, ao, shadows or probe")
 			for i = 0, obj:GetMaterialCount() - 1 do
 				local material = obj:GetMaterial(i)
 				if lighting == "unbaked" then
@@ -47,8 +47,12 @@ function World:init(res, root, index, lighting)
 	self.player = self.by_name.player
 	self.camera = self.by_name.game_camera
 	self.scene:SetCurrentCamera(self.camera.node)
-	hg.CreateLinearLight(self.scene, hg.RotationMat4(hg.Deg3(42, -28, 0)),
-		hg.Color(2.4, 2.2, 1.94), hg.Color(1, 1, 1))
+	-- The camera moves from 50 to 100 metres in front of the flight plane.
+	-- Keep the pad, ship and foreground together in a cascade at normal zoom.
+	local sun = hg.CreateLinearLight(self.scene, hg.RotationMat4(hg.Deg3(49, 32, 0)),
+		hg.Color(2.4, 2.2, 1.94), hg.Color(2.1, 2.0, 1.85),
+		0, hg.LST_Map, 0.00032, hg.Vec4(45, 70, 90, 144))
+	self.sun = sun:GetLight()
 	self.scene:Update(0)
 	self.physics = hg.SceneBullet3Physics()
 	self.clocks = hg.SceneClocks()
