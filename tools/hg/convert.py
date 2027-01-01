@@ -172,7 +172,8 @@ def scene_data(source, objects):
             tr = dict(parent=parent, pos=pos, rot=list(map(math.degrees, rot)), scl=scale)
             parts = [add('transforms', tr)] + [NONE]*5
             name = f'{idx}_{role}'
-            node = dict(idx=idx, name=name, components=parts, disabled=False)
+            hidden = role in ('flame_item_l', 'flame_item_m', 'flame_item_r', 'pod_body_wounded', 'shield_mesh')
+            node = dict(idx=idx, name=name, components=parts, disabled=hidden)
             add('nodes', node)
             if model:
                 parts[2] = add('objects', objects[model])
@@ -213,7 +214,31 @@ def scene_data(source, objects):
     return scn, meta
 
 
+def studio_files(scn, path):
+    """Open the perspective viewport facing the landing pad, clear of the terrain."""
+    player = next(n for n in scn['nodes'] if n['name'].endswith('_player'))
+    x, y, _ = scn['transforms'][player['components'][0]]['pos']
+    y = round(y + 8, 5)
+    views = dict(scale=0.05, perspective_fov=math.radians(45), orthographic_size=40,
+                 current_camera=0, perspective=[1,0,0,x, 0,1,0,y, 0,0,1,-45],
+                 top=[1,0,0,x, 0,0,-1,y+60, 0,1,0,0],
+                 bottom=[1,0,0,x, 0,0,1,y-60, 0,-1,0,0],
+                 left=[0,0,1,x-60, 0,1,0,y, -1,0,0,0],
+                 right=[0,0,-1,x+60, 0,1,0,y, 1,0,0,0],
+                 front=[1,0,0,x, 0,1,0,y, 0,0,1,-60],
+                 back=[-1,0,0,x, 0,1,0,y, 0,0,-1,60])
+    write(path.with_suffix('.scn.editor'), json.dumps(dict(editor=dict(views=views)), indent=2) + '\n')
+    config = dict(bloom_bias=0.5, bloom_intensity=0.13, bloom_threshold=5,
+                  compositing_params0=[0.23,0.68,1.44,0], compositing_params1=[0.034,1.85,0,0],
+                  compositing_params2=[0]*4, compositing_params3=[0]*4,
+                  exposure=1, gamma=1.94, max_distance=26, motion_blur=0.08,
+                  sample_count=2, taa_weight=0.1, tone_mapping_operator='linear', z_thickness=0.45)
+    write(path.with_suffix('.scn.aaa'), json.dumps(config, indent=2) + '\n')
+
+
 def convert():
+    project = dict(recent_files=['levels/level_0.scn'], run_lua_in_editor=False)
+    write(ASSETS / 'project.prj', json.dumps(project, indent='\t') + '\n')
     levels = [read(SRC / f'levels/level_{i}.nms') for i in range(24)]
     templates = {i['template'] for s in levels for i in playable(s) if i['template']}
     nodes = [i for s in levels + [read(SRC/t) for t in sorted(templates)] for i in playable(s)]
@@ -230,6 +255,7 @@ def convert():
         scn, meta = scene_data(level, objects)
         path = ASSETS / f'levels/level_{i}'
         write(path.with_suffix('.scn'), json.dumps(scn, indent=1))
+        studio_files(scn, path)
         write(path.with_suffix('.lua'), 'return ' + serialize(meta) + '\n')
         print(f'Level {i}: {len(scn["nodes"])} nodes, {len(scn["collisions"])} shapes')
     print(f'{len(models)} models, {len(templates)} templates, {len(levels)} scenes')

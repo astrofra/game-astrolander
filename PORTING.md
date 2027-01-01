@@ -52,6 +52,21 @@ Run the build command again after editing `assets/`. Lua edits take effect on th
 | Asset compiler and its tools | `install\lua_bullet\assetc\assetc.exe` under `HARFANG_ROOT` |
 | glTF importer | `install\gltf_importer\gltf_importer.exe` under `HARFANG_ROOT` |
 
+### Editing levels in HARFANG Studio
+
+Open [assets/project.prj](assets/project.prj) in Studio and select `levels/level_0.scn`. The project disables node scripts in the editor because Lua runs the game loop separately. Every scene includes a `.scn.editor` view facing the launch pad. The `.scn.aaa` file next to it supplies the game's lighting and compositing parameters. Select the AAA pipeline in the viewport to preview the post-processing.
+
+![First Flight opened in HARFANG Studio](img/harfang/studio.png)
+
+Move props and pickups or edit materials in Studio. Keep the existing node names, since their companion `levels/level_N.lua` table uses these names to bind gameplay roles. New decorative nodes need no scripting. To add an interactive object, update the corresponding Lua table too. Preserve its zero-based group and parent indices. Save the scene and run the following from the repository root.
+
+```powershell
+python tools/hg/build.py
+.\start.bat --level=0
+```
+
+The CLI compiles into `build/assets_compiled` independently of Studio's user cache. Studio keeps local importer settings in `assets/_meta/`. Review changes to camera views, recent files and rendering settings alongside the scene.
+
 ### Preparing a new SDK directory
 
 Skip this section if the SDK and NeoGS source are already installed. Use fresh directories for the following commands. The HARFANG Lua build uses [FABGen](https://github.com/astrofra/FABGen/tree/bbfd5594a238b399068c6344d306e0ffca79116a) to generate bindings. Building the glTF importer separately avoids the FBX SDK dependency.

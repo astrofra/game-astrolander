@@ -597,7 +597,7 @@
     4294967295,
     4294967295
    ],
-   "disabled": false
+   "disabled": true
   },
   {
    "idx": 36,
@@ -610,7 +610,7 @@
     4294967295,
     4294967295
    ],
-   "disabled": false
+   "disabled": true
   },
   {
    "idx": 37,
@@ -623,7 +623,7 @@
     4294967295,
     4294967295
    ],
-   "disabled": false
+   "disabled": true
   },
   {
    "idx": 38,
@@ -675,7 +675,7 @@
     4294967295,
     4294967295
    ],
-   "disabled": false
+   "disabled": true
   },
   {
    "idx": 42,
@@ -688,7 +688,7 @@
     4294967295,
     4294967295
    ],
-   "disabled": false
+   "disabled": true
   },
   {
    "idx": 43,

@@ -22,19 +22,17 @@ end
 local pipeline = hg.CreateForwardPipeline()
 local res = hg.PipelineResources()
 local config = hg.ForwardPipelineAAAConfig()
-config.sample_count = 2
-config.max_distance = 26
-config.z_thickness = 0.45
-config.sharpen = 0.045
-config.bloom_intensity = 0.13
-config.motion_blur = 0.08
-config.tone_mapping_operator = hg.FPAAATM_Linear
-config.exposure = 1
-config.gamma = 1.94
--- The final composite runs before the 2D layer. Radius and falloff are in half-heights.
-if not options.clean then
-	config.compositing_params0 = hg.Vec4(0.23, 0.68, 1.44, 0)
+local function load_config(index)
+	local path = "levels/level_" .. index .. ".scn.aaa"
+	assert(hg.LoadForwardPipelineAAAConfigFromAssets(path, config), "Cannot load " .. path)
+	config.sharpen = 0.045
+	if options.clean then
+		config.compositing_params0 = hg.Vec4(0, 0, 0, 0)
+		config.compositing_params1 = hg.Vec4(0, 0, 0, 0)
+	end
 end
+load_config(0)
+local active_scene
 local aaa = hg.CreateForwardPipelineAAAFromAssets("core", config, hg.BR_Half, hg.BR_Half)
 local rect = hg.IntRect(0, 0, width, height)
 local keyboard = hg.Keyboard()
@@ -59,9 +57,12 @@ local function run()
 			project:update(options.fixed and 1 / 60 or dt, keyboard, mouse)
 		end
 		if project.scene then
-			if not options.clean then
-				config.compositing_params1 = hg.Vec4(0.034, 1.85, frame % 127, 0)
+			if project.scene ~= active_scene then
+				load_config(project.index)
+				active_scene = project.scene
 			end
+			local effects = config.compositing_params1
+			config.compositing_params1 = hg.Vec4(effects.x, effects.y, frame % 127, effects.w)
 			hg.SubmitSceneToPipeline(0, project.scene, rect, true, pipeline, res, aaa, config, frame)
 		end
 		project:draw()
