@@ -1,5 +1,5 @@
-$input a_position, a_normal, a_texcoord0, a_texcoord1, a_tangent, a_bitangent, a_indices, a_weight
-$output vWorldPos, vNormal, vStonePosition, vStoneWeights, vTexCoord0, vTexCoord1, vTangent, vBinormal, vLinearShadowCoord0, vLinearShadowCoord1, vLinearShadowCoord2, vLinearShadowCoord3, vSpotShadowCoord, vProjPos, vPrevProjPos
+$input a_position, a_normal, a_texcoord0, a_texcoord1, a_texcoord2, a_tangent, a_bitangent, a_indices, a_weight
+$output vWorldPos, vNormal, vStonePosition, vStoneWeights, vStoneEdge, vTexCoord0, vTexCoord1, vTangent, vBinormal, vLinearShadowCoord0, vLinearShadowCoord1, vLinearShadowCoord2, vLinearShadowCoord3, vSpotShadowCoord, vProjPos, vPrevProjPos
 
 // HARFANG(R). Released under GPL/LGPL/Commercial Licence, see licence.txt for details.
 #include <forward_pipeline.sh>
@@ -40,6 +40,11 @@ void main() {
     // Scale object coordinates to metres. Moving platforms carry the grain with them.
     vStonePosition = a_position * vec3(length(x), length(y), length(z));
     vStoneWeights = (n*n) * (n*n);
+    // UV2 holds the triangle corner index and tagged convex edge bits.
+    // Inactive edges get a constant coordinate with zero derivatives.
+    vec3 corner = 1.0 - step(vec3_splat(0.5), abs(vec3_splat(a_texcoord2.x) - vec3(0.0, 1.0, 2.0)));
+    vec3 mask = mod(floor(max(a_texcoord2.y - 8.0, 0.0) / vec3(1.0, 2.0, 4.0)), vec3_splat(2.0));
+    vStoneEdge = mix(vec3_splat(1.0), corner, mask);
 #endif
 
 #if SLOT0_SHADOWS || SLOT1_SHADOWS

@@ -23,3 +23,5 @@ vec4 a_weight : BLENDWEIGHT;
 
 vec3 vStonePosition : TEXCOORD9;
 vec3 vStoneWeights : TEXCOORD10;
+vec3 vStoneEdge : TEXCOORD11;
+vec2 a_texcoord2 : TEXCOORD2;

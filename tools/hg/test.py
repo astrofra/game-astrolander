@@ -8,6 +8,16 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from build import ARCHIVE, INSTALLER, ROOT, WORK, runtime
+from bevel import edge_masks, normal
+
+
+def check_edges():
+    a, b, c = (0, 0, 0), (1, 0, 0), (0, 1, 0)
+    for d, wanted in [((0, 0, -1), [4, 4]), ((0, 0, 1), [0, 0]), ((0, -1, 0), [0, 0])]:
+        faces = [(a, b, c), (b, a, d)]
+        if edge_masks(faces, [normal(*face) for face in faces]) != wanted:
+            raise RuntimeError(f'Incorrect edge mask for {faces}')
+    print('Passed convex, concave and coplanar edge selection')
 
 
 def check(label, command, marker, cwd=ROOT, env=None):
@@ -38,6 +48,7 @@ def changed_pixels(before, after, threshold, crop=None):
 
 def check_lighting(game):
     for label, before, after, threshold in [('SSR', 'probe', 'reflected', 12), ('Surface', 'aoonly', 'shaded', 12),
+                                            ('Chamfer', 'nobevel', 'shaded', 6),
                                             ('Scattering', 'noscatter', 'shaded', 3), ('Stone grain', 'nograin', 'shaded', 3)]:
         changed = changed_pixels(before, after, threshold)
         if changed < 1000:
@@ -55,6 +66,7 @@ def check_lighting(game):
     if adjacent < 2000 or repeat > adjacent // 5:
         raise RuntimeError(f'Unexpected blue noise sequence ({adjacent} changed, {repeat} on repeat)')
     print(f'Passed animated blue noise ({adjacent} changed, {repeat} on repeat)')
+    screenshot('grain136', 'finish')
 
 
 def check_native(folder):
@@ -108,6 +120,7 @@ def main():
     parser.add_argument('--audio', action='store_true', help='Enable audio during the UI and campaign runs')
     args = parser.parse_args()
     WORK.mkdir(exist_ok=True)
+    check_edges()
     lua = runtime()
     print(f'Using {lua}')
     with TemporaryDirectory(dir=WORK) as tmp:
@@ -124,7 +137,7 @@ def main():
               'Astrolander frames\t160')
         screenshot('deep', 'underwater')
         for level, lighting in [(7, 'unbaked'), (7, 'shaded'), (7, 'ao'), (7, 'aoonly'), (7, 'noscatter'),
-                                (7, 'nograin'), (7, 'curvature'), (7, 'thickness'), (2, 'ssgi'), (2, 'ssr'),
+                                (7, 'nograin'), (7, 'nobevel'), (7, 'curvature'), (7, 'thickness'), (2, 'ssgi'), (2, 'ssr'),
                                 (2, 'shadows'), (2, 'probe'), (2, 'shaded')]:
             name = 'reflected' if (level, lighting) == (2, 'shaded') else lighting
             log = check(name, game + [f'--level={level}', '--fixed', '--frames=136', '--lighting=' + lighting,

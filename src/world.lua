@@ -17,8 +17,9 @@ function World:init(res, root, index, lighting)
 		item.node = node
 		if lighting and item.model then
 			local obj = node:GetObject()
-			local pass = assert(({shaded=0, unbaked=0, aoonly=0, nograin=0, ssgi=2, ssr=3, ao=4,
-				shadows=5, probe=6, curvature=7, thickness=8, noscatter=9})[lighting], "Unknown lighting view " .. lighting)
+			local pass = assert(({shaded=0, unbaked=0, aoonly=0, ssgi=2, ssr=3, ao=4,
+				shadows=5, probe=6, curvature=7, thickness=8, noscatter=9, nobevel=10, nograin=11})[lighting],
+				"Unknown lighting view " .. lighting)
 			for i = 0, obj:GetMaterialCount() - 1 do
 				local material = obj:GetMaterial(i)
 				if lighting == "unbaked" then
@@ -26,8 +27,6 @@ function World:init(res, root, index, lighting)
 					hg.UpdateMaterialPipelineProgramVariant(material, res)
 				elseif lighting == "aoonly" then
 					hg.SetMaterialValue(material, "uOpenPBRSurface", hg.Vec4(0, 0, 0, 0))
-					hg.SetMaterialValue(material, "uStoneFinish", hg.Vec4(0, 0, 0, 0))
-				elseif lighting == "nograin" then
 					hg.SetMaterialValue(material, "uStoneFinish", hg.Vec4(0, 0, 0, 0))
 				end
 				local name = obj:GetMaterialName(i)

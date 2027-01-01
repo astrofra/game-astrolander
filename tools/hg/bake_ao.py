@@ -11,6 +11,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from build import ASSETS, HG, WORK, copy, write
+from bevel import mark_edges
 
 # Local distances, independent of the per-instance transforms in the scene.
 # AO distance, curvature radius, thickness range.
@@ -29,7 +30,7 @@ LEGACY_UV1 = {
 def collect(root):
     jobs = defaultdict(set)
     baked = set()
-    distances = {}
+    materials = {}
     scenes = {}
     for path in sorted((root / 'levels').glob('level_*.scn')):
         scene = json.loads(path.read_bytes())
@@ -47,14 +48,14 @@ def collect(root):
                             raise ValueError(f'Custom ambient map for {model} in {path}')
                         baked.add(model)
                 jobs[model].add(path.relative_to(root))
-                distances[model] = SCENERY[info['name']]
+                materials[model] = info['name']
                 scenes[path.relative_to(root)] = scene
                 spec = next(v['value'] for v in mat['values'] if v['name'] == 'uOpenPBRSpecular')
                 if spec[:2] == [0.35, 0.48]:
                     spec[:2] = [0.68, 0.55]
     if not jobs:
         raise ValueError(f'No static scenery in {root}')
-    return jobs, distances, scenes, baked
+    return jobs, materials, scenes, baked
 
 
 def atlas_size(geo, distance):
@@ -71,7 +72,7 @@ def atlas_size(geo, distance):
 
 
 def bake(tool, root, check=False):
-    jobs, distances, scenes, baked = collect(root)
+    jobs, materials, scenes, baked = collect(root)
     WORK.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=WORK) as tmp:
         stage = Path(tmp)
@@ -85,7 +86,7 @@ def bake(tool, root, check=False):
             geo = stage / model
             copy(root / model, geo)
             png = model.with_suffix('.ao.png')
-            distance, radius, thickness = distances[model]
+            distance, radius, thickness = SCENERY[materials[model]]
             size = atlas_size(geo, distance)
             cmd = [tool, geo, '--output', geo, '--asset-root', stage,
                    '--size', str(size), '--distance', str(distance), '--padding', '3', '--samples', '48',
@@ -99,6 +100,8 @@ def bake(tool, root, check=False):
                 cmd.extend(['--scene', stage / path])
             print(f'[{i}/{len(jobs)}] {model.name} ({size})', flush=True)
             subprocess.run(cmd, check=True)
+            if materials[model] == 'graphics/blocks.nmm':
+                mark_edges(geo)
             outputs.extend([model, png, png.with_suffix('.png.meta')])
 
         for path in scenes:

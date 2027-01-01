@@ -61,11 +61,12 @@ def core():
                                    'OptionalAmbientMap']
             program['uniforms'].extend([
                 dict(name='uStoneNoise', type='Sampler', channel=3, value='core/noise/LDR_RGBA_0.png'),
-                dict(name='uStoneFinish', type='Vec4', value=[0.24, 0.32, 0.19, 0],
+                dict(name='uStoneFinish', type='Vec4', value=[0.24, 0.32, 0.19, 45],
                      ui=dict(group='Stone', fields=[
                          dict(channel='x', label='Grain', min=0, max=1),
                          dict(channel='y', label='Edge polish', min=0, max=1),
-                         dict(channel='z', label='Noise tiles per metre', min=0, max=1)]))
+                         dict(channel='z', label='Noise tiles per metre', min=0, max=1),
+                         dict(channel='w', label='Chamfer angle', unit='deg', min=0, max=60)]))
             ])
             write(dest, json.dumps(program, indent=2))
         elif src.name == 'compositing_fs.sc':
@@ -93,20 +94,27 @@ def core():
                   'reflection = specularScale * radiance * first;\n'
                   '\treturn (irradiance + ambient) * diffuse + specularScale * irradiance * multiple;'))
         elif src.name == 'openpbr_varying.def':
-            write(dest, src.read_text('utf8') + '\nvec3 vStonePosition : TEXCOORD9;\nvec3 vStoneWeights : TEXCOORD10;\n')
+            write(dest, src.read_text('utf8') + '\nvec3 vStonePosition : TEXCOORD9;\nvec3 vStoneWeights : TEXCOORD10;\n'
+                  'vec3 vStoneEdge : TEXCOORD11;\nvec2 a_texcoord2 : TEXCOORD2;\n')
         elif src.name == 'openpbr_vs.sc':
             # Carry the atlas coordinates into the depth-only variant too.
-            code = substitute(src.read_text('utf8'), 'vWorldPos, vNormal,', 'vWorldPos, vNormal, vStonePosition, vStoneWeights,')
+            code = substitute(src.read_text('utf8'), 'a_texcoord1,', 'a_texcoord1, a_texcoord2,')
+            code = substitute(code, 'vWorldPos, vNormal,', 'vWorldPos, vNormal, vStonePosition, vStoneWeights, vStoneEdge,')
             code = substitute(code, 'vTexCoord1 = a_texcoord1;', '''vTexCoord1 = a_texcoord1;
     // Scale object coordinates to metres. Moving platforms carry the grain with them.
     vStonePosition = a_position * vec3(length(x), length(y), length(z));
-    vStoneWeights = (n*n) * (n*n);''')
+    vStoneWeights = (n*n) * (n*n);
+    // UV2 holds the triangle corner index and tagged convex edge bits.
+    // Inactive edges get a constant coordinate with zero derivatives.
+    vec3 corner = 1.0 - step(vec3_splat(0.5), abs(vec3_splat(a_texcoord2.x) - vec3(0.0, 1.0, 2.0)));
+    vec3 mask = mod(floor(max(a_texcoord2.y - 8.0, 0.0) / vec3(1.0, 2.0, 4.0)), vec3_splat(2.0));
+    vStoneEdge = mix(vec3_splat(1.0), corner, mask);''')
             write(dest, substitute(code, 'void main() {', '''void main() {
 #if DEPTH_ONLY == 1 && USE_BASE_COLOR_OPACITY_MAP
     vTexCoord0 = a_texcoord0;
 #endif'''))
         elif src.name == 'openpbr_fs.sc':
-            code = substitute(src.read_text('utf8'), 'vWorldPos, vNormal,', 'vWorldPos, vNormal, vStonePosition, vStoneWeights,')
+            code = substitute(src.read_text('utf8'), 'vWorldPos, vNormal,', 'vWorldPos, vNormal, vStonePosition, vStoneWeights, vStoneEdge,')
             code = substitute(code, 'SAMPLER2D(uAmbientMap, 6);',
                               'SAMPLER2D(uAmbientMap, 6);\nSAMPLER2D(uStoneNoise, 3);\nuniform vec4 uStoneFinish;')
             # Share the atlas sample between roughness, AO and the painted lighting.
