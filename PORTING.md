@@ -220,7 +220,7 @@ The OpenPBR variant adds reflected light after mixing the painted bands so the c
 | --- | --- | --- |
 | ![Screen-space irradiance on Three Parter](img/harfang/ssgi.png) | ![White areas indicate reliable screen-space reflections](img/harfang/ssr.png) | ![The lander and columns cast shadows on the platform](img/harfang/shadows.png) |
 
-The camera orbits its follow point at a nominal distance of 60 metres, with clipping planes at 4 and 420 metres. Pitch depends on the ship's distance in the flight plane to the nearer of `start` and `homebase`. Five missions use the home pad for both. The target angle is 10 degrees within 3 metres and falls smoothly to zero at 8 metres. Two smoothing stages ease the transition, with a quicker return to the side view on departure. Terrain, ceilings and moving obstacles have no influence on pitch. Speed still controls zoom and lateral roll. Use `--pitch=0` for a fixed side view or `--pitch=8` for a fixed downward angle.
+The camera orbits its follow point at a nominal distance of 60 metres, with clipping planes at 4 and 420 metres. Pitch depends on the ship's distance in the flight plane to the nearer of `start` and `homebase`. Five missions use the home pad for both. The target angle is 10 degrees within 3 metres and falls smoothly to zero at 8 metres. Two smoothing stages ease the transition. For a sudden 10-degree change in target pitch, the camera covers 90 percent of the turn in 0.87 seconds on departure and 1.30 seconds on approach. Terrain, ceilings and moving obstacles have no influence on pitch. Speed still controls zoom and lateral roll. Use `--pitch=0` for a fixed side view or `--pitch=8` for a fixed downward angle.
 
 ![Meet the Lasers with the final composite and the HUD](img/harfang/finish.png)
 

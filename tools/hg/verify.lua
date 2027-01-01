@@ -42,18 +42,24 @@ local function check_camera(level)
 			assert(math.abs(camera:target_pitch(origin + offset) - hg.Deg(5)) < hg.Deg(0.001))
 		end
 	end
-	local function transition(p, frames, direction)
+	local function transition(p, frames, direction, ticks_to_90)
 		local ship = {position=p, velocity=still}
+		local target = camera:target_pitch(p)
+		local reached
 		for i = 1, frames do
 			local previous = camera.pitch
 			camera:update(ship, false, 1 / 60)
 			local delta = direction * (camera.pitch - previous)
-			assert(delta >= -hg.Deg(0.001) and delta < hg.Deg(0.6), "Abrupt camera pitch change")
+			assert(delta >= -hg.Deg(0.001) and delta < hg.Deg(0.3), "Abrupt camera pitch change")
+			if not reached and math.abs(camera.pitch - target) <= hg.Deg(1) then
+				reached = i
+			end
 		end
+		assert(reached and math.abs(reached - ticks_to_90) <= 1, "Unexpected camera pitch timing")
 	end
-	transition(away, 70, -1)
+	transition(away, 140, -1, 52)
 	assert(camera.pitch == 0)
-	transition(landing, 60, 1)
+	transition(landing, 120, 1, 78)
 	assert(camera.pitch > hg.Deg(9.5))
 	local fixed = Camera(level.world, 0)
 	fixed:update({position=landing, velocity=still}, false, 1 / 60)

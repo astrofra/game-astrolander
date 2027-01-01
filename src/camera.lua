@@ -44,7 +44,7 @@ end
 
 function Camera:update_pitch(desired, dt)
 	-- Two low-pass stages ease into each change as well as out of it.
-	local rate = desired < self.pitch and 9 or 6
+	local rate = desired < self.pitch and 4.5 or 3
 	local alpha = 1 - math.exp(-rate * dt)
 	self.filtered_pitch = self.filtered_pitch + (desired - self.filtered_pitch) * alpha
 	self.pitch = self.pitch + (self.filtered_pitch - self.pitch) * alpha
