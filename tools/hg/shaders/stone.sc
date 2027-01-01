@@ -34,8 +34,8 @@
         float width = 2.8 + clamp(4.0 * strength * noise.x, -0.75, 0.75);
         float bevel = 1.0 - smoothstep(width - 0.5, width + 0.5, nearest);
         float angle = clamp(uStoneFinish.w, 0.0, 60.0) * 0.017453293;
-        if (floor(uOpenPBRSpecularColor.w) != 10.0)
-            N = normalize(N + tangent * (tan(angle) * bevel));
+        if (floor(uOpenPBRSpecularColor.w) == 10.0 || angle == 0.0) bevel = 0.0;
+        N = normalize(N + tangent * (tan(angle) * bevel));
         float edge = smoothstep(0.52, 0.83, surfaceAtlas.g);
         float finish = strength * (1.0 - 0.93 * edge);
         stoneGrain = finish * noise.x;
@@ -43,7 +43,10 @@
         // Both the AAA prepass and the colour pass see the same microrelief.
         vec3 slope = tx * dot(noise, dFdx(vStonePosition)) + ty * dot(noise, dFdy(vStonePosition));
         slope *= sign(det) / max(abs(det), 1e-8);
-        float relief = floor(uOpenPBRSpecularColor.w) == 12.0 ? 0.0 : finish;
+        // Polish the microrelief faster than the pigment. Even a low-resolution
+        // curvature atlas cannot leave a noisy normal on the flat 45-degree facet.
+        float relief = strength * (1.0 - edge) * (1.0 - edge) * (1.0 - bevel);
+        if (floor(uOpenPBRSpecularColor.w) == 12.0) relief = 0.0;
         N = normalize(N + slope * (0.64 * relief));
         orm.g = clamp(orm.g * (1.0 - uStoneFinish.y * edge) + 0.95 * relief * noise.x, 0.12, 1.0);
     }

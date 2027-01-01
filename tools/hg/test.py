@@ -56,6 +56,14 @@ def check_lighting(game):
             raise RuntimeError(f'{label} made too little difference ({changed} pixels)')
         print(f'Passed {label} comparison ({changed} pixels)')
 
+    # Equal-sized patches immediately below the level 7 launch pad and
+    # farther down its flat face. Only normal and roughness detail differs.
+    polished = changed_pixels('flatgrain', 'shaded', 3, '280:12:500:430')
+    flat = changed_pixels('flatgrain', 'shaded', 3, '280:12:500:488')
+    if flat < 50 or polished > flat // 4:
+        raise RuntimeError(f'Unexpected stone relief ({polished} edge, {flat} face)')
+    print(f'Passed curvature polish ({polished} edge, {flat} face)')
+
     # Fixed sky patch, clear of the HUD, geometry and silhouettes. The same
     # blue noise tile should return after 64 submissions.
     for frame in (136, 137, 200):

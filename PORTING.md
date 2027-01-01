@@ -186,7 +186,7 @@ OpenPBR uses `uOpenPBRSurface.xy` to control curvature contrast and light scatte
 
 The block shader mixes two layers of blue noise 50/50. The fine layer uses a different channel of `core/noise/LDR_RGBA_0.png` on each projection plane and repeats 2.5 times as often. Both layers use scaled object coordinates so the grain moves with the mesh. The mix changes colour and roughness. The shader also projects the noise vector onto the surface to perturb the normal in both the AAA prepass and the colour pass. This keeps reflections consistent with the lighting.
 
-The stone starts at 0.55 roughness and about 0.30 on top faces. Convex edges lose up to 93 percent of the grain and 32 percent of the base roughness. The Stone controls in `openpbr.hps` expose grain strength, polish, tile frequency and chamfer angle through `uStoneFinish`. Compare `--lighting=shaded` with `--lighting=flatgrain` to isolate the normal and roughness changes. Use `--lighting=nograin` to disable both noise layers entirely.
+The stone starts at 0.55 roughness and about 0.30 on top faces. Convex edges lose up to 93 percent of the colour grain and 32 percent of the base roughness. Normal and roughness variations fade with the square of the remaining unpolished area. They disappear completely on the flat part of the chamfer, even where the curvature atlas misses a narrow edge. The Stone controls in `openpbr.hps` expose grain strength, polish, tile frequency and chamfer angle through `uStoneFinish`. Compare `--lighting=shaded` with `--lighting=flatgrain` to isolate the normal and roughness changes. Use `--lighting=nograin` to disable both noise layers entirely.
 
 #### Thin chamfers
 
