@@ -228,8 +228,8 @@ def studio_files(scn, path):
                  front=[1,0,0,x, 0,1,0,y, 0,0,1,-60],
                  back=[-1,0,0,x, 0,1,0,y, 0,0,-1,60])
     write(path.with_suffix('.scn.editor'), json.dumps(dict(editor=dict(views=views)), indent=2) + '\n')
-    config = dict(bloom_bias=0.5, bloom_intensity=0.13, bloom_threshold=5,
-                  compositing_params0=[0.23,0.68,1.44,0], compositing_params1=[0.034,1.85,0,0],
+    config = dict(bloom_bias=0.41, bloom_intensity=0.68, bloom_threshold=0.61,
+                  compositing_params0=[0.23,0.68,1.44,0], compositing_params1=[0.034,7.5,0.69,0],
                   compositing_params2=[0.33,0.12,0.67,0.28], compositing_params3=[0]*4,
                   exposure=1, gamma=1.94, max_distance=26, motion_blur=0.08,
                   sample_count=2, taa_weight=0.1, tone_mapping_operator='linear', z_thickness=0.08)

@@ -1,7 +1,7 @@
 {
-  "bloom_bias": 0.5,
-  "bloom_intensity": 0.13,
-  "bloom_threshold": 5,
+  "bloom_bias": 0.41,
+  "bloom_intensity": 0.68,
+  "bloom_threshold": 0.61,
   "compositing_params0": [
     0.23,
     0.68,
@@ -10,8 +10,8 @@
   ],
   "compositing_params1": [
     0.034,
-    1.85,
-    0,
+    7.5,
+    0.69,
     0
   ],
   "compositing_params2": [

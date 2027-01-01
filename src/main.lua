@@ -29,6 +29,7 @@ local function load_config(index)
 	if options.clean then
 		config.compositing_params0 = hg.Vec4(0, 0, 0, 0)
 		config.compositing_params1 = hg.Vec4(0, 0, 0, 0)
+		config.bloom_intensity = 0
 	end
 end
 load_config(0)
