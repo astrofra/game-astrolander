@@ -41,7 +41,6 @@ function World:init(res, root, index)
 			if not self.physics:NodeHasBody(item.node) then
 				error("Missing Bullet body " .. item.key)
 			end
-			self.physics:NodeStartTrackingCollisionEvents(item.node)
 		end
 	end
 	local node = self.player.node

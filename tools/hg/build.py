@@ -1,7 +1,11 @@
 """Build the Windows HARFANG port from the original GameStart project."""
 import argparse
+from array import array
+import io
+import wave
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -28,6 +32,31 @@ def write(path, data):
         path.write_bytes(b)
 
 
+def sound(src, dest):
+    """Linear PCM interpolation for the source 16 kHz and 22.05 kHz effects."""
+    with wave.open(str(src), 'rb') as f:
+        rate, channels = f.getframerate(), f.getnchannels()
+        if rate in (44100, 48000):
+            return copy(src, dest)
+        if f.getsampwidth() != 2 or rate not in (16000, 22050):
+            raise ValueError(f'Unsupported source sound {src}')
+        data = array('h', f.readframes(f.getnframes()))
+    factor = 48000 // rate if rate == 16000 else 2
+    pcm = array('h')
+    data.extend(data[-channels:])
+    for i in range(0, len(data)-channels, channels):
+        for j in range(factor):
+            for k in range(i, i + channels):
+                pcm.append((data[k]*(factor-j) + data[k+channels]*j) // factor)
+    stream = io.BytesIO()
+    with wave.open(stream, 'wb') as out:
+        out.setparams((channels, 2, rate * factor, 0, 'NONE', ''))
+        out.writeframes(pcm.tobytes())
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if not dest.exists() or dest.read_bytes() != stream.getvalue():
+        dest.write_bytes(stream.getvalue())
+
+
 def core():
     base = HG / 'harfang3d/core-package/core'
     if not (base / 'shader/openpbr.hps').is_file():
@@ -50,14 +79,32 @@ def core():
     float lambert = dot(N, normalize(vec3(-0.4, 0.8, -0.5)));
     float bands = 0.32 + 0.34*smoothstep(-0.15, -0.07, lambert)
                        + 0.44*smoothstep(0.52, 0.60, lambert);
-    color = mix(color, base.rgb * bands, 0.68);
+    color = mix(color, base.rgb * bands, 0.8);
+    color = max(vec3_splat(0.0), (color - vec3_splat(0.045)) * 1.15);
+    color *= mix(vec3(0.68,0.78,1.0),vec3(1.04,0.95,0.84),uAmbientColor.r);
     color = mix(color + emission, uFogColor.rgb, fog);"""))
         else:
             copy(src, dest)
+    shaders = ASSETS / 'core/shader'
+    for suffix in ('vs.sc', 'varying.def'):
+        copy(base / f'shader/font_{suffix}', shaders / f'sprite_{suffix}')
+    copy(ROOT / 'game/shaders/sprite_fs.sc', shaders / 'sprite_fs.sc')
     for folder in ('audio', 'ui'):
         for src in (SRC / folder).rglob('*'):
-            if src.suffix.lower() in ('.png', '.jpg', '.ttf', '.ogg', '.wav'):
+            if src.suffix.lower() == '.wav':
+                sound(src, ASSETS / src.relative_to(SRC))
+            elif src.suffix.lower() in ('.png', '.jpg', '.ttf', '.ogg'):
                 copy(src, ASSETS / src.relative_to(SRC))
+
+
+def locales():
+    from convert import serialize
+    languages = {}
+    for code in ('en', 'fr', 'es', 'it', 'jp'):
+        data = (SRC / f'scripts/locale_{code}.nut').read_text('utf-8-sig')
+        pairs = re.findall(r'^\s*(\w+)\s*=\s*"([^"]*)"', data, re.M)
+        languages[code] = {k: re.sub(r'~~Size\(\d+\)', '', v.replace('\\n', '\n')) for k,v in pairs}
+    write(ASSETS / 'locale.lua', 'return ' + serialize(languages) + '\n')
 
 
 def main():
@@ -66,6 +113,7 @@ def main():
     parser.add_argument('--package', action='store_true')
     args = parser.parse_args()
     core()
+    locales()
     if not args.core_only:
         from convert import convert
         convert()

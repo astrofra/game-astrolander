@@ -1,61 +1,120 @@
 local hg = require("harfang")
 local Level = require("level")
 local Audio = require("audio")
+local Save = require("save")
+local UI = require("ui")
+local Hud = require("hud")
+local Menus = require("menus")
 local Project = require("class")()
 
 function Project:init(res, options)
 	self.res, self.options = res, options
 	self.root = options.assets or "build/assets_compiled"
-	self.settings = {music=0.7, sfx=0.7, reverse=true, rate=1}
-	self.audio = Audio(self.settings, options.mute)
-	self:load(options.level or 0)
+	self.save = Save(options.verify or options.tour or options.temporary or options.level ~= nil)
+	self.settings = self.save.settings
+	self.audio = Audio(self.settings, options.mute or options.tour)
+	self.ui = UI(self.root)
+	self.ui:language(self.settings.language)
+	self.menus = Menus(self)
+	self.index = self.save.selected
+	if options.level or options.verify or options.tour then
+		self:load(options.level or 0)
+	else
+		self:screen(options.title and "title" or "logo")
+	end
+end
+
+function Project:screen(name)
+	self.state, self.age = name, 0
+	self.menus.focus = 1
+	self.menus.buttons = {}
+	if name == "title" then
+		if self.level then
+			self.level:close()
+			self.level, self.scene = nil, nil
+		end
+		self.audio:music("audio/music/chill_main_menu_music.ogg")
+	elseif name == "logo" then
+		self.audio:play("sfx_startup_sound")
+	elseif name == "paused" then
+		self.audio:thrust(0, 0)
+		self.audio:play("gui_game_pause")
+	elseif name == "ending" then
+		self.audio:music("audio/music/bouncy_optimism.ogg")
+	end
 end
 
 function Project:load(index)
 	if self.level then
 		self.level:close()
 	end
+	self.index = index
 	self.level = Level(self, index)
 	self.scene = self.level.scene
-	self.index, self.age = index, 0
+	self.hud = Hud(self.level)
+	self:screen("playing")
 end
 
 function Project:complete(level)
-	self.score = math.floor(150 + 50 * level.index + math.max(0, level.ship.life - 50) +
-		math.max(0, level.ship.fuel - 25))
+	self.score, self.record = self.save:finish(level)
 end
 
-function Project:update(dt, keyboard)
-	self.quit = keyboard:Down(hg.K_Escape)
-	self.age = self.age + 1
-	if self.options.tour and self.age > 6 then
+function Project:update(dt, keyboard, mouse)
+	self.ui:input(mouse)
+	self.age = self.age + dt
+	if keyboard:Pressed(hg.K_F3) then
+		self.debug = not self.debug
+	end
+	if self.state ~= "playing" then
+		self.menus:update(keyboard)
+		return
+	end
+	if self.options.tour and self.age >= 0.1 then
 		if self.index == 23 then
 			self.quit = true
 		else
 			self:load(self.index + 1)
 		end
+		return
 	end
-	if keyboard:Pressed(hg.K_P) then
-		self.paused = not self.paused
-		self.audio:thrust(0, 0)
+	if keyboard:Pressed(hg.K_P) or keyboard:Pressed(hg.K_Escape) or
+		(self.ui.clicked and self.ui:hit(0, 0, 72, 66)) then
+		self:screen("paused")
+		return
 	end
 	if keyboard:Pressed(hg.K_R) then
 		self:load(self.index)
+		return
 	end
-	if not self.paused then
-		local both = keyboard:Down(hg.K_Up) or keyboard:Down(hg.K_Space)
-		local state = self.level:update(dt, both or keyboard:Down(hg.K_Left), both or keyboard:Down(hg.K_Right))
-		if state then
-			self:load(state == "lost" and self.index or (self.index + 1) % 24)
+	local both = keyboard:Down(hg.K_Up) or keyboard:Down(hg.K_Space)
+	local left = both or keyboard:Down(hg.K_Left) or keyboard:Down(hg.K_A) or mouse:Down(hg.MB_0)
+	local right = both or keyboard:Down(hg.K_Right) or keyboard:Down(hg.K_D) or mouse:Down(hg.MB_1)
+	local state = self.level:update(dt, left, right)
+	if state then
+		self.audio:thrust(0, 0)
+		if state == "lost" then
+			self:screen("lost")
+		elseif self.index % 4 == 3 then
+			self:screen("story")
+		else
+			self:screen("score")
 		end
 	end
 end
 
 function Project:draw()
+	self.ui:begin(not self.scene)
+	if self.state == "playing" then
+		self.hud:draw(self.ui)
+	else
+		self.menus:draw()
+	end
 end
 
 function Project:close()
-	self.level:close()
+	if self.level then
+		self.level:close()
+	end
 	self.audio:close()
 end
 

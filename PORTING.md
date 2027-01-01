@@ -10,7 +10,7 @@ Use Python 3.12, CMake 3.24 or newer and Visual Studio with the x64 C++ build to
 
 ```powershell
 python tools/hg/build.py
-.\play-hg.bat --level=0
+.\play-hg.bat
 .\play-hg.bat --tour
 ```
 
@@ -28,4 +28,19 @@ The SCN stores object, camera, rigid body and collision components. A companion 
 
 The portable Lua layer drives doors, rotors, lasers, mines, underwater props and elevators. The local HARFANG 4.0.0 implementation of `Remove6DofConstraint` calls `addConstraint`. An elevator therefore matches the passenger's velocity to the moving platform while the engines are idle. The original constraint API and collision masks do not map one-to-one.
 
-Run `play-hg.bat --verify --mute` for the renderer and Bullet test. It exercises every spawn and takeoff. The first mission also checks lateral thrust, pickup and landing using explicit test repositioning. This is a component test, not a recorded playthrough.
+Run `play-hg.bat --verify --mute` for the renderer and Bullet test. It exercises every spawn and takeoff. A feedback controller flies the first mission from the launch pad to the artifact and home exclusively through the two thruster inputs. Run `play-hg.bat --ui_test --shots` to exercise the interface and capture screens in `build`.
+
+## Controls and progression
+
+| Action | Input |
+| --- | --- |
+| Select, confirm, go back | Arrow keys, Enter, Escape or mouse |
+| Fire one side jet | Left or Right, A or D, or the corresponding mouse button |
+| Climb | Both jets together, Up or Space |
+| Pause, help and resume | P or Escape, then select an action |
+| Restart | R |
+| Show position, speed and simulation state | F3 |
+
+With the original reverse setting on, a left nozzle push moves the ship right. Change direction, difficulty, pilot name, language or volume under Options. The five original active languages are English, French, Spanish, Italian and Japanese. Local records and preferences are stored as plain data in `save/pilot.txt`. A successful mission unlocks the next one. Every fourth mission reveals a story panel. The total is the sum of the best scores, with separate records for remaining fuel, life and time. There is no PHP connection.
+
+Use `--level=0` through `--level=23` to start a specific mission with temporary progress. `--fixed` advances exactly one sixtieth of a second per display frame. The audio stage keeps the original OGG streams and resamples 16 and 22.05 kHz effect WAVs for HARFANG's 48 and 44.1 kHz loaders.

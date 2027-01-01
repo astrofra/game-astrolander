@@ -28,8 +28,12 @@ local rect = hg.IntRect(0, 0, width, height)
 local keyboard = hg.Keyboard()
 local mouse = hg.Mouse()
 local frame, ticks = 0, 0
-local project = Project(res, options)
 local verify = options.verify and dofile("tools/hg/verify.lua")
+if options.ui_test then
+	options.temporary, options.title = true, true
+	verify = dofile("tools/hg/ui_test.lua")
+end
+local project = Project(res, options)
 hg.TickClock()
 
 local function run()
@@ -46,6 +50,10 @@ local function run()
 			hg.SubmitSceneToPipeline(0, project.scene, rect, true, pipeline, res, aaa, config, frame)
 		end
 		project:draw()
+		if options.shots and project.shot then
+			hg.RequestScreenShot(hg.InvalidFrameBufferHandle, "build/" .. project.shot)
+			project.shot = nil
+		end
 		if options.capture and ticks == (options.frames or 60) - 5 then
 			hg.RequestScreenShot(hg.InvalidFrameBufferHandle, options.capture)
 		end

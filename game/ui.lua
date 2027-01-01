@@ -1,0 +1,105 @@
+local hg = require("harfang")
+local UI = require("class")()
+local view = 220
+local white = hg.Vec4(1, 1, 1, 1)
+local uv = {hg.Vec2(0, 0), hg.Vec2(1, 0), hg.Vec2(1, 1), hg.Vec2(0, 1)}
+local indices = {0, 1, 2, 0, 2, 3}
+
+function UI:init(root)
+	self.font_program = hg.LoadProgramFromAssets("core/shader/font")
+	self.sprite_program = hg.LoadProgramFromAssets("core/shader/sprite")
+	self.state = hg.ComputeRenderState(hg.BM_Alpha, hg.DT_Always, hg.FC_Disabled, false)
+	self.quad = hg.Vertices(hg.VertexLayoutPosFloatTexCoord0UInt8(), 4)
+	self.textures, self.fonts = {}, {}
+	self.languages = assert(loadfile(root .. "/locale.lua", "bt", {}))()
+	self.white = white
+	self.cream = hg.Vec4(1, 0.93, 0.71, 1)
+	self.blue = hg.Vec4(0.52, 0.78, 0.87, 1)
+	self.red = hg.Vec4(1, 0.21, 0.11, 1)
+	self.ink = hg.Vec4(0.045, 0.055, 0.1, 1)
+	self.shade = hg.Vec4(0.035, 0.045, 0.085, 0.86)
+	self.green = hg.Vec4(0.64, 0.94, 0.24, 1)
+end
+
+function UI:language(code)
+	if self.code == code then
+		return
+	end
+	self.code = code
+	self.strings = self.languages[code] or self.languages.en
+	if self.strings ~= self.languages.en then
+		setmetatable(self.strings, {__index = self.languages.en})
+	end
+	local glyphs = {}
+	for n = 32, 126 do
+		glyphs[n] = true
+	end
+	for _, text in pairs(self.strings) do
+		for _, cp in utf8.codes(text) do
+			if cp >= 32 then
+				glyphs[cp] = true
+			end
+		end
+	end
+	local list = {}
+	for cp in pairs(glyphs) do
+		list[#list + 1] = utf8.char(cp)
+	end
+	self.glyphs = table.concat(list)
+end
+
+function UI:begin(clear)
+	hg.SetView2D(view, 0, 0, 1280, 720, -1, 1, clear and (hg.CF_Color | hg.CF_Depth) or 0,
+		hg.Color.Black, 1, 0, false)
+	hg.SetViewMode(view, hg.VM_Sequential)
+end
+
+function UI:texture(file)
+	if not self.textures[file] then
+		local tex, info = hg.LoadTextureFromAssets("ui/" .. file, 0)
+		self.textures[file] = {image=tex, w=info.width, h=info.height,
+			uniform={hg.MakeUniformSetTexture("u_tex", tex, 0)}}
+	end
+	return self.textures[file]
+end
+
+-- Screen space in pixels from the top left. Rotate around the rectangle centre.
+function UI:rect(x, y, w, h, color, file, angle)
+	local tex = self:texture(file or "hud_button.png")
+	local c, s = math.cos(angle or 0), math.sin(angle or 0)
+	for i, t in ipairs(uv) do
+		local dx, dy = (t.x - 0.5) * w, (t.y - 0.5) * h
+		local p = hg.Vec3(x + w * 0.5 + dx*c - dy*s, y + h * 0.5 + dx*s + dy*c, 0)
+		self.quad:Begin(i - 1):SetPos(p):SetTexCoord0(t):End()
+	end
+	local uniforms = {hg.MakeUniformSetValue("u_color", color or white),
+		hg.MakeUniformSetValue("u_mode", hg.Vec4(file and 0 or 1, 0, 0, 0))}
+	hg.DrawTriangles(view, indices, self.quad, self.sprite_program, uniforms, tex.uniform, self.state)
+end
+
+function UI:image(file, x, y, w, h, alpha, angle)
+	self:rect(x, y, w, h, alpha and hg.Vec4(1, 1, 1, alpha) or white, file, angle)
+end
+
+function UI:text(text, x, y, size, color, align, body)
+	local family = self.code == "jp" and "tabimyou" or (body and "yanone_kaffeesatz" or "banksb20caps")
+	local key = self.code .. family .. size
+	if not self.fonts[key] then
+		self.fonts[key] = hg.LoadFontFromAssets("ui/" .. family .. ".ttf", size, 1024, 2, self.glyphs)
+	end
+	hg.DrawText(view, self.fonts[key], tostring(text), self.font_program, "u_tex", 0,
+		hg.Mat4.Identity, hg.Vec3(x, y, 0), align or hg.DTHA_Center, hg.DTVA_Center,
+		{hg.MakeUniformSetValue("u_color", color or white)}, {}, self.state)
+end
+
+function UI:hit(x, y, w, h)
+	return self.x >= x and self.x <= x + w and self.y >= y and self.y <= y + h
+end
+
+function UI:input(mouse)
+	self.x, self.y = mouse:X(), 720 - mouse:Y()
+	self.clicked = mouse:Pressed(hg.MB_0)
+	self.moved = mouse:DtX() ~= 0 or mouse:DtY() ~= 0
+end
+
+return UI
